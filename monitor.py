@@ -40,12 +40,42 @@ def check(item):
     out["checked_at"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
     return out
 
+def discover_public_media():
+    # Only the official NASA catalog and its own media host are used.
+    import subprocess
+    from urllib.parse import urlparse
+    found=[]
+    try:
+        url="https://images-api.nasa.gov/search?q=earth&media_type=video&page_size=10"
+        with urllib.request.urlopen(url,timeout=20) as r:
+            data=json.load(r)
+        for item in data.get("collection",{}).get("items",[])[:5]:
+            meta=item.get("data",[{}])[0]
+            asset=item.get("href","")
+            if urlparse(asset).hostname!="images-assets.nasa.gov" or not asset.startswith("https://"):continue
+            try:
+                with urllib.request.urlopen(asset,timeout=15) as r: links=json.load(r)
+                media=next((x for x in links if isinstance(x,str) and x.startswith("https://") and urlparse(x).hostname=="images-assets.nasa.gov" and x.lower().endswith(".mp4")),None)
+                if not media:continue
+                result={"name":meta.get("title","NASA video"),"url":media,"kind":"public_video","http_ok":False,"structure_ok":False,"playback_ok":False,"note":"NASA official media; check item-specific rights and credits"}
+                try:
+                    p=subprocess.run(["ffmpeg","-nostdin","-v","error","-rw_timeout","10000000","-i",media,"-map","0:v:0","-t","3","-f","null","-"],capture_output=True,timeout=25)
+                    result["playback_ok"]=p.returncode==0
+                    result["http_ok"]=result["playback_ok"]
+                    result["structure_ok"]=result["playback_ok"]
+                    result["note"]+="; "+("3-second video decode passed" if result["playback_ok"] else "decode failed")
+                except Exception as e:result["note"]+="; "+type(e).__name__
+                found.append(result)
+            except Exception:continue
+    except Exception as e:print("NASA discovery:",type(e).__name__)
+    return found
+
 def main():
     config=json.loads((ROOT/"sources.json").read_text("utf-8"))
-    results=[check(x) for x in config.get("sources",[])]
+    results=[check(x) for x in config.get("sources",[])]+discover_public_media()
     report={"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"results":results,
             "summary":{"total":len(results),"http_ok":sum(x["http_ok"] for x in results),
-                       "json_ok":sum(x["json_ok"] for x in results),"structure_ok":sum(x["structure_ok"] for x in results)}}
+                       "json_ok":sum(x.get("json_ok",False) for x in results),"structure_ok":sum(x["structure_ok"] for x in results)}}
     (ROOT/"results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),"utf-8")
-    for x in results:print(x["name"],x["status"],x["structure_ok"],x["note"])
+    for x in results:print(x["name"],x.get("status"),x["structure_ok"],x["note"])
 if __name__=="__main__":main()
