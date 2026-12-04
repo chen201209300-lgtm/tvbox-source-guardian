@@ -1,62 +1,45 @@
-name: Check authorized public endpoints
+name: Check TVBox configs and deploy dashboard
 on:
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
   push:
+    branches: ["main"]
     paths:
       - "sources.json"
       - "monitor.py"
+      - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
       - ".github/workflows/check.yml"
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
-  group: source-health-check
-  cancel-in-progress: false
+  group: tvbox-source-guardian
+  cancel-in-progress: true
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-      - name: Check public catalog APIs
-        run: python monitor.py
-      - name: Commit report safely
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results.json
-          if git diff --cached --quiet; then
-            echo "No report changes"
-            exit 0
-          fi
-          git commit -m "Update endpoint health report"
-          git pull --rebase origin main
-          git push origin HEAD:main
-
-  deploy:
-    needs: check
+  check-and-deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout latest report and site
+      - name: Checkout site
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          ref: main
-      - name: Setup Pages
+          python-version: "3.x"
+      - name: Test configuration endpoints and build fresh report
+        run: python monitor.py
+      - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload site
+      - name: Upload site with fresh report
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
-      - name: Deploy updated site
+      - name: Deploy dashboard
         id: deployment
         uses: actions/deploy-pages@v5
