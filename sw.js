@@ -1,4 +1,4 @@
-const CACHE='tvbox-source-guardian-v4';
+const CACHE='tvbox-source-guardian-v5';
 self.addEventListener('install',event=>{self.skipWaiting();event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(['./','./index.html','./manifest.webmanifest'])))});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('tvbox-source-guardian-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(url.pathname.endsWith('/results.json')||url.pathname.endsWith('/index.html')||event.request.mode==='navigate'){event.respondWith(fetch(event.request,{cache:'no-store'}).catch(()=>caches.match(event.request).then(r=>r||caches.match('./index.html'))));return}event.respondWith(caches.match(event.request).then(r=>r||fetch(event.request)))});
