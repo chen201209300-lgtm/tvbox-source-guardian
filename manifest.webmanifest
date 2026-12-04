@@ -6,6 +6,6 @@
   "display": "standalone",
   "background_color": "#0b1220",
   "theme_color": "#101827",
-  "description": "TVBox 公开接口健康检测面板",
+  "description": "一键复制 TVBox 配置地址并自动检测",
   "icons": []
 }
