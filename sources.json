@@ -1,3 +1,20 @@
 {
-  "sources": []
+  "sources": [
+    {
+      "name": "NASA Image and Video Library（官方媒体目录）",
+      "url": "https://images-api.nasa.gov/search?q=apollo&media_type=video",
+      "kind": "nasa_media",
+      "category": "官方公开视频目录",
+      "rights_note": "NASA 媒体通常可公开使用，但具体素材仍需检查单条素材的版权、署名及第三方权利说明。",
+      "homepage": "https://images.nasa.gov/"
+    },
+    {
+      "name": "Internet Archive Feature Films（公开数字馆藏）",
+      "url": "https://archive.org/advancedsearch.php?q=mediatype%3Amovies%20AND%20collection%3Afeature_films&fl%5B%5D=identifier&fl%5B%5D=title&rows=2&page=1&output=json",
+      "kind": "archive_search",
+      "category": "数字馆藏检索",
+      "rights_note": "馆藏不等于全部公有领域；每部作品必须单独核验权利声明及所在地区适用性。",
+      "homepage": "https://archive.org/details/feature_films"
+    }
+  ]
 }
