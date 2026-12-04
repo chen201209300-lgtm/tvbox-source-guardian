@@ -32,6 +32,21 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Validate dashboard and Python syntax
+        run: |
+          python -m py_compile monitor.py
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path('index.html').read_text()
+          assert s.count('</html>') == 1
+          assert s.count('id="dynamicSources"') == 1
+          scripts=re.findall(r'<script>(.*?)</script>',s,re.S)
+          assert len(scripts)==1
+          Path('/tmp/dashboard.js').write_text(scripts[0])
+          PY
+          node --check /tmp/dashboard.js
+          ffmpeg -version
       - name: Test configuration endpoints and build fresh report
         run: python monitor.py
       - name: Configure Pages
