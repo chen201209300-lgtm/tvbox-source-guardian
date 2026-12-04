@@ -1,6 +1,15 @@
 {
   "sources": [
     {
+      "name": "TVboxorg 官方聚合配置（社区维护）",
+      "url": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json",
+      "kind": "tvbox_config",
+      "category": "TVBox 单仓配置候选",
+      "rights_note": "第三方公开接口聚合；仓库声明不托管影视内容，但第三方站点授权状态未逐项核实。配置可能引用远程 spider/JAR，导入前需自行评估信任和风险。",
+      "homepage": "https://github.com/TVboxorg/TVbox",
+      "fallback_url": "https://cdn.jsdelivr.net/gh/TVboxorg/TVbox@main/dist/official.json"
+    },
+    {
       "name": "NASA Image and Video Library（官方媒体目录）",
       "url": "https://images-api.nasa.gov/search?q=apollo&media_type=video",
       "kind": "nasa_media",
