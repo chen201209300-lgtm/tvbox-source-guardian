@@ -10,6 +10,8 @@ on:
       - ".github/workflows/check.yml"
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: source-health-check
   cancel-in-progress: false
@@ -37,3 +39,24 @@ jobs:
           git commit -m "Update endpoint health report"
           git pull --rebase origin main
           git push origin HEAD:main
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest report and site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - name: Deploy updated site
+        id: deployment
+        uses: actions/deploy-pages@v5
