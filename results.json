@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T08:04:52+00:00",
+  "checked_at": "2026-12-04T08:06:32+00:00",
   "results": [
     {
       "name": "NASA Image and Video Library（官方媒体目录）",
@@ -12,9 +12,9 @@
       "json_ok": true,
       "structure_ok": true,
       "status": 200,
-      "elapsed_ms": 757,
+      "elapsed_ms": 701,
       "note": "接口结构正常，样本返回 100 条；目录可用不代表每条内容均获授权或可播放",
-      "checked_at": "2026-12-04T08:04:51+00:00"
+      "checked_at": "2026-12-04T08:06:32+00:00"
     },
     {
       "name": "Internet Archive Feature Films（公开数字馆藏）",
@@ -27,9 +27,9 @@
       "json_ok": true,
       "structure_ok": true,
       "status": 200,
-      "elapsed_ms": 151,
+      "elapsed_ms": 286,
       "note": "接口结构正常，样本返回 2 条；目录可用不代表每条内容均获授权或可播放",
-      "checked_at": "2026-12-04T08:04:52+00:00"
+      "checked_at": "2026-12-04T08:06:32+00:00"
     }
   ],
   "summary": {
