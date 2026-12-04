@@ -1,0 +1,11 @@
+{
+  "name": "TVBox 源管家",
+  "short_name": "源管家",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "TVBox 公开接口健康检测面板",
+  "icons": []
+}
