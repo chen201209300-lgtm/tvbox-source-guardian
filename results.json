@@ -1,6 +1,21 @@
 {
-  "checked_at": "2026-12-04T08:06:32+00:00",
+  "checked_at": "2026-12-04T08:09:35+00:00",
   "results": [
+    {
+      "name": "TVboxorg 官方聚合配置（社区维护）",
+      "url": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json",
+      "kind": "tvbox_config",
+      "category": "TVBox 单仓配置候选",
+      "homepage": "https://github.com/TVboxorg/TVbox",
+      "rights_note": "第三方公开接口聚合；仓库声明不托管影视内容，但第三方站点授权状态未逐项核实。配置可能引用远程 spider/JAR，导入前需自行评估信任和风险。",
+      "http_ok": true,
+      "json_ok": true,
+      "structure_ok": true,
+      "status": 200,
+      "elapsed_ms": 454,
+      "note": "接口结构正常，样本返回 0 条；目录可用不代表每条内容均获授权或可播放",
+      "checked_at": "2026-12-04T08:09:33+00:00"
+    },
     {
       "name": "NASA Image and Video Library（官方媒体目录）",
       "url": "https://images-api.nasa.gov/search?q=apollo&media_type=video",
@@ -12,9 +27,9 @@
       "json_ok": true,
       "structure_ok": true,
       "status": 200,
-      "elapsed_ms": 701,
+      "elapsed_ms": 1017,
       "note": "接口结构正常，样本返回 100 条；目录可用不代表每条内容均获授权或可播放",
-      "checked_at": "2026-12-04T08:06:32+00:00"
+      "checked_at": "2026-12-04T08:09:34+00:00"
     },
     {
       "name": "Internet Archive Feature Films（公开数字馆藏）",
@@ -27,15 +42,15 @@
       "json_ok": true,
       "structure_ok": true,
       "status": 200,
-      "elapsed_ms": 286,
+      "elapsed_ms": 148,
       "note": "接口结构正常，样本返回 2 条；目录可用不代表每条内容均获授权或可播放",
-      "checked_at": "2026-12-04T08:06:32+00:00"
+      "checked_at": "2026-12-04T08:09:35+00:00"
     }
   ],
   "summary": {
-    "total": 2,
-    "http_ok": 2,
-    "json_ok": 2,
-    "structure_ok": 2
+    "total": 3,
+    "http_ok": 3,
+    "json_ok": 3,
+    "structure_ok": 3
   }
 }
