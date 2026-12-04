@@ -2,24 +2,44 @@ import json,time,urllib.request,urllib.error
 from datetime import datetime,timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
+
 def check(item):
-    url=item["url"];start=time.monotonic()
-    out={"name":item.get("name","未命名"),"url":url,"http_ok":False,"json_ok":False,"status":None,"elapsed_ms":None,"note":""}
+    start=time.monotonic()
+    out={"name":item.get("name","未命名"),"url":item["url"],"kind":item.get("kind","json"),
+         "category":item.get("category","公开目录接口"),"homepage":item.get("homepage",""),
+         "rights_note":item.get("rights_note","需逐项核验内容授权"),
+         "http_ok":False,"json_ok":False,"structure_ok":False,"status":None,
+         "elapsed_ms":None,"note":""}
     try:
-        req=urllib.request.Request(url,headers={"User-Agent":"TVBox-Source-Guardian/1.0","Accept":"application/json"})
-        with urllib.request.urlopen(req,timeout=15) as r:
-            body=r.read(2_000_001);out["status"]=r.status;out["http_ok"]=200<=r.status<400
-            if len(body)>2_000_000:out["note"]="响应超过 2MB，未解析"
+        req=urllib.request.Request(item["url"],headers={"User-Agent":"TVBox-Source-Guardian/1.1 (public catalog health check)","Accept":"application/json"})
+        with urllib.request.urlopen(req,timeout=20) as r:
+            body=r.read(3_000_001);out["status"]=r.status;out["http_ok"]=200<=r.status<400
+            if len(body)>3_000_000:out["note"]="响应超过 3MB，未解析"
             else:
                 try:
-                    data=json.loads(body.decode("utf-8-sig"));out["json_ok"]=isinstance(data,(dict,list));out["note"]="JSON 可解析；不代表播放成功或已获授权" if out["json_ok"] else "JSON 根节点类型异常"
-                except Exception:out["note"]="HTTP 正常，但不是有效 JSON"
+                    data=json.loads(body.decode("utf-8-sig"));out["json_ok"]=isinstance(data,(dict,list))
+                    if item.get("kind")=="nasa_media":
+                        out["structure_ok"]=isinstance(data,dict) and isinstance(data.get("collection",{}).get("items"),list)
+                        count=len(data.get("collection",{}).get("items",[])) if out["structure_ok"] else 0
+                    elif item.get("kind")=="archive_search":
+                        out["structure_ok"]=isinstance(data,dict) and isinstance(data.get("response",{}).get("docs"),list)
+                        count=len(data.get("response",{}).get("docs",[])) if out["structure_ok"] else 0
+                    else:
+                        out["structure_ok"]=out["json_ok"];count=0
+                    out["note"]=f"接口结构正常，样本返回 {count} 条；目录可用不代表每条内容均获授权或可播放" if out["structure_ok"] else "JSON 可解析，但未匹配预期接口结构"
+                except Exception:out["note"]="HTTP 正常，但响应不是有效 JSON"
     except urllib.error.HTTPError as e:out["status"]=e.code;out["note"]=f"HTTP 错误：{e.code}"
     except Exception as e:out["note"]=f"{type(e).__name__}: {str(e)[:150]}"
-    out["elapsed_ms"]=round((time.monotonic()-start)*1000);out["checked_at"]=datetime.now(timezone.utc).isoformat(timespec="seconds");return out
+    out["elapsed_ms"]=round((time.monotonic()-start)*1000)
+    out["checked_at"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return out
+
 def main():
-    config=json.loads((ROOT/"sources.json").read_text("utf-8"));results=[check(x) for x in config.get("sources",[])]
-    report={"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"results":results}
+    config=json.loads((ROOT/"sources.json").read_text("utf-8"))
+    results=[check(x) for x in config.get("sources",[])]
+    report={"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"results":results,
+            "summary":{"total":len(results),"http_ok":sum(x["http_ok"] for x in results),
+                       "json_ok":sum(x["json_ok"] for x in results),"structure_ok":sum(x["structure_ok"] for x in results)}}
     (ROOT/"results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),"utf-8")
-    for x in results:print(x["name"],x["status"],x["note"])
+    for x in results:print(x["name"],x["status"],x["structure_ok"],x["note"])
 if __name__=="__main__":main()
