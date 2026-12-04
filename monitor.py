@@ -20,9 +20,10 @@ def check(item):
                     data=json.loads(body.decode("utf-8-sig"));out["json_ok"]=isinstance(data,(dict,list))
                     if item.get("kind")=="tvbox_config":
                         sites=data.get("sites") if isinstance(data,dict) else None
-                        out["structure_ok"]=isinstance(sites,list) and len(sites)>0
-                        out["item_count"]=len(sites) if out["structure_ok"] else 0
-                        out["note"]=f"TVBox sites 结构匹配，含 {out['item_count']} 个站点；未验证站点授权、播放成功或远程 spider/JAR 安全性" if out["structure_ok"] else "JSON 可解析，但没有有效的 sites 数组"
+                        urls=data.get("urls") if isinstance(data,dict) else None
+                        out["structure_ok"]=bool((isinstance(sites,list) and sites) or (isinstance(urls,list) and urls))
+                        out["item_count"]=len(sites or urls) if out["structure_ok"] else 0
+                        out["note"]=f"TVBox 单仓或多仓结构匹配，含 {out['item_count']} 个站点；未验证站点授权、播放成功或远程 spider/JAR 安全性" if out["structure_ok"] else "JSON 可解析，但没有有效的 sites 数组"
                     elif item.get("kind")=="nasa_media":
                         out["structure_ok"]=isinstance(data,dict) and isinstance(data.get("collection",{}).get("items"),list)
                         out["item_count"]=len(data.get("collection",{}).get("items",[])) if out["structure_ok"] else 0
@@ -72,7 +73,13 @@ def discover_public_media():
 
 def main():
     config=json.loads((ROOT/"sources.json").read_text("utf-8"))
-    results=[check(x) for x in config.get("sources",[])]+discover_public_media()
+    items=config.get("sources",[])
+    candidates=[]
+    for item in items:
+        candidates.append(item)
+        if item.get("fallback_url"):
+            candidates.append(dict(item,name=item["name"]+"（备用镜像）",url=item["fallback_url"],fallback_url=""))
+    results=[check(x) for x in candidates]+discover_public_media()
     report={"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"results":results,
             "summary":{"total":len(results),"http_ok":sum(x["http_ok"] for x in results),
                        "json_ok":sum(x.get("json_ok",False) for x in results),"structure_ok":sum(x["structure_ok"] for x in results)}}
