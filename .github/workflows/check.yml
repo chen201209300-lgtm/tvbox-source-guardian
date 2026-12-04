@@ -31,7 +31,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.12"
       - name: Validate dashboard and Python syntax
         run: |
           python -m py_compile monitor.py
@@ -46,6 +46,10 @@ jobs:
           Path('/tmp/dashboard.js').write_text(scripts[0])
           PY
           node --check /tmp/dashboard.js
+      - name: Install optional video decoder
+        continue-on-error: true
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           ffmpeg -version
       - name: Test configuration endpoints and build fresh report
         run: python monitor.py
@@ -55,6 +59,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Deploy dashboard
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
