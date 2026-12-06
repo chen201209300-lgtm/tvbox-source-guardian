@@ -9,7 +9,9 @@ on:
       - "sources.json"
       - "monitor.py"
       - "discover.py"
-      - "legal_catalog.py"\n      - "archivewatch_probe.py"\n      - "archivewatch-status.json"
+      - "legal_catalog.py"
+      - "archivewatch_probe.py"
+      - "archivewatch-status.json"
       - "legal-media.json"
       - "index.html"
       - "tests/**"
@@ -60,7 +62,9 @@ jobs:
         run: python monitor.py
       - name: Build legal public-domain and Creative Commons video catalog
         run: python legal_catalog.py
-      - name: Check Archive Watch public Movies API\n        run: python archivewatch_probe.py\n      - name: Persist report and filtered export
+      - name: Check Archive Watch public Movies API
+        run: python archivewatch_probe.py
+      - name: Persist report and filtered export
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
