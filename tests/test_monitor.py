@@ -38,14 +38,36 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(result["failure_streak"], 2)
         self.assertFalse(result["retired"])
 
-    def test_lifecycle_keeps_healthy_search_detail_site(self):
+    def test_lifecycle_requires_two_successes_before_activation(self):
         from monitor import apply_lifecycle
         row = {"url": "https://x.test/a.json", "authorized": True,
                "http_ok": True, "structure_ok": True,
                "discovered_sites": [{"search_ok": True, "detail_ok": True}]}
-        result = apply_lifecycle([row], [])[0]
-        self.assertTrue(result["active"])
-        self.assertEqual(result["failure_streak"], 0)
+        first = apply_lifecycle([row], [])[0]
+        self.assertFalse(first["active"])
+        self.assertEqual(first["success_streak"], 1)
+        second_row = {"url": "https://x.test/a.json", "authorized": True,
+                      "http_ok": True, "structure_ok": True,
+                      "discovered_sites": [{"search_ok": True, "detail_ok": True}]}
+        second = apply_lifecycle([second_row], [first])[0]
+        self.assertTrue(second["active"])
+        self.assertEqual(second["success_streak"], 2)
+
+    def test_lifecycle_recovers_after_retirement_with_two_successes(self):
+        from monitor import apply_lifecycle
+        old = [{"url": "https://x.test/a.json", "failure_streak": 3, "success_streak": 0}]
+        row = {"url": "https://x.test/a.json", "authorized": True,
+               "http_ok": True, "structure_ok": True,
+               "discovered_sites": [{"search_ok": True, "detail_ok": True}]}
+        first = apply_lifecycle([row], old)[0]
+        self.assertTrue(first["retired"])
+        self.assertFalse(first["active"])
+        row2 = {"url": "https://x.test/a.json", "authorized": True,
+                "http_ok": True, "structure_ok": True,
+                "discovered_sites": [{"search_ok": True, "detail_ok": True}]}
+        second = apply_lifecycle([row2], [first])[0]
+        self.assertFalse(second["retired"])
+        self.assertTrue(second["active"])
 
     def test_first_id(self):
         self.assertEqual(first_vod_id({"list": [{"vod_id": 17}]}), 17)

@@ -27,11 +27,18 @@ def safe_url(url):
         return False
     return True
 
+class PublicOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not safe_url(newurl):
+            raise ValueError("重定向目标不是公网 HTTP(S)，已阻止")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
 def fetch(url, accept="application/json,text/plain,*/*"):
     if not safe_url(url):
         raise ValueError("URL 非公网 HTTP(S) 地址，已拒绝请求")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept, "Cache-Control": "no-cache"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
+    opener = urllib.request.build_opener(PublicOnlyRedirect())
+    with opener.open(req, timeout=TIMEOUT) as response:
         body = response.read(MAX_BODY + 1)
         if len(body) > MAX_BODY:
             raise ValueError("响应超过 5MB")
@@ -179,7 +186,8 @@ def check_source(item, do_decode=True):
             out["detail_ok"] = any(x["detail_ok"] for x in out["discovered_sites"])
             decoded = [x["decode_ok"] for x in out["discovered_sites"] if x["decode_ok"] is not None]
             out["decode_ok"] = any(decoded) if decoded else None
-        out["note"] = "结构可用不等于授权有效；站点搜索、详情、解码分层记录。影视仓 App 实际播放无法由云端替代验证。"
+        out["quality_score"] = min(100, (15 if out["http_ok"] else 0) + (10 if out["json_ok"] else 0) + (15 if out["structure_ok"] else 0) + (30 if out["search_ok"] else 0) + (30 if out["detail_ok"] else 0) + (10 if out["decode_ok"] is True else 0))
+        out["note"] = "结构可用不等于授权有效；站点搜索、详情、解码分层记录。连续两次健康检查后才启用，连续三次失败后暂停；影视仓 App 实际播放无法由云端替代验证。"
     except Exception as exc:
         out["note"] = type(exc).__name__ + ": " + str(exc)[:180]
     out["elapsed_ms"] = round((time.monotonic() - started) * 1000)
@@ -187,17 +195,20 @@ def check_source(item, do_decode=True):
     return out
 
 def apply_lifecycle(results, previous):
-    """Retire sources after three consecutive failures; keep the original registry intact."""
+    """Require two consecutive healthy checks to activate; retire after three failures and recover after two passes."""
     old = {x.get("url"): x for x in previous if x.get("url")}
     for item in results:
         prior = old.get(item.get("url"), {})
         probeable = any(s.get("api") for s in item.get("discovered_sites", []))
-        passed = item.get("authorized") and item.get("http_ok") and item.get("structure_ok") and (not probeable or (item.get("search_ok") and item.get("detail_ok")))
-        streak = 0 if passed else int(prior.get("failure_streak", 0)) + 1
-        item["failure_streak"] = streak
-        item["retired"] = bool(item.get("authorized")) and streak >= 3
+        passed = bool(item.get("authorized")) and bool(item.get("http_ok")) and bool(item.get("structure_ok")) and (not probeable or (item.get("search_ok") and item.get("detail_ok")))
+        failure_streak = 0 if passed else int(prior.get("failure_streak", 0)) + 1
+        success_streak = int(prior.get("success_streak", 0)) + 1 if passed else 0
+        item["failure_streak"] = failure_streak
+        item["success_streak"] = success_streak
+        item["retired"] = bool(item.get("authorized")) and failure_streak >= 3
         healthy = [s for s in item.get("discovered_sites", []) if s.get("search_ok") and s.get("detail_ok")]
-        item["active"] = bool(item.get("authorized")) and bool(healthy) and not item["retired"]
+        item["active"] = bool(item.get("authorized")) and bool(healthy) and success_streak >= 2 and not item["retired"]
+        item["stability"] = "稳定" if item["active"] else ("恢复观察" if passed and healthy else ("已暂停" if item["retired"] else "观察中"))
     return results
 
 def main():
@@ -230,12 +241,14 @@ def main():
         "decode_ok": sum(x.get("decode_ok") is True for x in results),
         "app_playback_unverified": sum(x["app_playback_ok"] is None for x in results),
         "active": sum(x.get("active", False) for x in results),
-        "retired": sum(x.get("retired", False) for x in results)
+        "retired": sum(x.get("retired", False) for x in results),
+        "observing": sum(x.get("stability") == "观察中" or x.get("stability") == "恢复观察" for x in results)
     }
-    report = {"schema_version": 3, "checked_at": now(), "summary": summary, "results": results,
+    report = {"schema_version": 4, "checked_at": now(), "summary": summary, "results": results,
               "limitations": ["授权由仓库维护者声明，工具不具备法律确权能力",
                               "ffprobe 成功仅代表当前运行环境可解码样本流",
-                              "影视仓客户端实际播放必须在目标设备/客户端中验证"]}
+                              "影视仓客户端实际播放必须在目标设备/客户端中验证",
+                              "连续两次检查通过后才进入稳定可用列表；连续三次失败后暂停，之后可经连续两次成功恢复"]}
     (ROOT / "results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), "utf-8")
     print(json.dumps(summary, ensure_ascii=False))
     for x in results:
