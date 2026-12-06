@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T07:54:53+00:00",
+  "generated_at": "2026-12-06T07:56:54+00:00",
   "summary": {
     "queries": 10,
-    "candidates": 13,
-    "repositories_inspected": 11,
-    "config_files_checked": 29,
-    "valid_config_files": 17,
+    "candidates": 12,
+    "repositories_inspected": 10,
+    "config_files_checked": 23,
+    "valid_config_files": 14,
     "child_configs_fetched": 3,
     "site_api_candidates_extracted": 17,
     "remote_script_refs": 9,
-    "review_required": 13,
+    "review_required": 12,
     "auto_activated": 0
   },
   "policy": "候选仓库仅作静态配置检查。代码许可证不等于影视内容授权。提取出的站点 API 不会被请求、不会进入可用源列表；只有明确授权的 API 才进入深度检测。所有远程脚本/爬虫均不执行。",
@@ -113,141 +113,6 @@
         "site_api_candidates": [],
         "script_refs": [],
         "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "khw934/TV",
-      "description": "📺TVBox、影视仓、影迷配置文件，自动更新，可自定义配置，可用于IPTV电视，自定义频道菜单，定时自动更新模板直播源接口，过滤ipv4/ipv6接口，按响应时间、分辨率综合排序，保证时效性🚀 | Auto-updating TVBox configs, customizable for IPTV, custom channel menus, scheduled live source updates, filters ipv4/ipv6 interfaces, sorts by response time, resolution, ensures timeliness",
-      "url": "https://github.com/khw934/TV",
-      "default_branch": "master",
-      "license": "MIT",
-      "stars": 16,
-      "updated_at": "2026-12-06T03:16:00Z",
-      "category": "tvbox",
-      "discovery_score": 3,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 6,
-        "valid_config_files": 3,
-        "config_checks": [
-          {
-            "path": "source.json",
-            "format": "tvbox_multi_repo",
-            "structure_ok": true,
-            "site_count": 0,
-            "repo_count": 11,
-            "repo_url_candidates": [
-              {
-                "name": "饭太硬",
-                "url": "http://www.饭太硬.com/tv"
-              },
-              {
-                "name": "饭太硬（备用）",
-                "url": "http://fan.xxooo.cf/tv"
-              },
-              {
-                "name": "小米",
-                "url": "http://xhww.fun/小米/DEMO.json"
-              },
-              {
-                "name": "肥猫",
-                "url": "http://肥猫.live"
-              },
-              {
-                "name": "菜妮丝",
-                "url": "https://tvbox.cainisi.cf"
-              },
-              {
-                "name": "南风",
-                "url": "https://agit.ai/Yoursmile7/TVBox/raw/branch/master/XC.json"
-              },
-              {
-                "name": "骚零",
-                "url": "https://100km.top/0"
-              },
-              {
-                "name": "天天开心",
-                "url": "http://tv.rihou.cc/天天开心"
-              },
-              {
-                "name": "荷城茶秀",
-                "url": "http://rihou.cc:88/荷城茶秀"
-              },
-              {
-                "name": "短剧频道",
-                "url": "https://agit.ai/hu/hcr/raw/branch/master/短剧.json"
-              },
-              {
-                "name": "少儿频道",
-                "url": "https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer"
-              }
-            ],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "output/ipv4/result.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 230,
-            "stream_url_count": 175,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "output/ipv6/result.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 2273,
-            "stream_url_count": 2265,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [
-          {
-            "name": "饭太硬",
-            "url": "http://www.饭太硬.com/tv",
-            "fetch_ok": false,
-            "structure_ok": false,
-            "format": "unreadable",
-            "error": "UnicodeEncodeError: 'latin-1' codec can't encode characters in position 4-6: ordinal not in range(256)"
-          },
-          {
-            "name": "饭太硬（备用）",
-            "url": "http://fan.xxooo.cf/tv",
-            "fetch_ok": false,
-            "structure_ok": false,
-            "format": "unreadable",
-            "error": "ValueError: 仅允许读取公网 HTTP(S) 配置地址"
-          },
-          {
-            "name": "小米",
-            "url": "http://xhww.fun/小米/DEMO.json",
-            "fetch_ok": false,
-            "structure_ok": false,
-            "format": "unreadable",
-            "error": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-6: ordinal not in range(128)"
-          }
-        ],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
