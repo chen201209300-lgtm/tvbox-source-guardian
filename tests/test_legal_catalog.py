@@ -18,7 +18,7 @@ class LegalCatalogTests(unittest.TestCase):
 
     def test_build_item_requires_license_and_probe(self):
         def metadata(url):
-            return {"metadata":{"title":"Demo","licenseurl":"https://creativecommons.org/publicdomain/zero/1.0/"},
+            return {"metadata":{"title":"Demo","licenseurl":"https://creativecommons.org/publicdomain/zero/1.0/","collection":["prelinger"]},
                     "files":[{"name":"demo.mp4","size":"1000","format":"MPEG4"}]}
         item = build_item("demo", {"title":"Demo"}, metadata, lambda url: {"ok": True, "final_url":url,"method":"test"})
         self.assertEqual(item["rights_status"], "explicit_allowlisted_license")
