@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T07:22:31+00:00",
+  "generated_at": "2026-12-06T07:26:36+00:00",
   "summary": {
     "queries": 10,
     "candidates": 14,
     "repositories_inspected": 12,
-    "valid_config_files": 11,
-    "site_api_candidates_extracted": 35,
+    "valid_config_files": 13,
+    "site_api_candidates_extracted": 25,
     "review_required": 14,
     "auto_activated": 0
   },
@@ -38,7 +38,9 @@
             "stream_url_count": 237,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -47,7 +49,9 @@
             "structure_ok": false,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -56,11 +60,15 @@
             "structure_ok": false,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
         "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -93,11 +101,15 @@
             "stream_url_count": 37,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
         "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -128,18 +140,11 @@
             "structure_ok": true,
             "site_count": 290,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [
-              {
-                "name": "🌏 爱壹帆 (海外)",
-                "api": "https://zoe.im/tvbox/sites/aiyifan/spider.js?v=f5a26a1a&t=1796478850034"
-              },
               {
                 "name": "🔥 暴风",
                 "api": "https://bfzyapi.com/api.php/provide/vod"
-              },
-              {
-                "name": "🎞 低端影视",
-                "api": "https://zoe.im/tvbox/sites/ddys/spider.js?v=6e848abf&t=1796478850035"
               },
               {
                 "name": "⚡ 非凡资源",
@@ -170,6 +175,16 @@
                 "api": "http://ffzy5.tv/api.php/provide/vod"
               }
             ],
+            "script_refs": [
+              {
+                "name": "🌏 爱壹帆 (海外)",
+                "api": "https://zoe.im/tvbox/sites/aiyifan/spider.js?v=f5a26a1a&t=1796478850034"
+              },
+              {
+                "name": "🎞 低端影视",
+                "api": "https://zoe.im/tvbox/sites/ddys/spider.js?v=6e848abf&t=1796478850035"
+              }
+            ],
             "fetch_ok": true
           },
           {
@@ -180,22 +195,16 @@
             "stream_url_count": 16,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
         "site_api_candidates": [
           {
-            "name": "🌏 爱壹帆 (海外)",
-            "api": "https://zoe.im/tvbox/sites/aiyifan/spider.js?v=f5a26a1a&t=1796478850034"
-          },
-          {
             "name": "🔥 暴风",
             "api": "https://bfzyapi.com/api.php/provide/vod"
-          },
-          {
-            "name": "🎞 低端影视",
-            "api": "https://zoe.im/tvbox/sites/ddys/spider.js?v=6e848abf&t=1796478850035"
           },
           {
             "name": "⚡ 非凡资源",
@@ -226,6 +235,17 @@
             "api": "http://ffzy5.tv/api.php/provide/vod"
           }
         ],
+        "script_refs": [
+          {
+            "name": "🌏 爱壹帆 (海外)",
+            "api": "https://zoe.im/tvbox/sites/aiyifan/spider.js?v=f5a26a1a&t=1796478850034"
+          },
+          {
+            "name": "🎞 低端影视",
+            "api": "https://zoe.im/tvbox/sites/ddys/spider.js?v=6e848abf&t=1796478850035"
+          }
+        ],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -258,7 +278,9 @@
             "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -269,7 +291,9 @@
             "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -280,11 +304,15 @@
             "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
         "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -317,11 +345,15 @@
             "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
         "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -352,7 +384,9 @@
             "structure_ok": true,
             "site_count": 298,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -361,7 +395,9 @@
             "structure_ok": true,
             "site_count": 298,
             "repo_count": 0,
-            "site_api_candidates": [
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [
               {
                 "name": "请勿相信视频中任何广告",
                 "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/drpy2.min.js"
@@ -405,11 +441,14 @@
             "stream_url_count": 14,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
-        "site_api_candidates": [
+        "site_api_candidates": [],
+        "script_refs": [
           {
             "name": "请勿相信视频中任何广告",
             "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/drpy2.min.js"
@@ -443,6 +482,7 @@
             "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/alist.min.js"
           }
         ],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -473,7 +513,9 @@
             "structure_ok": false,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -482,7 +524,9 @@
             "structure_ok": false,
             "site_count": 0,
             "repo_count": 10,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -491,11 +535,15 @@
             "structure_ok": false,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
         "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -521,6 +569,8 @@
         "valid_config_files": 0,
         "config_checks": [],
         "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "仓库检查失败",
@@ -542,8 +592,8 @@
       "note": "人工维护的高相关候选；内容授权未认定。",
       "inspection": {
         "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 2,
+        "config_files_checked": 6,
+        "valid_config_files": 4,
         "config_checks": [
           {
             "path": "dist/official.json",
@@ -551,6 +601,7 @@
             "structure_ok": true,
             "site_count": 160,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [
               {
                 "name": "🐉┃索尼┃高清·ok线路1",
@@ -621,6 +672,7 @@
                 "api": "https://360zy.com/api.php/provide/vod?"
               }
             ],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -629,7 +681,98 @@
             "structure_ok": true,
             "site_count": 0,
             "repo_count": 22,
+            "repo_url_candidates": [
+              {
+                "name": "王二小",
+                "url": "https://9280.kstore.vip/newwex.json"
+              },
+              {
+                "name": "俊哥",
+                "url": "http://home.jundie.top:81/top98.json"
+              },
+              {
+                "name": "小盒子",
+                "url": "http://xhztv.top/xhz"
+              },
+              {
+                "name": "小盒子4K",
+                "url": "http://xhztv.top/4k.json"
+              },
+              {
+                "name": "二月红接口",
+                "url": "https://700sjro44343.vicp.fun/eggp/0211/tv.json"
+              },
+              {
+                "name": "饭太硬",
+                "url": "https://qist.wyfc.qzz.io/fty.json"
+              },
+              {
+                "name": "潇洒",
+                "url": "https://qist.wyfc.qzz.io/xiaosa/api.json"
+              },
+              {
+                "name": "牛二",
+                "url": "https://9280.kstore.space/newwex.json"
+              },
+              {
+                "name": "饭太硬备用",
+                "url": "https://fty.888484.xyz/tv"
+              },
+              {
+                "name": "ok线路1",
+                "url": "https://raw.liucn.cc/box/m.json"
+              },
+              {
+                "name": "荐片",
+                "url": "https://tv.203511.xyz/0821.json"
+              },
+              {
+                "name": "my interface",
+                "url": "http://124.223.214.31:8/api.json"
+              },
+              {
+                "name": "1号VIP源",
+                "url": "https://700sjro44343.vicp.fun/vip/vip/tv.json"
+              },
+              {
+                "name": "软件内置源",
+                "url": "http://47.96.82.41:5188/api.json"
+              },
+              {
+                "name": "ok线路2",
+                "url": "https://gist.githubusercontent.com/ph7368/20ee6c7b64d77d82f8f4162cdd04ad61/raw/gistfile1.txt"
+              },
+              {
+                "name": "11号托管源",
+                "url": "https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json"
+              },
+              {
+                "name": "摸鱼儿",
+                "url": "https://6800.kstore.vip/fish.json"
+              },
+              {
+                "name": "牛儿",
+                "url": "https://9280.kstore.space/wex.json"
+              },
+              {
+                "name": "拾光",
+                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json"
+              },
+              {
+                "name": "神秘大佬",
+                "url": "https://g.33445500.xyz/https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/jsm.json"
+              },
+              {
+                "name": "潇洒Github备用",
+                "url": "https://g.33445500.xyz/https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/api.json"
+              },
+              {
+                "name": "金鹰",
+                "url": "http://550.3vcn.work/wdjyys.json"
+              }
+            ],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -638,7 +781,9 @@
             "structure_ok": false,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
@@ -712,6 +857,57 @@
             "api": "https://360zy.com/api.php/provide/vod?"
           }
         ],
+        "script_refs": [
+          {
+            "name": "爱看机器人(DRPY)",
+            "api": "http://home.jundie.top:666/JS/dr_py/libs/drpy.min.js"
+          }
+        ],
+        "child_config_checks": [
+          {
+            "name": "王二小",
+            "url": "https://9280.kstore.vip/newwex.json",
+            "format": "tvbox_single_repo",
+            "structure_ok": true,
+            "site_count": 98,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "name": "俊哥",
+            "url": "http://home.jundie.top:81/top98.json",
+            "format": "tvbox_single_repo",
+            "structure_ok": true,
+            "site_count": 24,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [
+              {
+                "name": "爱看机器人(DRPY)",
+                "api": "http://home.jundie.top:666/JS/dr_py/libs/drpy.min.js"
+              }
+            ],
+            "fetch_ok": true
+          },
+          {
+            "name": "小盒子",
+            "url": "http://xhztv.top/xhz",
+            "format": "unknown",
+            "structure_ok": false,
+            "channel_count": 0,
+            "stream_url_count": 0,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -737,6 +933,8 @@
         "valid_config_files": 0,
         "config_checks": [],
         "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "仓库可访问，未找到可识别配置文件",
@@ -769,7 +967,9 @@
             "stream_url_count": 1,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -780,7 +980,9 @@
             "stream_url_count": 54,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -789,11 +991,15 @@
             "structure_ok": false,
             "site_count": 0,
             "repo_count": 9,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
         "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -826,7 +1032,9 @@
             "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -837,7 +1045,9 @@
             "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           },
           {
@@ -848,11 +1058,15 @@
             "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
+            "repo_url_candidates": [],
             "site_api_candidates": [],
+            "script_refs": [],
             "fetch_ok": true
           }
         ],
         "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
@@ -888,5 +1102,14 @@
       "note": "人工维护的高相关候选；内容授权未认定。"
     }
   ],
-  "errors": []
+  "errors": [
+    {
+      "query": "open source IPTV playlist legal free channels",
+      "error": "HTTPError: HTTP Error 403: rate limit exceeded"
+    },
+    {
+      "query": "public domain video API in:name,description,readme",
+      "error": "HTTPError: HTTP Error 403: rate limit exceeded"
+    }
+  ]
 }
