@@ -75,3 +75,4 @@ python monitor.py
 许可白名单不包含 CC BY-NC、CC BY-ND、未知许可或无许可声明项目。仅凭上传者自填许可不足以证明权利，因此额外要求条目属于 Prelinger 官方策展馆藏；排除普通用户上传的同许可标记条目。Prelinger 说明其在线馆藏中每个影片均经过版权状态检查，但具体作品仍以条目页所列 CC 许可为准。每个条目均链接回 Internet Archive 原始页面供核验。云端媒体探测成功不代表用户所在地或影视仓客户端一定能播放；设备播放状态明确保持为未验证。该目录不是未经授权第三方影视源的替代包装，也不收录破解、盗版或付费源。
 
 数据接口依据：Internet Archive [Metadata API](https://archive.org/developers/md-read.html) 与 [metadata 字段说明](https://internetarchive.readthedocs.io/en/stable/metadata.html)。
+\n\n## 公布的 Xtream Movies 源\n\n网站展示 Archive Watch 公开发布的 Xtream Codes Movies/VOD 接入信息，并由 `archivewatch_probe.py` 每次自动任务执行只读检测：登录、VOD 分类、影片列表、影片详情及最多三个样本的 ffprobe。该服务在其官网公开服务器和演示账号，并提供 IPTV 集成说明。仅建议使用 Movies/VOD；其版权审查说明明确表示电视连续剧尚未经过同等版权审核，因此本项目不将 Series 标记为已验证。服务商的版权筛选并非法律保证，逐片信息仍以其 vetting 说明为准。\n\n- Provider: https://archivewatch.org/\n- IPTV integration: https://archivewatch.org/ (Feeds & Integrations)\n- Rights / playback vetting: https://archivewatch.org/vetting/\n

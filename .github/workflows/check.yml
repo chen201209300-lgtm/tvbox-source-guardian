@@ -9,7 +9,7 @@ on:
       - "sources.json"
       - "monitor.py"
       - "discover.py"
-      - "legal_catalog.py"
+      - "legal_catalog.py"\n      - "archivewatch_probe.py"\n      - "archivewatch-status.json"
       - "legal-media.json"
       - "index.html"
       - "tests/**"
@@ -40,7 +40,7 @@ jobs:
           sudo apt-get install -y ffmpeg
       - name: Syntax and unit tests
         run: |
-          python -m py_compile monitor.py legal_catalog.py
+          python -m py_compile monitor.py legal_catalog.py archivewatch_probe.py
           python -m unittest discover -s tests -v
           python - <<'PY'
           from pathlib import Path
@@ -60,11 +60,11 @@ jobs:
         run: python monitor.py
       - name: Build legal public-domain and Creative Commons video catalog
         run: python legal_catalog.py
-      - name: Persist report and filtered export
+      - name: Check Archive Watch public Movies API\n        run: python archivewatch_probe.py\n      - name: Persist report and filtered export
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results.json usable-sources.json discovery-candidates.json legal-media.json legal-media.m3u
+          git add results.json usable-sources.json discovery-candidates.json legal-media.json legal-media.m3u archivewatch-status.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh source health report [skip ci]"
             git push
