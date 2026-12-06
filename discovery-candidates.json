@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T07:37:09+00:00",
+  "generated_at": "2026-12-06T07:47:01+00:00",
   "summary": {
     "queries": 10,
     "candidates": 14,
     "repositories_inspected": 12,
-    "config_files_checked": 34,
-    "valid_config_files": 18,
+    "config_files_checked": 37,
+    "valid_config_files": 19,
     "child_configs_fetched": 6,
     "site_api_candidates_extracted": 17,
     "remote_script_refs": 9,
@@ -75,33 +75,6 @@
         "site_apis_tested": false,
         "media_playback_tested": false,
         "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "ShashankS1011/Arkiv",
-      "description": "Production-grade Android application built in Kotlin & Material 3 to search, inspect, download items from archive.org and check Wayback Machine snapshots.",
-      "url": "https://github.com/ShashankS1011/Arkiv",
-      "default_branch": "main",
-      "license": "NOASSERTION",
-      "stars": 0,
-      "updated_at": "2026-12-06T07:35:05Z",
-      "category": "open_media",
-      "discovery_score": 3,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 0,
-        "valid_config_files": 0,
-        "config_checks": [],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "仓库可访问，未找到可识别配置文件",
         "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
       }
     },
@@ -315,7 +288,7 @@
       "default_branch": "main",
       "license": "未声明",
       "stars": 0,
-      "updated_at": "2026-12-06T07:04:05Z",
+      "updated_at": "2026-12-06T07:42:55Z",
       "category": "tvbox",
       "discovery_score": 1,
       "status": "待审核",
@@ -430,6 +403,69 @@
             "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/alist.min.js"
           }
         ],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
+      "name": "Jwtpower/tvbox-hk-mo",
+      "description": "TVBox Hong Kong / Macau / Taiwan live playlist, auto-updated (HD only)",
+      "url": "https://github.com/Jwtpower/tvbox-hk-mo",
+      "default_branch": "main",
+      "license": "未声明",
+      "stars": 0,
+      "updated_at": "2026-12-06T07:30:36Z",
+      "category": "tvbox",
+      "discovery_score": 1,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 3,
+        "valid_config_files": 1,
+        "config_checks": [
+          {
+            "path": "build/test-playlist/hmtv-test.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 5,
+            "stream_url_count": 5,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "build/test-playlist/test-config.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "tvbox-config.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [],
+        "script_refs": [],
         "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
