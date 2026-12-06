@@ -9,7 +9,7 @@ SERVER = "https://archivewatch-pulse.benwilkoff.workers.dev"
 USERNAME = "archivewatch"
 PASSWORD = "archivewatch"
 UA = "TVBox-Source-Guardian/5.0 (public Movies API health check)"
-TIMEOUT = 15
+TIMEOUT = 45
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -37,7 +37,7 @@ def request_json(url):
         raise ValueError("目标地址不在允许的公开服务域名")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json", "Cache-Control": "no-cache"})
     with urllib.request.build_opener(SafeRedirect()).open(req, timeout=TIMEOUT) as r:
-        raw = r.read(8_000_000)
+        raw = r.read(50_000_000)
         return r.status, json.loads(raw.decode("utf-8-sig"))
 
 def api_url(action=None, extra=None):
