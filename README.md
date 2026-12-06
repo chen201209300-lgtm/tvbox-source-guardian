@@ -15,7 +15,9 @@
 
 ## 添加你有权检测的来源
 
-编辑 `sources.json`：
+编辑 `sources.json` 的 `sources` 数组：
+
+旧版已有的三个来源已保存在 `pending_review`，不会被主动探测或推荐；确认具备相应使用/检测授权后，再迁移到 `sources` 并填写授权依据。
 
 ```json
 {

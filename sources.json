@@ -1,5 +1,34 @@
 {
   "schema_version": 3,
-  "policy": "仅主动检测由仓库维护者明确确认有权访问/检测的接口。authorized=true 必须同时填写 authorization_basis；未确认授权的公开目录仅能作为待审核候选，不会进入推荐结果。",
-  "sources": []
+  "policy": "仅主动检测由仓库维护者明确确认有权访问/检测的接口。authorized=true 必须同时填写 authorization_basis；未确认授权的公开目录仅作为待审核候选，不会进入推荐结果。",
+  "sources": [],
+  "pending_review": [
+    {
+      "name": "TVboxorg 官方聚合配置（社区维护）",
+      "url": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json",
+      "kind": "tvbox_config",
+      "authorized": false,
+      "authorization_basis": "",
+      "homepage": "https://github.com/TVboxorg/TVbox",
+      "note": "保留自旧版 sources.json；第三方站点授权状态未逐项核实，暂不检测。"
+    },
+    {
+      "name": "NASA Image and Video Library（官方媒体目录）",
+      "url": "https://images-api.nasa.gov/search?q=apollo&media_type=video",
+      "kind": "nasa_media",
+      "authorized": false,
+      "authorization_basis": "",
+      "homepage": "https://images.nasa.gov/",
+      "note": "保留自旧版 sources.json；逐条素材权利声明仍需核验，暂不检测。"
+    },
+    {
+      "name": "Internet Archive Feature Films（公开数字馆藏）",
+      "url": "https://archive.org/advancedsearch.php?q=mediatype%3Amovies%20AND%20collection%3Afeature_films&fl%5B%5D=identifier&fl%5B%5D=title&rows=2&page=1&output=json",
+      "kind": "archive_search",
+      "authorized": false,
+      "authorization_basis": "",
+      "homepage": "https://archive.org/details/feature_films",
+      "note": "保留自旧版 sources.json；馆藏不代表每部作品均为公有领域，暂不检测。"
+    }
+  ]
 }
