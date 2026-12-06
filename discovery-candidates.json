@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T07:56:54+00:00",
+  "generated_at": "2026-12-06T08:03:19+00:00",
   "summary": {
     "queries": 10,
-    "candidates": 12,
-    "repositories_inspected": 10,
-    "config_files_checked": 23,
-    "valid_config_files": 14,
+    "candidates": 10,
+    "repositories_inspected": 8,
+    "config_files_checked": 17,
+    "valid_config_files": 10,
     "child_configs_fetched": 3,
     "site_api_candidates_extracted": 17,
-    "remote_script_refs": 9,
-    "review_required": 12,
+    "remote_script_refs": 1,
+    "review_required": 10,
     "auto_activated": 0
   },
   "policy": "候选仓库仅作静态配置检查。代码许可证不等于影视内容授权。提取出的站点 API 不会被请求、不会进入可用源列表；只有明确授权的 API 才进入深度检测。所有远程脚本/爬虫均不执行。",
@@ -169,198 +169,6 @@
             "format": "tvbox_single_repo",
             "structure_ok": true,
             "site_count": 98,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "honey52160/tvbox-unipkg",
-      "description": "TVBox universal source package: jar spider reverse-engineered to JS spiders (L0/L1/L2), standard TVBox config format",
-      "url": "https://github.com/honey52160/tvbox-unipkg",
-      "default_branch": "main",
-      "license": "未声明",
-      "stars": 0,
-      "updated_at": "2026-12-06T07:42:55Z",
-      "category": "tvbox",
-      "discovery_score": 1,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 3,
-        "config_checks": [
-          {
-            "path": "config.json",
-            "format": "tvbox_single_repo",
-            "structure_ok": true,
-            "site_count": 298,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "config.local.json",
-            "format": "tvbox_single_repo",
-            "structure_ok": true,
-            "site_count": 298,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [
-              {
-                "name": "请勿相信视频中任何广告",
-                "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/drpy2.min.js"
-              },
-              {
-                "name": "搜索 | 路飞[js]",
-                "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/lf_search3_min.js"
-              },
-              {
-                "name": "路飞 | 磁力[js]",
-                "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/lf_p2p2_min.js"
-              },
-              {
-                "name": "电视 | 直播[js]",
-                "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/lf_live_min.js"
-              },
-              {
-                "name": "搜索 | 豆瓣[jar]",
-                "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/js/csp_Douban.js"
-              },
-              {
-                "name": "MV | 音悦台[jar]",
-                "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/js/csp_Yinyuetai.js"
-              },
-              {
-                "name": "体育 | 抓饭体育[js]",
-                "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/drpy.min.js"
-              },
-              {
-                "name": "网盘 | Alist[js]",
-                "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/alist.min.js"
-              }
-            ],
-            "fetch_ok": true
-          },
-          {
-            "path": "js/lf_live.txt",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 0,
-            "stream_url_count": 14,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [
-          {
-            "name": "请勿相信视频中任何广告",
-            "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/drpy2.min.js"
-          },
-          {
-            "name": "搜索 | 路飞[js]",
-            "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/lf_search3_min.js"
-          },
-          {
-            "name": "路飞 | 磁力[js]",
-            "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/lf_p2p2_min.js"
-          },
-          {
-            "name": "电视 | 直播[js]",
-            "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/lf_live_min.js"
-          },
-          {
-            "name": "搜索 | 豆瓣[jar]",
-            "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/js/csp_Douban.js"
-          },
-          {
-            "name": "MV | 音悦台[jar]",
-            "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/js/csp_Yinyuetai.js"
-          },
-          {
-            "name": "体育 | 抓饭体育[js]",
-            "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/drpy.min.js"
-          },
-          {
-            "name": "网盘 | Alist[js]",
-            "api": "https://raw.githubusercontent.com/honey52160/tvbox-unipkg/main/lib/alist.min.js"
-          }
-        ],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "Jwtpower/tvbox-hk-mo",
-      "description": "TVBox Hong Kong / Macau / Taiwan live playlist, auto-updated (HD only)",
-      "url": "https://github.com/Jwtpower/tvbox-hk-mo",
-      "default_branch": "main",
-      "license": "未声明",
-      "stars": 0,
-      "updated_at": "2026-12-06T07:30:36Z",
-      "category": "tvbox",
-      "discovery_score": 1,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 1,
-        "config_checks": [
-          {
-            "path": "build/test-playlist/hmtv-test.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 5,
-            "stream_url_count": 5,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "build/test-playlist/test-config.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "tvbox-config.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
             "site_api_candidates": [],

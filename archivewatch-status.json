@@ -1,0 +1,18 @@
+{
+  "provider": "Archive Watch",
+  "server": "https://archivewatch-pulse.benwilkoff.workers.dev",
+  "username": "archivewatch",
+  "checked_at": "2026-12-06T08:04:20+00:00",
+  "login_ok": true,
+  "vod_categories_ok": true,
+  "vod_streams_ok": false,
+  "vod_details_ok": false,
+  "media_probe_ok": false,
+  "device_playback": "not_verified",
+  "series_rights_audit": "not_verified",
+  "movie_count": 0,
+  "category_count": 8,
+  "samples": [],
+  "error": "JSONDecodeError: Unterminated string starting at: line 1 column 7992885 (char 7992884)",
+  "summary": "仅检查公开发布的 Movies/VOD API；Series 未纳入版权通过结论。云端 ffprobe 通过不代表电视端影视仓播放成功。"
+}
