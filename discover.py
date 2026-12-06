@@ -5,6 +5,7 @@ The scanner never executes repository code, spiders, plugins, JavaScript, or rem
 site APIs. Public repository visibility is not proof of content/playback rights.
 """
 import json
+import os
 import time
 import urllib.parse
 import urllib.request
@@ -57,9 +58,13 @@ def relevant(item, category):
     return False
 
 def request_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/vnd.github+json"})
+    headers = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=18) as response:
-        return json.loads(response.read(2_000_000).decode("utf-8"))
+        return json.loads(response.read(8_000_000).decode("utf-8"))
 
 def is_public_http_url(url):
     parsed = urllib.parse.urlparse(str(url or ""))
@@ -199,8 +204,12 @@ def inspect_github_repo(candidate, get=request_json, raw_fetch=fetch_raw_config,
         paths = [entry.get("path", "") for entry in tree.get("tree", [])
                  if entry.get("type") == "blob" and entry.get("path", "").lower().endswith((".json", ".m3u", ".m3u8", ".txt"))]
         paths = [path for path in paths if not any(x in path.lower() for x in (
-            "package-lock", "yarn.lock", "pnpm-lock", "node_modules", "vendor/", "test/", "example/"
+            "package-lock", "yarn.lock", "pnpm-lock", "node_modules", "vendor/", "test/", "example/",
+            "alias.txt", "blacklist", "filter", "robots.txt", "readme", "demo.txt", "expected/"
         ))]
+        paths = [path for path in paths if not path.lower().endswith(".txt") or any(
+            term in path.lower() for term in ("live", "playlist", "source", "tvbox", "iptv", "stream", "channel", "m3u")
+        )]
         preferred = [path for path in paths if any(x in path.lower() for x in (
             "tvbox", "config", "official", "source", "iptv", "playlist", "live"
         ))]
@@ -251,7 +260,7 @@ def inspect_github_repo(candidate, get=request_json, raw_fetch=fetch_raw_config,
         result["site_api_candidates"] = list(api_candidates.values())[:100]
         result["script_refs"] = list(script_refs.values())[:100]
         result["inspection_status"] = "配置文件已检查" if result["config_files_checked"] else "仓库可访问，未找到可识别配置文件"
-        result["note"] = "仅检查公开仓库元数据、静态 JSON/M3U 文件结构并提取站点 API 候选；未请求第三方站点 API、未播放媒体、未执行任何远程脚本。"
+        result["note"] = "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
     except Exception as exc:
         result["inspection_status"] = "仓库检查失败"
         result["note"] = type(exc).__name__ + ": " + str(exc)[:160]
@@ -312,14 +321,18 @@ def discover(search=request_json, repo_inspector=inspect_github_repo):
         inspected += 1
 
     api_count = sum(len(item.get("inspection", {}).get("site_api_candidates", [])) for item in candidates)
+    script_count = sum(len(item.get("inspection", {}).get("script_refs", [])) for item in candidates)
+    checked_files = sum(item.get("inspection", {}).get("config_files_checked", 0) for item in candidates)
+    child_fetched = sum(sum(1 for child in item.get("inspection", {}).get("child_config_checks", []) if child.get("fetch_ok")) for item in candidates)
     valid_files = sum(item.get("inspection", {}).get("valid_config_files", 0) for item in candidates)
     return {
         "schema_version": 2,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "summary": {
             "queries": len(QUERIES), "candidates": len(candidates),
-            "repositories_inspected": inspected, "valid_config_files": valid_files,
-            "site_api_candidates_extracted": api_count,
+            "repositories_inspected": inspected, "config_files_checked": checked_files,
+            "valid_config_files": valid_files, "child_configs_fetched": child_fetched,
+            "site_api_candidates_extracted": api_count, "remote_script_refs": script_count,
             "review_required": len(candidates), "auto_activated": 0
         },
         "policy": "候选仓库仅作静态配置检查。代码许可证不等于影视内容授权。提取出的站点 API 不会被请求、不会进入可用源列表；只有明确授权的 API 才进入深度检测。所有远程脚本/爬虫均不执行。",

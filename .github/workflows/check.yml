@@ -51,6 +51,8 @@ jobs:
           PY
           node --check /tmp/guardian.js
       - name: Discover candidate repositories
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python discover.py
       - name: Run authorized-source diagnostics
         run: python monitor.py
