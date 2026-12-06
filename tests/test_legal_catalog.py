@@ -5,6 +5,7 @@ class LegalCatalogTests(unittest.TestCase):
     def test_only_allowlisted_licenses_pass(self):
         self.assertEqual(canonical_license("https://creativecommons.org/publicdomain/zero/1.0/"), "https://creativecommons.org/publicdomain/zero/1.0/")
         self.assertEqual(canonical_license("https://creativecommons.org/licenses/by-nc/4.0/"), "")
+        self.assertEqual(canonical_license("http://creativecommons.org/licenses/publicdomain/"), "https://creativecommons.org/licenses/publicdomain/")
         self.assertEqual(canonical_license(""), "")
 
     def test_mp4_picker_skips_private_preview_and_large_files(self):

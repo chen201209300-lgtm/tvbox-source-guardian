@@ -24,6 +24,7 @@ MAX_ITEMS = 24
 TRUSTED_COLLECTIONS = {"prelinger"}
 MAX_FILE_BYTES = 1_500_000_000
 LICENSES = {
+    "https://creativecommons.org/licenses/publicdomain/": "Prelinger Public Domain Dedication",
     "https://creativecommons.org/publicdomain/zero/1.0/": "CC0 1.0",
     "https://creativecommons.org/publicdomain/mark/1.0/": "Public Domain Mark 1.0",
     "https://creativecommons.org/licenses/by/4.0/": "CC BY 4.0",
@@ -211,7 +212,10 @@ def write_outputs(catalog):
     lines = ["#EXTM3U"]
     for item in catalog["items"]:
         title = item["title"].replace("\r", " ").replace("\n", " ").replace(",", " ").replace(chr(34), "")
-        lines += [f'#EXTINF:-1 group-title="开放授权影片" tvg-name="{title}",{title}',
+        lines += [f'# Source: {item["page_url"]}',
+                  f'# License: {item["license"]} ({item["license_url"]})',
+                  f'# Attribution: {item.get("creator") or "Prelinger Archives"}',
+                  f'#EXTINF:-1 group-title="开放授权影片" tvg-name="{title}",{title}',
                   item["media_url"]]
     (ROOT / "legal-media.m3u").write_text("\n".join(lines) + "\n", "utf-8")
 
