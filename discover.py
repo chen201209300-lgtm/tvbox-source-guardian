@@ -177,7 +177,7 @@ def rank_repo(item, category):
         "note": "仓库元数据已发现；内容授权和实际播放尚未验证。"
     }
 
-def inspect_github_repo(candidate, get=request_json, raw_fetch=fetch_raw_config):
+def inspect_github_repo(candidate, get=request_json, raw_fetch=fetch_raw_config, child_fetch=fetch_public_config):
     """Check repository and inspect up to three static data files. Never call site APIs."""
     result = {
         "repo_available": False, "config_files_checked": 0, "valid_config_files": 0,
@@ -231,7 +231,7 @@ def inspect_github_repo(candidate, get=request_json, raw_fetch=fetch_raw_config)
         child_checks = []
         for child in list(child_candidates.values())[:MAX_CHILD_CONFIGS_PER_REPO]:
             try:
-                parsed_child = inspect_config_payload(fetch_public_config(child["url"]))
+                parsed_child = inspect_config_payload(child_fetch(child["url"]))
                 result["config_files_checked"] += 1
                 if parsed_child.get("structure_ok"):
                     result["valid_config_files"] += 1

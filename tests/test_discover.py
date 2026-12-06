@@ -39,6 +39,28 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(result["channel_count"], 1)
         self.assertTrue(result["structure_ok"])
 
+
+    def test_spider_scripts_are_not_misclassified_as_site_apis(self):
+        result = inspect_config_payload('{"sites":[{"name":"Spider","api":"https://example.org/spider.js"},{"name":"VOD","api":"https://example.org/api.php"}]}')
+        self.assertEqual(len(result["site_api_candidates"]), 1)
+        self.assertEqual(len(result["script_refs"]), 1)
+
+    def test_child_config_is_fetched_for_structure_only(self):
+        def fake_get(url):
+            if "/repos/demo/config" in url and "/git/trees/" not in url:
+                return {"default_branch":"main"}
+            return {"tree":[{"type":"blob","path":"tvbox.json"}]}
+        def fake_raw(url):
+            return '{"urls":[{"name":"child","url":"https://public.example/child.json"}]}'
+        def fake_child(url):
+            self.assertEqual(url, "https://public.example/child.json")
+            return '{"sites":[{"name":"Child site","api":"https://site.example/api.php"}]}'
+        result = inspect_github_repo({"url":"https://github.com/demo/config"}, fake_get, fake_raw, fake_child)
+        self.assertEqual(len(result["child_config_checks"]), 1)
+        self.assertEqual(result["valid_config_files"], 2)
+        self.assertEqual(len(result["site_api_candidates"]), 1)
+        self.assertFalse(result["site_apis_tested"])
+
     def test_inspect_github_repo_extracts_but_does_not_probe_apis(self):
         def fake_get(url):
             if "/repos/demo/config" in url and "/git/trees/" not in url:
