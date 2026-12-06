@@ -1,23 +1,22 @@
-name: Check TVBox configs and deploy dashboard
+name: Guardian check and deploy
 on:
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
   push:
-    branches: ["main"]
+    branches: [main]
     paths:
       - "sources.json"
       - "monitor.py"
       - "index.html"
-      - "manifest.webmanifest"
-      - "sw.js"
+      - "tests/**"
       - ".github/workflows/check.yml"
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: tvbox-source-guardian
+  group: tvbox-source-guardian-pages
   cancel-in-progress: true
 jobs:
   check-and-deploy:
@@ -26,42 +25,39 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout site
+      - name: Checkout
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate dashboard and Python syntax
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Syntax and unit tests
         run: |
           python -m py_compile monitor.py
+          python -m unittest discover -s tests -v
           python - <<'PY'
-          import re
           from pathlib import Path
-          s=Path('index.html').read_text()
-          assert s.count('</html>') == 1
-          assert s.count('id="dynamicSources"') == 1
-          scripts=re.findall(r'<script>(.*?)</script>',s,re.S)
-          assert len(scripts)==1
-          Path('/tmp/dashboard.js').write_text(scripts[0])
+          import re
+          html = Path("index.html").read_text("utf-8")
+          assert html.count("</html>") == 1
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          assert len(scripts) == 1
+          Path("/tmp/guardian.js").write_text(scripts[0], "utf-8")
           PY
-          node --check /tmp/dashboard.js
-      - name: Install optional video decoder
-        continue-on-error: true
-        run: |
-          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          ffmpeg -version
-      - name: Test configuration endpoints and build fresh report
+          node --check /tmp/guardian.js
+      - name: Run authorized-source diagnostics
         run: python monitor.py
-      - name: Configure Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload site with fresh report
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Deploy dashboard
+          name: github-pages
+      - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v5
-        with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}

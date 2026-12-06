@@ -1,11 +1,53 @@
-# TVBox 源管家
+# TVBox 源管家 · Source Guardian v3
 
-Cloudflare Pages deployment instructions are being prepared. See this README for setup.
+线上地址（保持不变）：https://chen201209300-lgtm.github.io/tvbox-source-guardian/
 
-## Deploy
-Connect this private GitHub repository to Cloudflare Pages using Workers & Pages → Create → Pages → Connect to Git. Select `main`, use no framework preset, leave build command empty, and publish the repository root (`/`). Cloudflare will provide a public `*.pages.dev` URL.
+本项目使用 GitHub Pages + GitHub Actions 免费部署。每 6 小时执行一次授权源检测；修改源码或来源清单后也会触发检测和部署。
 
-## Current scope
-The dashboard reports HTTP reachability, JSON parseability and latency for explicitly listed, authorized endpoints in `sources.json`. It does not crawl third-party aggregate configurations, establish copyright authorization, or confirm playback. The source list is intentionally empty until authorized endpoints are added.
+## 检测层级
 
-GitHub Actions checks listed endpoints every six hours and updates `results.json`.
+1. HTTP：远端是否返回成功状态。
+2. JSON / 配置结构：识别 TVBox 单仓 `sites`、多仓 `urls`。
+3. 站点搜索：对已登记授权的苹果 CMS 兼容 API 发起关键词搜索。
+4. 详情接口：从搜索样本取 ID 请求详情。
+5. 媒体解码：可选使用 ffprobe 探测详情返回的公网播放流。
+6. 影视仓实际播放：只能在目标设备和具体客户端中验证，云端永远不会伪报此项成功。
+
+## 添加你有权检测的来源
+
+编辑 `sources.json`：
+
+```json
+{
+  "sources": [{
+    "name": "我的授权接口",
+    "url": "https://example.org/tvbox.json",
+    "kind": "tvbox_config",
+    "authorized": true,
+    "authorization_basis": "自有服务 / 已获接口运营方书面许可",
+    "probe_keyword": "测试关键词",
+    "max_sites": 30,
+    "allow_media_decode": false
+  }]
+}
+```
+
+`authorized` 是维护者的授权声明，不是系统作出的法律认定。未明确确认授权或未填写依据的来源会被跳过。不要提交账号密码、Cookie、令牌或私有播放链接。
+
+## 支持范围与限制
+
+- 单仓 JSON、常见多仓 `urls`、自定义配置网址、粘贴 JSON（浏览器端结构分析）。
+- 对登记的苹果 CMS 兼容 API 进行搜索与详情抽测。
+- ffprobe 成功只说明 GitHub Actions 所在云端能解码样本流；地区、运营商、防盗链和 DRM 均可能导致设备端不同。
+- GitHub Pages 是静态托管，没有服务端代理。浏览器检测任意第三方网址时仍受对方 CORS 策略限制；云端定时检测不受浏览器 CORS 限制。
+- 不会自动抓取或推荐未经确认授权的影视源，也不托管、不分发影视内容。
+
+## 开发与测试
+
+```bash
+python -m py_compile monitor.py
+python -m unittest discover -s tests -v
+python monitor.py
+```
+
+部署由 `.github/workflows/check.yml` 完成。Pages Artifact 使用固定名称 `github-pages`，避免旧流水线自定义 artifact 名称导致 deploy-pages 找不到产物。

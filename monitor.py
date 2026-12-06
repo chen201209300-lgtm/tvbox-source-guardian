@@ -1,88 +1,178 @@
-import json,time,urllib.request,urllib.error
-from datetime import datetime,timezone
+#!/usr/bin/env python3
+"""TVBox Source Guardian v3: authorized-source discovery and layered diagnostics.
+Only entries explicitly attested by the repository owner are actively probed.
+"""
+import json, time, urllib.request, urllib.error, urllib.parse, subprocess, shutil, socket, ipaddress
+from datetime import datetime, timezone
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent
 
-def check(item):
-    start=time.monotonic()
-    out={"name":item.get("name","未命名"),"url":item["url"],"kind":item.get("kind","json"),
-         "category":item.get("category","公开目录接口"),"homepage":item.get("homepage",""),
-         "fallback_url":item.get("fallback_url",""),"rights_note":item.get("rights_note","需逐项核验内容授权"),
-         "http_ok":False,"json_ok":False,"structure_ok":False,"status":None,
-         "elapsed_ms":None,"item_count":0,"note":""}
+ROOT = Path(__file__).resolve().parent
+UA = "TVBox-Source-Guardian/3.0 (+authorized diagnostics)"
+MAX_BODY = 5_000_000
+TIMEOUT = 15
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+def safe_url(url):
+    p = urllib.parse.urlparse(str(url or ""))
+    if p.scheme not in ("http", "https") or not p.hostname or p.username or p.password:
+        return False
     try:
-        req=urllib.request.Request(item["url"],headers={"User-Agent":"TVBox-Source-Guardian/1.2","Accept":"application/json"})
-        with urllib.request.urlopen(req,timeout=25) as r:
-            body=r.read(5_000_001);out["status"]=r.status;out["http_ok"]=200<=r.status<400
-            if len(body)>5_000_000:out["note"]="响应超过 5MB，未解析"
+        for info in socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM):
+            ip = ipaddress.ip_address(info[4][0])
+            if not ip.is_global:
+                return False
+    except Exception:
+        return False
+    return True
+
+def fetch(url, accept="application/json,text/plain,*/*"):
+    if not safe_url(url):
+        raise ValueError("URL 非公网 HTTP(S) 地址，已拒绝请求")
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept, "Cache-Control": "no-cache"})
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as response:
+        body = response.read(MAX_BODY + 1)
+        if len(body) > MAX_BODY:
+            raise ValueError("响应超过 5MB")
+        return response.status, response.headers.get("Content-Type", ""), body
+
+def parse_config(data):
+    if isinstance(data, list):
+        return {"sites": [], "repos": data, "shape": "array"}
+    if not isinstance(data, dict):
+        return {"sites": [], "repos": [], "shape": "unknown"}
+    sites = data.get("sites")
+    if not isinstance(sites, list) and isinstance(data.get("data"), dict):
+        sites = data["data"].get("sites")
+    repos = data.get("urls") if isinstance(data.get("urls"), list) else []
+    if not repos and isinstance(data.get("data"), dict) and isinstance(data["data"].get("urls"), list):
+        repos = data["data"]["urls"]
+    shape = "tvbox_config" if isinstance(sites, list) else ("multi_repo" if repos else "json")
+    return {"sites": sites if isinstance(sites, list) else [], "repos": repos, "shape": shape}
+
+def api_base(site):
+    api = str(site.get("api") or "").strip()
+    if not api or not safe_url(api):
+        return ""
+    return api
+
+def first_vod_id(payload):
+    if not isinstance(payload, dict):
+        return None
+    rows = payload.get("list") or payload.get("data", {}).get("list", [])
+    if isinstance(rows, list) and rows and isinstance(rows[0], dict):
+        return rows[0].get("vod_id") or rows[0].get("id")
+    return None
+
+def probe_site(site, keyword, do_decode):
+    result = {"site_name": site.get("name") or "未命名站点", "api": site.get("api", ""),
+              "search_ok": False, "detail_ok": False, "decode_ok": None, "note": ""}
+    base = api_base(site)
+    if not base:
+        result["note"] = "站点 API 地址无效或非公网地址"
+        return result
+    q = urllib.parse.urlencode({"ac": "videolist", "wd": keyword})
+    try:
+        status, _, body = fetch(base + ("&" if "?" in base else "?") + q)
+        data = json.loads(body.decode("utf-8-sig"))
+        result["search_ok"] = 200 <= status < 300 and isinstance(data, dict) and isinstance(data.get("list", data.get("data", {}).get("list", [])), list)
+        vid = first_vod_id(data)
+        if not result["search_ok"] or not vid:
+            result["note"] = "搜索请求有响应，但没有可用于详情验证的影片记录"
+            return result
+        detail_q = urllib.parse.urlencode({"ac": "detail", "ids": str(vid)})
+        status2, _, body2 = fetch(base + ("&" if "?" in base else "?") + detail_q)
+        detail = json.loads(body2.decode("utf-8-sig"))
+        rows = detail.get("list") or detail.get("data", {}).get("list", [])
+        result["detail_ok"] = 200 <= status2 < 300 and isinstance(rows, list) and bool(rows)
+        if not result["detail_ok"]:
+            result["note"] = "搜索成功，详情接口未返回有效记录"
+            return result
+        if do_decode and shutil.which("ffprobe"):
+            play = rows[0].get("vod_play_url", "")
+            candidate = ""
+            for part in str(play).replace("#", "$").split("$"):
+                if part.startswith(("http://", "https://")):
+                    candidate = part.strip()
+                    break
+            if candidate and safe_url(candidate):
+                p = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", "-rw_timeout", "10000000", candidate],
+                                   capture_output=True, text=True, timeout=20)
+                result["decode_ok"] = p.returncode == 0 and bool(p.stdout.strip())
+                result["note"] = "搜索、详情及媒体流解码均通过" if result["decode_ok"] else "搜索与详情通过，但媒体流解码失败"
             else:
-                try:
-                    data=json.loads(body.decode("utf-8-sig"));out["json_ok"]=isinstance(data,(dict,list))
-                    if item.get("kind")=="tvbox_config":
-                        sites=data.get("sites") if isinstance(data,dict) else None
-                        urls=data.get("urls") if isinstance(data,dict) else None
-                        out["structure_ok"]=bool((isinstance(sites,list) and sites) or (isinstance(urls,list) and urls))
-                        out["item_count"]=len(sites or urls) if out["structure_ok"] else 0
-                        out["note"]=f"TVBox 单仓或多仓结构匹配，含 {out['item_count']} 个站点；未验证站点授权、播放成功或远程 spider/JAR 安全性" if out["structure_ok"] else "JSON 可解析，但没有有效的 sites 数组"
-                    elif item.get("kind")=="nasa_media":
-                        out["structure_ok"]=isinstance(data,dict) and isinstance(data.get("collection",{}).get("items"),list)
-                        out["item_count"]=len(data.get("collection",{}).get("items",[])) if out["structure_ok"] else 0
-                        out["note"]=f"接口结构正常，样本返回 {out['item_count']} 条；目录可用不代表每条内容均获授权或可播放" if out["structure_ok"] else "JSON 可解析，但未匹配预期接口结构"
-                    elif item.get("kind")=="archive_search":
-                        out["structure_ok"]=isinstance(data,dict) and isinstance(data.get("response",{}).get("docs"),list)
-                        out["item_count"]=len(data.get("response",{}).get("docs",[])) if out["structure_ok"] else 0
-                        out["note"]=f"接口结构正常，样本返回 {out['item_count']} 条；目录可用不代表每条内容均获授权或可播放" if out["structure_ok"] else "JSON 可解析，但未匹配预期接口结构"
-                    else:
-                        out["structure_ok"]=out["json_ok"]
-                except Exception:out["note"]="HTTP 正常，但响应不是有效 JSON"
-    except urllib.error.HTTPError as e:out["status"]=e.code;out["note"]=f"HTTP 错误：{e.code}"
-    except Exception as e:out["note"]=f"{type(e).__name__}: {str(e)[:150]}"
-    out["elapsed_ms"]=round((time.monotonic()-start)*1000)
-    out["checked_at"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
+                result["decode_ok"] = False
+                result["note"] = "搜索与详情通过，但未提取到可探测的公网播放直链"
+        else:
+            result["note"] = "搜索与详情通过；未运行媒体解码（未启用或 ffprobe 不可用）"
+    except Exception as exc:
+        result["note"] = type(exc).__name__ + ": " + str(exc)[:180]
+    return result
+
+def check_source(item, do_decode=True):
+    started = time.monotonic()
+    out = {"name": item.get("name", "未命名"), "url": item.get("url", ""),
+           "kind": item.get("kind", "tvbox_config"), "authorized": bool(item.get("authorized")),
+           "authorization_basis": item.get("authorization_basis", ""),
+           "http_ok": False, "json_ok": False, "structure_ok": False,
+           "search_ok": False, "detail_ok": False, "decode_ok": None,
+           "app_playback_ok": None, "discovered_sites": [], "status": None, "note": ""}
+    if not out["authorized"] or not out["authorization_basis"].strip():
+        out["note"] = "未提供授权确认及依据；仅登记，不主动探测、不推荐"
+        out["checked_at"] = now()
+        return out
+    try:
+        status, ctype, body = fetch(item["url"])
+        out["status"], out["http_ok"] = status, 200 <= status < 300
+        data = json.loads(body.decode("utf-8-sig"))
+        out["json_ok"] = isinstance(data, (dict, list))
+        cfg = parse_config(data)
+        out["structure_ok"] = cfg["shape"] in ("tvbox_config", "multi_repo") and bool(cfg["sites"] or cfg["repos"])
+        out["config_shape"] = cfg["shape"]
+        out["site_count"] = len(cfg["sites"])
+        # Multi-repo references are reported, not recursively trusted unless separately registered.
+        out["repo_count"] = len(cfg["repos"])
+        keyword = item.get("probe_keyword", "guardian")
+        for site in cfg["sites"][:int(item.get("max_sites", 30))]:
+            if not isinstance(site, dict):
+                continue
+            s = probe_site(site, keyword, do_decode and bool(item.get("allow_media_decode", False)))
+            out["discovered_sites"].append(s)
+        if out["discovered_sites"]:
+            out["search_ok"] = any(x["search_ok"] for x in out["discovered_sites"])
+            out["detail_ok"] = any(x["detail_ok"] for x in out["discovered_sites"])
+            decoded = [x["decode_ok"] for x in out["discovered_sites"] if x["decode_ok"] is not None]
+            out["decode_ok"] = any(decoded) if decoded else None
+        out["note"] = "结构可用不等于授权有效；站点搜索、详情、解码分层记录。影视仓 App 实际播放无法由云端替代验证。"
+    except Exception as exc:
+        out["note"] = type(exc).__name__ + ": " + str(exc)[:180]
+    out["elapsed_ms"] = round((time.monotonic() - started) * 1000)
+    out["checked_at"] = now()
     return out
 
-def discover_public_media():
-    # Only the official NASA catalog and its own media host are used.
-    import subprocess
-    from urllib.parse import urlparse
-    found=[]
-    try:
-        url="https://images-api.nasa.gov/search?q=earth&media_type=video&page_size=10"
-        with urllib.request.urlopen(url,timeout=20) as r:
-            data=json.load(r)
-        for item in data.get("collection",{}).get("items",[])[:5]:
-            meta=item.get("data",[{}])[0]
-            asset=item.get("href","")
-            if urlparse(asset).hostname!="images-assets.nasa.gov" or not asset.startswith("https://"):continue
-            try:
-                with urllib.request.urlopen(asset,timeout=15) as r: links=json.load(r)
-                media=next((x for x in links if isinstance(x,str) and x.startswith("https://") and urlparse(x).hostname=="images-assets.nasa.gov" and x.lower().endswith(".mp4")),None)
-                if not media:continue
-                result={"name":meta.get("title","NASA video"),"url":media,"kind":"public_video","http_ok":False,"structure_ok":False,"playback_ok":False,"note":"NASA official media; check item-specific rights and credits"}
-                try:
-                    p=subprocess.run(["ffmpeg","-nostdin","-v","error","-rw_timeout","10000000","-i",media,"-map","0:v:0","-t","3","-f","null","-"],capture_output=True,timeout=25)
-                    result["playback_ok"]=p.returncode==0
-                    result["http_ok"]=result["playback_ok"]
-                    result["structure_ok"]=result["playback_ok"]
-                    result["note"]+="; "+("3-second video decode passed" if result["playback_ok"] else "decode failed")
-                except Exception as e:result["note"]+="; "+type(e).__name__
-                found.append(result)
-            except Exception:continue
-    except Exception as e:print("NASA discovery:",type(e).__name__)
-    return found
-
 def main():
-    config=json.loads((ROOT/"sources.json").read_text("utf-8"))
-    items=config.get("sources",[])
-    candidates=[]
-    for item in items:
-        candidates.append(item)
-        if item.get("fallback_url"):
-            candidates.append(dict(item,name=item["name"]+"（备用镜像）",url=item["fallback_url"],fallback_url=""))
-    results=[check(x) for x in candidates]+discover_public_media()
-    report={"checked_at":datetime.now(timezone.utc).isoformat(timespec="seconds"),"results":results,
-            "summary":{"total":len(results),"http_ok":sum(x["http_ok"] for x in results),
-                       "json_ok":sum(x.get("json_ok",False) for x in results),"structure_ok":sum(x["structure_ok"] for x in results)}}
-    (ROOT/"results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),"utf-8")
-    for x in results:print(x["name"],x.get("status"),x["structure_ok"],x["note"])
-if __name__=="__main__":main()
+    cfg = json.loads((ROOT / "sources.json").read_text("utf-8"))
+    sources = cfg.get("sources", [])
+    results = [check_source(x, do_decode=True) for x in sources]
+    summary = {
+        "total": len(results),
+        "authorized": sum(x["authorized"] for x in results),
+        "http_ok": sum(x["http_ok"] for x in results),
+        "structure_ok": sum(x["structure_ok"] for x in results),
+        "search_ok": sum(x["search_ok"] for x in results),
+        "detail_ok": sum(x["detail_ok"] for x in results),
+        "decode_ok": sum(x.get("decode_ok") is True for x in results),
+        "app_playback_unverified": sum(x["app_playback_ok"] is None for x in results)
+    }
+    report = {"schema_version": 3, "checked_at": now(), "summary": summary, "results": results,
+              "limitations": ["授权由仓库维护者声明，工具不具备法律确权能力",
+                              "ffprobe 成功仅代表当前运行环境可解码样本流",
+                              "影视仓客户端实际播放必须在目标设备/客户端中验证"]}
+    (ROOT / "results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), "utf-8")
+    print(json.dumps(summary, ensure_ascii=False))
+    for x in results:
+        print(x["name"], x["note"])
+
+if __name__ == "__main__":
+    main()
