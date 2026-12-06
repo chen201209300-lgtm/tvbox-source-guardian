@@ -6,7 +6,7 @@
 
 ## 自动发现
 
-每次自动任务都会通过 GitHub 官方 Search API 搜索 TVBox 配置生态、免费地面电视/公开直播目录、公有领域媒体 API 和 Creative Commons 媒体目录，并生成 `discovery-candidates.json`。候选包含仓库链接、声明的代码许可证、最近更新时间和审核状态。自动任务会检查最多 12 个 GitHub 仓库的元数据与最多 3 个静态 JSON/M3U/TXT 文件，识别 TVBox 单仓 `sites`、多仓 `urls`、M3U 播放列表结构，并提取配置内声明的站点 API 地址作为待审候选。只从 `raw.githubusercontent.com` 读取有限大小的静态文件；不会执行仓库脚本、爬虫、JS Spider 或远程插件，也不会请求提取出的第三方站点 API。提取 API 不等于搜索/详情通过，更不等于授权或能播放。只有人工确认具体媒体/接口授权后，才可登记到 `sources.json` 进入深度检测。
+每次自动任务都会通过 GitHub 官方 Search API 搜索 TVBox 配置生态、免费地面电视/公开直播目录、公有领域媒体 API 和 Creative Commons 媒体目录，并生成 `discovery-candidates.json`。候选包含仓库链接、声明的代码许可证、最近更新时间和审核状态。自动任务会检查最多 12 个 GitHub 仓库的元数据与最多 3 个静态 JSON/M3U/TXT 文件，并对每份多仓配置最多读取 3 个显式引用的公网子配置，识别 TVBox 单仓 `sites`、多仓 `urls`、M3U 播放列表结构。所有读取限制为 1MB，并拒绝非公网地址及指向非公网地址的重定向。提取配置内声明的站点 API 地址作为待审候选；`.js` / `.jar` 等远程脚本引用单独标记，不作为 API。不会执行仓库脚本、爬虫、JS Spider 或远程插件，也不会请求提取出的第三方站点 API。提取 API 不等于搜索/详情通过，更不等于授权或能播放。只有人工确认具体媒体/接口授权后，才可登记到 `sources.json` 进入深度检测。
 
 ## 自动候选检查字段
 
