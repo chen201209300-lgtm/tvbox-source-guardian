@@ -2,17 +2,45 @@
   "provider": "Archive Watch",
   "server": "https://archivewatch-pulse.benwilkoff.workers.dev",
   "username": "archivewatch",
-  "checked_at": "2026-12-06T08:04:20+00:00",
+  "checked_at": "2026-12-06T08:06:55+00:00",
   "login_ok": true,
   "vod_categories_ok": true,
-  "vod_streams_ok": false,
-  "vod_details_ok": false,
-  "media_probe_ok": false,
+  "vod_streams_ok": true,
+  "vod_details_ok": true,
+  "media_probe_ok": true,
   "device_playback": "not_verified",
   "series_rights_audit": "not_verified",
-  "movie_count": 0,
+  "movie_count": 41006,
   "category_count": 8,
-  "samples": [],
-  "error": "JSONDecodeError: Unterminated string starting at: line 1 column 7992885 (char 7992884)",
+  "samples": [
+    {
+      "title": "Betty Boop: Minnie The Moocher (1932)",
+      "stream_id": "1631940501",
+      "detail_ok": true,
+      "media_probe_ok": true,
+      "duration": "466.499833",
+      "media_url": "https://archivewatch-pulse.benwilkoff.workers.dev/movie/archivewatch/archivewatch/1631940501.mp4",
+      "note": ""
+    },
+    {
+      "title": "Bed Time (1923)",
+      "stream_id": "226851003",
+      "detail_ok": true,
+      "media_probe_ok": true,
+      "duration": "536.447039",
+      "media_url": "https://archivewatch-pulse.benwilkoff.workers.dev/movie/archivewatch/archivewatch/226851003.mp4",
+      "note": ""
+    },
+    {
+      "title": "Rhythm 21 (1923)",
+      "stream_id": "1002393322",
+      "detail_ok": true,
+      "media_probe_ok": true,
+      "duration": "202.336009",
+      "media_url": "https://archivewatch-pulse.benwilkoff.workers.dev/movie/archivewatch/archivewatch/1002393322.mp4",
+      "note": ""
+    }
+  ],
+  "error": "",
   "summary": "仅检查公开发布的 Movies/VOD API；Series 未纳入版权通过结论。云端 ffprobe 通过不代表电视端影视仓播放成功。"
 }
