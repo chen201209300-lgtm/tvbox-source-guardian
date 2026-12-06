@@ -51,6 +51,39 @@ def parse_config(data):
     shape = "tvbox_config" if isinstance(sites, list) else ("multi_repo" if repos else "json")
     return {"sites": sites if isinstance(sites, list) else [], "repos": repos, "shape": shape}
 
+def expand_repositories(cfg, depth=0, seen=None):
+    """Recursively discover sites from explicitly authorized root config repos."""
+    seen = seen or set()
+    sites = list(cfg.get("sites", []))
+    repo_urls = []
+    if depth >= 2:
+        return sites, repo_urls
+    for entry in cfg.get("repos", [])[:20]:
+        ref = entry.get("url") or entry.get("uri") if isinstance(entry, dict) else entry
+        ref = str(ref or "").strip()
+        if not ref or ref in seen or not safe_url(ref):
+            continue
+        seen.add(ref)
+        repo_urls.append(ref)
+        try:
+            _, _, body = fetch(ref)
+            child = parse_config(json.loads(body.decode("utf-8-sig")))
+            child_sites, child_repos = expand_repositories(child, depth + 1, seen)
+            sites.extend(child_sites)
+            repo_urls.extend(child_repos)
+        except Exception:
+            continue
+        if len(sites) >= 100:
+            break
+    # Stable deduplication by API URL.
+    unique, keys = [], set()
+    for site in sites:
+        key = str(site.get("api") or site.get("key") or site.get("name") or "")
+        if key and key not in keys:
+            keys.add(key)
+            unique.append(site)
+    return unique[:100], repo_urls[:40]
+
 def api_base(site):
     api = str(site.get("api") or "").strip()
     if not api or not safe_url(api):
@@ -130,11 +163,13 @@ def check_source(item, do_decode=True):
         cfg = parse_config(data)
         out["structure_ok"] = cfg["shape"] in ("tvbox_config", "multi_repo") and bool(cfg["sites"] or cfg["repos"])
         out["config_shape"] = cfg["shape"]
-        out["site_count"] = len(cfg["sites"])
-        # Multi-repo references are reported, not recursively trusted unless separately registered.
-        out["repo_count"] = len(cfg["repos"])
+        all_sites, repo_urls = expand_repositories(cfg)
+        out["site_count"] = len(all_sites)
+        out["repo_count"] = len(repo_urls)
+        out["repo_urls"] = repo_urls
+        out["discovery_count"] = len(all_sites)
         keyword = item.get("probe_keyword", "guardian")
-        for site in cfg["sites"][:int(item.get("max_sites", 30))]:
+        for site in all_sites[:int(item.get("max_sites", 30))]:
             if not isinstance(site, dict):
                 continue
             s = probe_site(site, keyword, do_decode and bool(item.get("allow_media_decode", False)))

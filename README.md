@@ -2,7 +2,7 @@
 
 线上地址（保持不变）：https://chen201209300-lgtm.github.io/tvbox-source-guardian/
 
-本项目使用 GitHub Pages + GitHub Actions 免费部署。每 6 小时执行一次授权源检测；修改源码或来源清单后也会触发检测和部署。
+本项目使用 GitHub Pages + GitHub Actions 免费部署。每 6 小时执行一次授权源检测；修改源码或来源清单后也会触发检测和部署。多仓配置会在授权根配置的范围内递归展开（最多 2 层、40 个仓、100 个站点），再抽测站点 API。授权依据必须明确覆盖被引用的子仓和站点。
 
 ## 检测层级
 
@@ -50,4 +50,4 @@ python -m unittest discover -s tests -v
 python monitor.py
 ```
 
-部署由 `.github/workflows/check.yml` 完成。Pages Artifact 使用固定名称 `github-pages`，避免旧流水线自定义 artifact 名称导致 deploy-pages 找不到产物。
+部署由 `.github/workflows/check.yml` 完成。Pages Artifact 名称包含 run_id 和 run_attempt，避免重跑时同名 Artifact 冲突；部署前等待 Artifact 元数据完成索引。

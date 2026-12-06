@@ -22,7 +22,7 @@ jobs:
   check-and-deploy:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
+      name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
@@ -58,6 +58,10 @@ jobs:
         with:
           path: "."
           name: github-pages
+      - name: Allow artifact metadata to settle
+        run: sleep 8
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
