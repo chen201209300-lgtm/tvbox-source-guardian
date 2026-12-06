@@ -165,10 +165,10 @@ def probe_media(url):
 
 def search_docs(search_get=get_json):
     """Search only the curated Prelinger collection; never trust uploader license fields alone."""
-    query = "collection:prelinger AND mediatype:movies"
+    query = "collection:prelinger AND mediatype:movies AND licenseurl:http*publicdomain*"
     params = urllib.parse.urlencode({
         "q": query, "fl[]": ["identifier", "title", "licenseurl", "year", "collection"],
-        "rows": 100, "page": 1, "output": "json"
+        "rows": 500, "page": 1, "output": "json"
     }, doseq=True)
     payload = search_get(BASE + "/advancedsearch.php?" + params)
     docs = []

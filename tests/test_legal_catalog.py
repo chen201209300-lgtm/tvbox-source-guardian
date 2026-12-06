@@ -1,5 +1,5 @@
 import unittest
-from legal_catalog import canonical_license, pick_mp4, build_catalog, build_item
+from legal_catalog import canonical_license, pick_mp4, build_catalog, build_item, search_docs
 
 class LegalCatalogTests(unittest.TestCase):
     def test_only_allowlisted_licenses_pass(self):
@@ -26,6 +26,20 @@ class LegalCatalogTests(unittest.TestCase):
         self.assertTrue(item["stream_probe_ok"])
         self.assertEqual(item["device_playback"], "not_verified")
         self.assertIsNone(build_item("demo", {"title":"Demo"}, lambda url: {"metadata":{"licenseurl":"https://creativecommons.org/licenses/by-nc/4.0/"},"files":[{"name":"x.mp4"}]}, lambda url: {"ok":True}))
+
+    def test_search_is_limited_to_prelinger_public_domain(self):
+        seen = []
+        def fake(url):
+            seen.append(url)
+            return {"response":{"docs":[
+                {"identifier":"pd","licenseurl":"http://creativecommons.org/licenses/publicdomain/","collection":["prelinger"]},
+                {"identifier":"unlicensed","licenseurl":"","collection":["prelinger"]},
+                {"identifier":"user-upload","licenseurl":"http://creativecommons.org/licenses/publicdomain/","collection":["opensource_movies"]}
+            ]}}
+        rows = search_docs(fake)
+        self.assertIn("collection%3Aprelinger", seen[0])
+        self.assertIn("licenseurl%3Ahttp%2Apublicdomain%2A", seen[0])
+        self.assertEqual([x["identifier"] for x in rows], ["pd"])
 
     def test_item_requires_trusted_prelinger_collection(self):
         def untrusted(url):
