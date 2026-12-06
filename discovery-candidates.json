@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "generated_at": null,
+  "summary": {
+    "queries": 0,
+    "candidates": 0,
+    "review_required": 0,
+    "auto_activated": 0
+  },
+  "policy": "首次自动发现任务运行后生成候选列表。",
+  "candidates": [],
+  "errors": []
+}
