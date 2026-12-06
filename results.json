@@ -1,56 +1,22 @@
 {
-  "checked_at": "2026-12-04T08:09:35+00:00",
-  "results": [
-    {
-      "name": "TVboxorg 官方聚合配置（社区维护）",
-      "url": "https://raw.githubusercontent.com/TVboxorg/TVbox/main/dist/official.json",
-      "kind": "tvbox_config",
-      "category": "TVBox 单仓配置候选",
-      "homepage": "https://github.com/TVboxorg/TVbox",
-      "rights_note": "第三方公开接口聚合；仓库声明不托管影视内容，但第三方站点授权状态未逐项核实。配置可能引用远程 spider/JAR，导入前需自行评估信任和风险。",
-      "http_ok": true,
-      "json_ok": true,
-      "structure_ok": true,
-      "status": 200,
-      "elapsed_ms": 454,
-      "note": "接口结构正常，样本返回 0 条；目录可用不代表每条内容均获授权或可播放",
-      "checked_at": "2026-12-04T08:09:33+00:00"
-    },
-    {
-      "name": "NASA Image and Video Library（官方媒体目录）",
-      "url": "https://images-api.nasa.gov/search?q=apollo&media_type=video",
-      "kind": "nasa_media",
-      "category": "官方公开视频目录",
-      "homepage": "https://images.nasa.gov/",
-      "rights_note": "NASA 媒体通常可公开使用，但具体素材仍需检查单条素材的版权、署名及第三方权利说明。",
-      "http_ok": true,
-      "json_ok": true,
-      "structure_ok": true,
-      "status": 200,
-      "elapsed_ms": 1017,
-      "note": "接口结构正常，样本返回 100 条；目录可用不代表每条内容均获授权或可播放",
-      "checked_at": "2026-12-04T08:09:34+00:00"
-    },
-    {
-      "name": "Internet Archive Feature Films（公开数字馆藏）",
-      "url": "https://archive.org/advancedsearch.php?q=mediatype%3Amovies%20AND%20collection%3Afeature_films&fl%5B%5D=identifier&fl%5B%5D=title&rows=2&page=1&output=json",
-      "kind": "archive_search",
-      "category": "数字馆藏检索",
-      "homepage": "https://archive.org/details/feature_films",
-      "rights_note": "馆藏不等于全部公有领域；每部作品必须单独核验权利声明及所在地区适用性。",
-      "http_ok": true,
-      "json_ok": true,
-      "structure_ok": true,
-      "status": 200,
-      "elapsed_ms": 148,
-      "note": "接口结构正常，样本返回 2 条；目录可用不代表每条内容均获授权或可播放",
-      "checked_at": "2026-12-04T08:09:35+00:00"
-    }
-  ],
+  "schema_version": 3,
+  "checked_at": "2026-12-06T06:55:45+00:00",
   "summary": {
-    "total": 3,
-    "http_ok": 3,
-    "json_ok": 3,
-    "structure_ok": 3
-  }
+    "total": 0,
+    "authorized": 0,
+    "http_ok": 0,
+    "structure_ok": 0,
+    "search_ok": 0,
+    "detail_ok": 0,
+    "decode_ok": 0,
+    "app_playback_unverified": 0,
+    "active": 0,
+    "retired": 0
+  },
+  "results": [],
+  "limitations": [
+    "授权由仓库维护者声明，工具不具备法律确权能力",
+    "ffprobe 成功仅代表当前运行环境可解码样本流",
+    "影视仓客户端实际播放必须在目标设备/客户端中验证"
+  ]
 }
