@@ -1,5 +1,5 @@
 import unittest
-from discover import rank_repo, discover, relevant
+from discover import rank_repo, discover, relevant, inspect_config_payload, inspect_github_repo
 
 class DiscoveryTests(unittest.TestCase):
     def test_relevance_filters_unrelated_repositories(self):
@@ -21,13 +21,47 @@ class DiscoveryTests(unittest.TestCase):
                 "license":None,"pushed_at":"2026-11-01T00:00:00Z"}
         self.assertEqual(rank_repo(item, "free_iptv")["discovery_score"], 0)
 
+    def test_inspect_single_repo_config(self):
+        result = inspect_config_payload('{"sites":[{"name":"demo","api":"https://media.example/api.php"}]}')
+        self.assertEqual(result["format"], "tvbox_single_repo")
+        self.assertTrue(result["structure_ok"])
+        self.assertEqual(len(result["site_api_candidates"]), 1)
+
+    def test_inspect_multi_repo_config(self):
+        result = inspect_config_payload('{"urls":["https://example.org/a.json"]}')
+        self.assertEqual(result["format"], "tvbox_multi_repo")
+        self.assertTrue(result["structure_ok"])
+        self.assertEqual(result["repo_count"], 1)
+
+    def test_inspect_m3u(self):
+        result = inspect_config_payload("#EXTM3U\n#EXTINF:-1,Demo\nhttps://media.example/live.m3u8")
+        self.assertEqual(result["format"], "m3u_or_text_playlist")
+        self.assertEqual(result["channel_count"], 1)
+        self.assertTrue(result["structure_ok"])
+
+    def test_inspect_github_repo_extracts_but_does_not_probe_apis(self):
+        def fake_get(url):
+            if "/repos/demo/config" in url and "/git/trees/" not in url:
+                return {"default_branch":"main"}
+            return {"tree":[{"type":"blob","path":"tvbox.json"}]}
+        def fake_raw(url):
+            return '{"sites":[{"name":"Demo","api":"https://site.example/api.php"}]}'
+        result = inspect_github_repo({"url":"https://github.com/demo/config"}, fake_get, fake_raw)
+        self.assertTrue(result["repo_available"])
+        self.assertEqual(result["valid_config_files"], 1)
+        self.assertEqual(len(result["site_api_candidates"]), 1)
+        self.assertFalse(result["site_apis_tested"])
+        self.assertFalse(result["media_playback_tested"])
+
     def test_discovery_never_auto_activates(self):
         calls = []
         def fake(url):
             calls.append(url)
-            return {"items":[{"full_name":"demo/repo","description":"open","license":{"spdx_id":"MIT"},
+            return {"items":[{"full_name":"demo/repo","description":"tvbox config","license":{"spdx_id":"MIT"},
                               "pushed_at":"2026-11-01T00:00:00Z","html_url":"https://github.com/demo/repo"}]}
-        result = discover(fake)
+        def no_probe(candidate):
+            return {"inspection_status":"test stub", "valid_config_files":0, "site_api_candidates":[]}
+        result = discover(fake, no_probe)
         self.assertEqual(result["summary"]["auto_activated"], 0)
         self.assertTrue(all(x["review_required"] for x in result["candidates"]))
         self.assertGreater(len(calls), 0)
