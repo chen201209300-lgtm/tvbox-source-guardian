@@ -1,6 +1,6 @@
 {
-  "schema_version": 3,
-  "checked_at": "2026-12-06T07:30:05+00:00",
+  "schema_version": 4,
+  "checked_at": "2026-12-06T07:37:09+00:00",
   "summary": {
     "total": 0,
     "authorized": 0,
@@ -11,12 +11,14 @@
     "decode_ok": 0,
     "app_playback_unverified": 0,
     "active": 0,
-    "retired": 0
+    "retired": 0,
+    "observing": 0
   },
   "results": [],
   "limitations": [
     "授权由仓库维护者声明，工具不具备法律确权能力",
     "ffprobe 成功仅代表当前运行环境可解码样本流",
-    "影视仓客户端实际播放必须在目标设备/客户端中验证"
+    "影视仓客户端实际播放必须在目标设备/客户端中验证",
+    "连续两次检查通过后才进入稳定可用列表；连续三次失败后暂停，之后可经连续两次成功恢复"
   ]
 }

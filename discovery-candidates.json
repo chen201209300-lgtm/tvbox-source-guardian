@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T07:30:05+00:00",
+  "generated_at": "2026-12-06T07:37:09+00:00",
   "summary": {
     "queries": 10,
     "candidates": 14,
     "repositories_inspected": 12,
-    "config_files_checked": 36,
-    "valid_config_files": 20,
+    "config_files_checked": 34,
+    "valid_config_files": 18,
     "child_configs_fetched": 6,
-    "site_api_candidates_extracted": 25,
-    "remote_script_refs": 11,
+    "site_api_candidates_extracted": 17,
+    "remote_script_refs": 9,
     "review_required": 14,
     "auto_activated": 0
   },
@@ -79,6 +79,33 @@
       }
     },
     {
+      "name": "ShashankS1011/Arkiv",
+      "description": "Production-grade Android application built in Kotlin & Material 3 to search, inspect, download items from archive.org and check Wayback Machine snapshots.",
+      "url": "https://github.com/ShashankS1011/Arkiv",
+      "default_branch": "main",
+      "license": "NOASSERTION",
+      "stars": 0,
+      "updated_at": "2026-12-06T07:35:05Z",
+      "category": "open_media",
+      "discovery_score": 3,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 0,
+        "valid_config_files": 0,
+        "config_checks": [],
+        "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "仓库可访问，未找到可识别配置文件",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
       "name": "nick-clement/uk-freeview-iptv",
       "description": "Free to air UK TV channels",
       "url": "https://github.com/nick-clement/uk-freeview-iptv",
@@ -112,142 +139,6 @@
         ],
         "site_api_candidates": [],
         "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "Lightconer/tvbox-source",
-      "description": "自动更新的单仓订阅源（TVBox / 影视仓兼容），GitHub Actions 定时监听上游并合并去重",
-      "url": "https://github.com/Lightconer/tvbox-source",
-      "default_branch": "main",
-      "license": "MIT",
-      "stars": 7,
-      "updated_at": "2026-12-06T06:18:57Z",
-      "category": "tvbox",
-      "discovery_score": 3,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 2,
-        "valid_config_files": 2,
-        "config_checks": [
-          {
-            "path": "tvbox.json",
-            "format": "tvbox_single_repo",
-            "structure_ok": true,
-            "site_count": 290,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [
-              {
-                "name": "🔥 暴风",
-                "api": "https://bfzyapi.com/api.php/provide/vod"
-              },
-              {
-                "name": "⚡ 非凡资源",
-                "api": "https://cj.ffzyapi.com/api.php/provide/vod"
-              },
-              {
-                "name": "🦁 豪华",
-                "api": "https://www.haohuazy.com/api.php/provide/vod"
-              },
-              {
-                "name": "🐂 红牛",
-                "api": "https://www.hongniuzy3.com/api.php/provide/vod"
-              },
-              {
-                "name": "🔬 量子",
-                "api": "https://cj.lziapi.com/api.php/provide/vod"
-              },
-              {
-                "name": "🌸 樱花",
-                "api": "https://api.apiyhzy.com/api.php/provide/vod"
-              },
-              {
-                "name": "Ikun资源(切片)",
-                "api": "https://ikunzyapi.com/api.php/provide/vod/at/xml/"
-              },
-              {
-                "name": "🍀┃非凡┃资源",
-                "api": "http://ffzy5.tv/api.php/provide/vod"
-              }
-            ],
-            "script_refs": [
-              {
-                "name": "🌏 爱壹帆 (海外)",
-                "api": "https://zoe.im/tvbox/sites/aiyifan/spider.js?v=f5a26a1a&t=1796478850034"
-              },
-              {
-                "name": "🎞 低端影视",
-                "api": "https://zoe.im/tvbox/sites/ddys/spider.js?v=6e848abf&t=1796478850035"
-              }
-            ],
-            "fetch_ok": true
-          },
-          {
-            "path": "upstream.txt",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 0,
-            "stream_url_count": 16,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [
-          {
-            "name": "🔥 暴风",
-            "api": "https://bfzyapi.com/api.php/provide/vod"
-          },
-          {
-            "name": "⚡ 非凡资源",
-            "api": "https://cj.ffzyapi.com/api.php/provide/vod"
-          },
-          {
-            "name": "🦁 豪华",
-            "api": "https://www.haohuazy.com/api.php/provide/vod"
-          },
-          {
-            "name": "🐂 红牛",
-            "api": "https://www.hongniuzy3.com/api.php/provide/vod"
-          },
-          {
-            "name": "🔬 量子",
-            "api": "https://cj.lziapi.com/api.php/provide/vod"
-          },
-          {
-            "name": "🌸 樱花",
-            "api": "https://api.apiyhzy.com/api.php/provide/vod"
-          },
-          {
-            "name": "Ikun资源(切片)",
-            "api": "https://ikunzyapi.com/api.php/provide/vod/at/xml/"
-          },
-          {
-            "name": "🍀┃非凡┃资源",
-            "api": "http://ffzy5.tv/api.php/provide/vod"
-          }
-        ],
-        "script_refs": [
-          {
-            "name": "🌏 爱壹帆 (海外)",
-            "api": "https://zoe.im/tvbox/sites/aiyifan/spider.js?v=f5a26a1a&t=1796478850034"
-          },
-          {
-            "name": "🎞 低端影视",
-            "api": "https://zoe.im/tvbox/sites/ddys/spider.js?v=6e848abf&t=1796478850035"
-          }
-        ],
         "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
