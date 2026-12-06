@@ -28,6 +28,16 @@ class ConfigTests(unittest.TestCase):
         self.assertTrue(result["retired"])
         self.assertFalse(result["active"])
 
+    def test_lifecycle_counts_search_detail_failure(self):
+        from monitor import apply_lifecycle
+        old = [{"url": "https://x.test/a.json", "failure_streak": 1}]
+        row = {"url": "https://x.test/a.json", "authorized": True,
+               "http_ok": True, "structure_ok": True, "search_ok": False,
+               "detail_ok": False, "discovered_sites": [{"api": "https://x.test/api/"}]}
+        result = apply_lifecycle([row], old)[0]
+        self.assertEqual(result["failure_streak"], 2)
+        self.assertFalse(result["retired"])
+
     def test_lifecycle_keeps_healthy_search_detail_site(self):
         from monitor import apply_lifecycle
         row = {"url": "https://x.test/a.json", "authorized": True,

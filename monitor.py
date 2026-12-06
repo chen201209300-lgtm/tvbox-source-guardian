@@ -191,7 +191,8 @@ def apply_lifecycle(results, previous):
     old = {x.get("url"): x for x in previous if x.get("url")}
     for item in results:
         prior = old.get(item.get("url"), {})
-        passed = item.get("authorized") and item.get("http_ok") and item.get("structure_ok")
+        probeable = any(s.get("api") for s in item.get("discovered_sites", []))
+        passed = item.get("authorized") and item.get("http_ok") and item.get("structure_ok") and (not probeable or (item.get("search_ok") and item.get("detail_ok")))
         streak = 0 if passed else int(prior.get("failure_streak", 0)) + 1
         item["failure_streak"] = streak
         item["retired"] = bool(item.get("authorized")) and streak >= 3
