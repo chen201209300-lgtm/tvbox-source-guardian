@@ -1,7 +1,11 @@
 import unittest
-from discover import rank_repo, discover
+from discover import rank_repo, discover, relevant
 
 class DiscoveryTests(unittest.TestCase):
+    def test_relevance_filters_unrelated_repositories(self):
+        self.assertFalse(relevant({"full_name":"demo/pose-analyzer","description":"exercise pose estimator"}, "open_media"))
+        self.assertTrue(relevant({"full_name":"iptv-org/iptv","description":"public IPTV channels"}, "free_iptv"))
+
     def test_license_and_category_score(self):
         item = {"full_name":"demo/open-media","description":"public domain media",
                 "license":{"spdx_id":"MIT"},"pushed_at":"2026-11-01T00:00:00Z",

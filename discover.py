@@ -16,6 +16,28 @@ QUERIES = [
     ("creative_commons", "creative commons streaming video catalog in:name,description,readme"),
 ]
 BLOCK_TERMS = ("paid iptv", "premium", "xtream login", "crack", "破解", "盗版", "付费会员", "绕过 drm")
+SEEDS = [
+    {"name":"TVboxorg/TVbox","url":"https://github.com/TVboxorg/TVbox","category":"tvbox","note":"社区 TVBox 配置聚合与接口可用性目录；第三方接口授权需逐项核验。"},
+    {"name":"jiji262/awesome-tvbox","url":"https://github.com/jiji262/awesome-tvbox","category":"tvbox","note":"TVBox / 影视仓生态索引；公开链接不等于播放授权。"},
+    {"name":"iptv-org/iptv","url":"https://github.com/iptv-org/iptv","category":"free_iptv","note":"公开直播频道目录；频道转播权与地区限制仍需核验。"},
+    {"name":"Guovin/iptv-api","url":"https://github.com/Guovin/iptv-api","category":"free_iptv","note":"直播源自动采集与测速工具；只适合研究其合法来源策略。"},
+    {"name":"NASA Image and Video Library API","url":"https://images-api.nasa.gov/search?q=apollo&media_type=video","category":"open_media","note":"NASA 官方媒体检索 API；单个素材仍需检查版权/署名说明。"},
+    {"name":"Internet Archive Feature Films","url":"https://archive.org/details/feature_films","category":"open_media","note":"开放馆藏目录；每部作品的许可状态必须逐项核验。"}
+]
+
+def relevant(item, category):
+    name = (item.get("full_name") or "").lower()
+    desc = (item.get("description") or "").lower()
+    text = name + " " + desc
+    if category == "tvbox":
+        return "tvbox" in text or "影视仓" in text or "catvod" in text
+    if category == "free_iptv":
+        return ("iptv" in text or "m3u" in text) and any(x in text for x in ("free", "open", "public", "legal", "official", "免费", "公开"))
+    if category == "open_media":
+        return any(x in text for x in ("public domain", "archive.org", "nasa", "open movie", "open media", "公有领域"))
+    if category == "creative_commons":
+        return any(x in text for x in ("creative commons", "cc-by", "cc0", "wikimedia commons", "openly licensed"))
+    return False
 
 def request_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/vnd.github+json"})
@@ -55,6 +77,8 @@ def discover(search=request_json):
         try:
             data = search(url)
             for item in data.get("items", []):
+                if not relevant(item, category):
+                    continue
                 full = item.get("full_name")
                 if not full:
                     continue
@@ -67,11 +91,24 @@ def discover(search=request_json):
             found.setdefault("_errors", []).append({"category": category, "error": type(exc).__name__ + ": " + str(exc)[:160]})
         time.sleep(0.25)
     candidates = [x for k, x in found.items() if k != "_errors"]
+    for seed in SEEDS:
+        candidates.append({
+            "name": seed["name"], "description": seed["note"], "url": seed["url"],
+            "default_branch": None, "license": "需核验", "stars": None,
+            "updated_at": None, "category": seed["category"], "discovery_score": 0,
+            "status": "待审核", "review_required": True,
+            "note": "人工维护的高相关候选；未自动探测，也未认定内容授权。"
+        })
+    # De-duplicate curated seeds and API search results by canonical URL/name.
+    unique = {}
+    for item in candidates:
+        unique[item["url"]] = item
+    candidates = list(unique.values())
     candidates.sort(key=lambda x: (x["discovery_score"], x["updated_at"] or "", x["stars"]), reverse=True)
     return {
         "schema_version": 1, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "summary": {"queries": len(QUERIES), "candidates": len(candidates),
-                    "review_required": len(candidates), "auto_activated": 0},
+                    "review_required": len(candidates), "auto_activated": 0, "curated_seeds": len(SEEDS)},
         "policy": "发现不等于授权。候选仓库不自动执行远程脚本、不自动探测其站点 API、不进入 usable-sources.json；审核授权后才可登记到 sources.json。",
         "candidates": candidates[:60], "errors": found.get("_errors", [])
     }
