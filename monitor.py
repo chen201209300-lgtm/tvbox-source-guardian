@@ -99,7 +99,7 @@ def first_vod_id(payload):
     return None
 
 def probe_site(site, keyword, do_decode):
-    result = {"site_name": site.get("name") or "未命名站点", "api": site.get("api", ""),
+    result = {"site": site, "site_name": site.get("name") or "未命名站点", "api": site.get("api", ""),
               "search_ok": False, "detail_ok": False, "decode_ok": None, "note": ""}
     base = api_base(site)
     if not base:
@@ -186,10 +186,39 @@ def check_source(item, do_decode=True):
     out["checked_at"] = now()
     return out
 
+def apply_lifecycle(results, previous):
+    """Retire sources after three consecutive failures; keep the original registry intact."""
+    old = {x.get("url"): x for x in previous if x.get("url")}
+    for item in results:
+        prior = old.get(item.get("url"), {})
+        passed = item.get("authorized") and item.get("http_ok") and item.get("structure_ok")
+        streak = 0 if passed else int(prior.get("failure_streak", 0)) + 1
+        item["failure_streak"] = streak
+        item["retired"] = bool(item.get("authorized")) and streak >= 3
+        healthy = [s for s in item.get("discovered_sites", []) if s.get("search_ok") and s.get("detail_ok")]
+        item["active"] = bool(item.get("authorized")) and bool(healthy) and not item["retired"]
+    return results
+
 def main():
     cfg = json.loads((ROOT / "sources.json").read_text("utf-8"))
     sources = cfg.get("sources", [])
-    results = [check_source(x, do_decode=True) for x in sources]
+    previous = []
+    report_path = ROOT / "results.json"
+    if report_path.exists():
+        try:
+            previous = json.loads(report_path.read_text("utf-8")).get("results", [])
+        except Exception:
+            previous = []
+    results = apply_lifecycle([check_source(x, do_decode=True) for x in sources], previous)
+    export_sites = []
+    for item in results:
+        if item.get("active"):
+            export_sites.extend(s.get("site") for s in item.get("discovered_sites", [])
+                                if s.get("search_ok") and s.get("detail_ok") and isinstance(s.get("site"), dict))
+    (ROOT / "usable-sources.json").write_text(json.dumps({
+        "sites": export_sites, "generated_at": now(),
+        "description": "仅包含连续检测中 HTTP/结构/搜索/详情通过的已登记授权站点；媒体解码和影视仓实机播放需单独判断。"
+    }, ensure_ascii=False, indent=2), "utf-8")
     summary = {
         "total": len(results),
         "authorized": sum(x["authorized"] for x in results),
@@ -198,7 +227,9 @@ def main():
         "search_ok": sum(x["search_ok"] for x in results),
         "detail_ok": sum(x["detail_ok"] for x in results),
         "decode_ok": sum(x.get("decode_ok") is True for x in results),
-        "app_playback_unverified": sum(x["app_playback_ok"] is None for x in results)
+        "app_playback_unverified": sum(x["app_playback_ok"] is None for x in results),
+        "active": sum(x.get("active", False) for x in results),
+        "retired": sum(x.get("retired", False) for x in results)
     }
     report = {"schema_version": 3, "checked_at": now(), "summary": summary, "results": results,
               "limitations": ["授权由仓库维护者声明，工具不具备法律确权能力",

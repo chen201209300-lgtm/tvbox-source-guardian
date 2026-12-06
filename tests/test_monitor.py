@@ -19,6 +19,24 @@ class ConfigTests(unittest.TestCase):
     def test_bad_shape(self):
         self.assertEqual(parse_config({"hello": "world"})["shape"], "json")
 
+    def test_lifecycle_retires_after_three_failures(self):
+        from monitor import apply_lifecycle
+        old = [{"url": "https://x.test/a.json", "failure_streak": 2}]
+        row = {"url": "https://x.test/a.json", "authorized": True,
+               "http_ok": False, "structure_ok": False, "discovered_sites": []}
+        result = apply_lifecycle([row], old)[0]
+        self.assertTrue(result["retired"])
+        self.assertFalse(result["active"])
+
+    def test_lifecycle_keeps_healthy_search_detail_site(self):
+        from monitor import apply_lifecycle
+        row = {"url": "https://x.test/a.json", "authorized": True,
+               "http_ok": True, "structure_ok": True,
+               "discovered_sites": [{"search_ok": True, "detail_ok": True}]}
+        result = apply_lifecycle([row], [])[0]
+        self.assertTrue(result["active"])
+        self.assertEqual(result["failure_streak"], 0)
+
     def test_first_id(self):
         self.assertEqual(first_vod_id({"list": [{"vod_id": 17}]}), 17)
         self.assertIsNone(first_vod_id({"list": []}))
