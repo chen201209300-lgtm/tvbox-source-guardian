@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent
 UA = "TVBox-Source-Guardian-Legal-Catalog/1.0"
 BASE = "https://archive.org"
 MAX_ITEMS = 24
+TRUSTED_COLLECTIONS = {"prelinger"}
 MAX_FILE_BYTES = 1_500_000_000
 LICENSES = {
     "https://creativecommons.org/publicdomain/zero/1.0/": "CC0 1.0",
@@ -98,8 +99,16 @@ def pick_mp4(files):
 def build_item(identifier, search_doc, metadata_get=get_json, media_probe=None):
     md = metadata_get(BASE + "/metadata/" + urllib.parse.quote(identifier, safe=""))
     meta = md.get("metadata") or {}
+    collections = meta.get("collection") or []
+    if isinstance(collections, str):
+        collections = [collections]
+    if not TRUSTED_COLLECTIONS.intersection({str(x).lower() for x in collections}):
+        return None
     license_url = canonical_license(meta.get("licenseurl") or search_doc.get("licenseurl"))
     if not license_url:
+        return None
+    title_check = str(meta.get("title") or search_doc.get("title") or "").lower()
+    if any(term in title_check for term in ("kbs", "tv drama", "episode", "full episode", "highlights", "album")):
         return None
     chosen = pick_mp4(md.get("files"))
     if not chosen:
@@ -154,23 +163,22 @@ def probe_media(url):
         return {"ok": False, "reason": type(exc).__name__ + ": " + str(exc)[:140]}
 
 def search_docs(search_get=get_json):
-    docs = {}
-    licenses = list(LICENSES)
-    for license_url in licenses:
-        query = 'mediatype:movies AND licenseurl:"' + license_url + '"'
-        params = urllib.parse.urlencode({
-            "q": query, "fl[]": ["identifier", "title", "licenseurl", "year"],
-            "rows": 12, "page": 1, "output": "json"
-        }, doseq=True)
-        try:
-            payload = search_get(BASE + "/advancedsearch.php?" + params)
-            for row in payload.get("response", {}).get("docs", []):
-                ident = row.get("identifier")
-                if ident and canonical_license(row.get("licenseurl") or license_url):
-                    docs[ident] = row
-        except Exception:
-            continue
-    return list(docs.values())
+    """Search only the curated Prelinger collection; never trust uploader license fields alone."""
+    query = "collection:prelinger AND mediatype:movies"
+    params = urllib.parse.urlencode({
+        "q": query, "fl[]": ["identifier", "title", "licenseurl", "year", "collection"],
+        "rows": 100, "page": 1, "output": "json"
+    }, doseq=True)
+    payload = search_get(BASE + "/advancedsearch.php?" + params)
+    docs = []
+    for row in payload.get("response", {}).get("docs", []):
+        ident = row.get("identifier")
+        collections = row.get("collection") or []
+        if isinstance(collections, str):
+            collections = [collections]
+        if ident and "prelinger" in {str(x).lower() for x in collections} and canonical_license(row.get("licenseurl")):
+            docs.append(row)
+    return docs
 
 def build_catalog(search=search_docs, item_builder=build_item):
     items, errors = [], []
@@ -194,7 +202,7 @@ def build_catalog(search=search_docs, item_builder=build_item):
         "provider": "Internet Archive", "provider_url": BASE,
         "summary": {"items": len(unique), "rights_allowlisted": len(unique),
                     "stream_probe_passed": len(unique), "device_playback_verified": 0},
-        "policy": "仅收录元数据明确声明 CC0 / Public Domain Mark / CC BY / CC BY-SA 且 MP4 通过云端媒体探测的项目。每个项目仍应查看原始详情页和权利声明；云端探测不代表影视仓设备端播放成功。",
+        "policy": "仅收录 Internet Archive 官方 Prelinger 策展馆藏、条目级明确 CC0 / Public Domain Mark / CC BY / CC BY-SA 许可及 MP4 云端媒体探测均通过的项目。Internet Archive 上传者可自行声明许可，因此未经可信馆藏来源验证的自声明许可一律不导出。每个项目仍应查看原始详情页和权利声明；云端探测不代表影视仓设备端播放成功。",
         "items": list(unique.values()), "errors": errors[:30]
     }
 
@@ -202,7 +210,7 @@ def write_outputs(catalog):
     (ROOT / "legal-media.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), "utf-8")
     lines = ["#EXTM3U"]
     for item in catalog["items"]:
-        title = item["title"].replace("\r", " ").replace("\n", " ").replace(",", " ")
+        title = item["title"].replace("\r", " ").replace("\n", " ").replace(",", " ").replace(chr(34), "")
         lines += [f'#EXTINF:-1 group-title="开放授权影片" tvg-name="{title}",{title}',
                   item["media_url"]]
     (ROOT / "legal-media.m3u").write_text("\n".join(lines) + "\n", "utf-8")

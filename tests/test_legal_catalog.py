@@ -26,6 +26,16 @@ class LegalCatalogTests(unittest.TestCase):
         self.assertEqual(item["device_playback"], "not_verified")
         self.assertIsNone(build_item("demo", {"title":"Demo"}, lambda url: {"metadata":{"licenseurl":"https://creativecommons.org/licenses/by-nc/4.0/"},"files":[{"name":"x.mp4"}]}, lambda url: {"ok":True}))
 
+    def test_item_requires_trusted_prelinger_collection(self):
+        def untrusted(url):
+            return {"metadata":{"title":"Demo","licenseurl":"https://creativecommons.org/publicdomain/zero/1.0/","collection":["opensource_movies"]},
+                    "files":[{"name":"demo.mp4","size":"1000","format":"MPEG4"}]}
+        self.assertIsNone(build_item("demo", {"title":"Demo"}, untrusted, lambda url: {"ok":True}))
+        def trusted(url):
+            return {"metadata":{"title":"Prelinger film","licenseurl":"https://creativecommons.org/publicdomain/zero/1.0/","collection":["prelinger"]},
+                    "files":[{"name":"film.mp4","size":"1000","format":"MPEG4"}]}
+        self.assertIsNotNone(build_item("demo", {"title":"Prelinger film"}, trusted, lambda url: {"ok":True}))
+
     def test_catalog_does_not_claim_device_playback(self):
         docs = [{"identifier":"one","title":"One"}]
         item = {"id":"one","title":"One","license":"CC0","stream_probe_ok":True,"device_playback":"not_verified"}

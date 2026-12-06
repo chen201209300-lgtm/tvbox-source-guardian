@@ -72,6 +72,6 @@ python monitor.py
 
 网站新增独立影片目录：自动查询 Internet Archive 的电影索引，逐条读取项目元数据，只接受明确匹配 CC0、公有领域标记、CC BY 或 CC BY-SA 白名单的许可声明；只挑选公开 MP4 文件，并执行 HTTP Range 探测及 GitHub Actions 环境中的 ffprobe 媒体探测。生成 `legal-media.json` 和 `legal-media.m3u`，网页支持关键词搜索、浏览器播放、复制直链及下载 M3U 导入影视仓。
 
-许可白名单不包含 CC BY-NC、CC BY-ND、未知许可或无许可声明项目。每个条目均链接回 Internet Archive 原始页面供核验。云端媒体探测成功不代表用户所在地或影视仓客户端一定能播放；设备播放状态明确保持为未验证。该目录不是未经授权第三方影视源的替代包装，也不收录破解、盗版或付费源。
+许可白名单不包含 CC BY-NC、CC BY-ND、未知许可或无许可声明项目。仅凭上传者自填许可不足以证明权利，因此额外要求条目属于 Prelinger 官方策展馆藏；排除普通用户上传的同许可标记条目。Prelinger 说明其在线馆藏中每个影片均经过版权状态检查，但具体作品仍以条目页所列 CC 许可为准。每个条目均链接回 Internet Archive 原始页面供核验。云端媒体探测成功不代表用户所在地或影视仓客户端一定能播放；设备播放状态明确保持为未验证。该目录不是未经授权第三方影视源的替代包装，也不收录破解、盗版或付费源。
 
 数据接口依据：Internet Archive [Metadata API](https://archive.org/developers/md-read.html) 与 [metadata 字段说明](https://internetarchive.readthedocs.io/en/stable/metadata.html)。
