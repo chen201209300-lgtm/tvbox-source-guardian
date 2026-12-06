@@ -205,7 +205,8 @@ def apply_lifecycle(results, previous):
         success_streak = int(prior.get("success_streak", 0)) + 1 if passed else 0
         item["failure_streak"] = failure_streak
         item["success_streak"] = success_streak
-        item["retired"] = bool(item.get("authorized")) and failure_streak >= 3
+        was_retired = bool(prior.get("retired")) or int(prior.get("failure_streak", 0)) >= 3
+        item["retired"] = bool(item.get("authorized")) and (failure_streak >= 3 or (was_retired and success_streak < 2))
         healthy = [s for s in item.get("discovered_sites", []) if s.get("search_ok") and s.get("detail_ok")]
         item["active"] = bool(item.get("authorized")) and bool(healthy) and success_streak >= 2 and not item["retired"]
         item["stability"] = "稳定" if item["active"] else ("恢复观察" if passed and healthy else ("已暂停" if item["retired"] else "观察中"))
