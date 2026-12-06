@@ -1,15 +1,52 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T07:53:11+00:00",
+  "generated_at": "2026-12-06T07:54:58+00:00",
   "provider": "Internet Archive",
   "provider_url": "https://archive.org",
   "summary": {
-    "items": 0,
-    "rights_allowlisted": 0,
-    "stream_probe_passed": 0,
+    "items": 2,
+    "rights_allowlisted": 2,
+    "stream_probe_passed": 2,
     "device_playback_verified": 0
   },
   "policy": "仅收录 Internet Archive 官方 Prelinger 策展馆藏、条目级明确 CC0 / Public Domain Mark / CC BY / CC BY-SA 许可及 MP4 云端媒体探测均通过的项目。Internet Archive 上传者可自行声明许可，因此未经可信馆藏来源验证的自声明许可一律不导出。每个项目仍应查看原始详情页和权利声明；云端探测不代表影视仓设备端播放成功。",
-  "items": [],
+  "items": [
+    {
+      "id": "invitation_to_a_nation",
+      "title": "Invitation to a Nation",
+      "description": "Produced and Directed: Byron Roudabush.  Photography: John Bessor; Editor: George Merriken; Script: Oeveste Granducci; Voice of George Washington: Raine Bennett",
+      "creator": "Byron Roudabush",
+      "year": "1946",
+      "license": "Prelinger Public Domain Dedication",
+      "license_url": "https://creativecommons.org/licenses/publicdomain/",
+      "rights_status": "explicit_allowlisted_license",
+      "media_url": "https://dn800300.us.archive.org/0/items/invitation_to_a_nation/invitation_to_a_nation_512kb.mp4",
+      "page_url": "https://archive.org/details/invitation_to_a_nation",
+      "file": "invitation_to_a_nation_512kb.mp4",
+      "format": "512Kb MPEG4",
+      "bytes": 43067727,
+      "stream_probe_ok": true,
+      "probe_method": "HTTP range + ffprobe",
+      "device_playback": "not_verified"
+    },
+    {
+      "id": "Wathenco1939",
+      "title": "[Amateur film: Wathen collection: New York World's Fair, 1939-40] (Part I)",
+      "description": "Scenes shot at the \"World of Tomorrow.\"",
+      "creator": "Wathen (R.W.)",
+      "year": "1939",
+      "license": "Prelinger Public Domain Dedication",
+      "license_url": "https://creativecommons.org/licenses/publicdomain/",
+      "rights_status": "explicit_allowlisted_license",
+      "media_url": "https://dn600301.us.archive.org/0/items/Wathenco1939/Wathenco1939_512kb.mp4",
+      "page_url": "https://archive.org/details/Wathenco1939",
+      "file": "Wathenco1939_512kb.mp4",
+      "format": "512Kb MPEG4",
+      "bytes": 59478395,
+      "stream_probe_ok": true,
+      "probe_method": "HTTP range + ffprobe",
+      "device_playback": "not_verified"
+    }
+  ],
   "errors": []
 }

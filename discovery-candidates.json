@@ -1,16 +1,16 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T07:53:10+00:00",
+  "generated_at": "2026-12-06T07:54:53+00:00",
   "summary": {
     "queries": 10,
-    "candidates": 14,
-    "repositories_inspected": 12,
-    "config_files_checked": 32,
-    "valid_config_files": 18,
+    "candidates": 13,
+    "repositories_inspected": 11,
+    "config_files_checked": 29,
+    "valid_config_files": 17,
     "child_configs_fetched": 3,
     "site_api_candidates_extracted": 17,
     "remote_script_refs": 9,
-    "review_required": 14,
+    "review_required": 13,
     "auto_activated": 0
   },
   "policy": "候选仓库仅作静态配置检查。代码许可证不等于影视内容授权。提取出的站点 API 不会被请求、不会进入可用源列表；只有明确授权的 API 才进入深度检测。所有远程脚本/爬虫均不执行。",
@@ -495,69 +495,6 @@
             "path": "tvbox-config.json",
             "format": "json_unknown",
             "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "hebijunge/tvbox-config",
-      "description": "TVBox 配置每日自动拉取合并（GitHub Actions）",
-      "url": "https://github.com/hebijunge/tvbox-config",
-      "default_branch": "main",
-      "license": "未声明",
-      "stars": 56,
-      "updated_at": "2026-12-05T22:48:04Z",
-      "category": "tvbox",
-      "discovery_score": 1,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 1,
-        "config_checks": [
-          {
-            "path": "adult_live.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "adult_live_channels.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "adult_live_channels/adult.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 5003,
-            "stream_url_count": 4966,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -1079,7 +1016,13 @@
       "discovery_score": 0,
       "status": "待审核",
       "review_required": true,
-      "note": "人工维护的高相关候选；内容授权未认定。"
+      "note": "人工维护的高相关候选；内容授权未认定。",
+      "inspection": {
+        "inspection_status": "目录/API 候选",
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "note": "此候选不是 GitHub 仓库；尚未请求其媒体 API。"
+      }
     },
     {
       "name": "Internet Archive Feature Films",
@@ -1093,7 +1036,13 @@
       "discovery_score": 0,
       "status": "待审核",
       "review_required": true,
-      "note": "人工维护的高相关候选；内容授权未认定。"
+      "note": "人工维护的高相关候选；内容授权未认定。",
+      "inspection": {
+        "inspection_status": "目录/API 候选",
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "note": "此候选不是 GitHub 仓库；尚未请求其媒体 API。"
+      }
     }
   ],
   "errors": []

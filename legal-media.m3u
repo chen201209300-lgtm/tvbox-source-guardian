@@ -1,1 +1,11 @@
 #EXTM3U
+# Source: https://archive.org/details/invitation_to_a_nation
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Byron Roudabush
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Invitation to a Nation",Invitation to a Nation
+https://dn800300.us.archive.org/0/items/invitation_to_a_nation/invitation_to_a_nation_512kb.mp4
+# Source: https://archive.org/details/Wathenco1939
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Wathen (R.W.)
+#EXTINF:-1 group-title="开放授权影片" tvg-name="[Amateur film: Wathen collection: New York World's Fair  1939-40] (Part I)",[Amateur film: Wathen collection: New York World's Fair  1939-40] (Part I)
+https://dn600301.us.archive.org/0/items/Wathenco1939/Wathenco1939_512kb.mp4
