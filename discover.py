@@ -9,6 +9,8 @@ import time
 import urllib.parse
 import urllib.request
 import urllib.error
+import socket
+import ipaddress
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,6 +19,7 @@ UA = "TVBox-Source-Guardian-Discovery/2.0"
 MAX_CONFIG_BYTES = 1_000_000
 MAX_REPO_PROBES = 12
 MAX_FILES_PER_REPO = 3
+MAX_CHILD_CONFIGS_PER_REPO = 3
 QUERIES = [
     ("tvbox", "tvbox config in:name,description,readme"),
     ("tvbox", "TVBox interface source config in:name,description,readme"),
@@ -58,16 +61,38 @@ def request_json(url):
     with urllib.request.urlopen(req, timeout=18) as response:
         return json.loads(response.read(2_000_000).decode("utf-8"))
 
-def fetch_raw_config(url):
-    parsed = urllib.parse.urlparse(url)
-    if parsed.hostname != "raw.githubusercontent.com" or parsed.scheme != "https":
-        raise ValueError("只允许读取 raw.githubusercontent.com 上的静态配置文件")
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/plain,application/json,*/*"})
-    with urllib.request.urlopen(req, timeout=12) as response:
+def is_public_http_url(url):
+    parsed = urllib.parse.urlparse(str(url or ""))
+    if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password:
+        return False
+    try:
+        addresses = socket.getaddrinfo(parsed.hostname, parsed.port or (443 if parsed.scheme == "https" else 80), type=socket.SOCK_STREAM)
+        return bool(addresses) and all(ipaddress.ip_address(item[4][0]).is_global for item in addresses)
+    except Exception:
+        return False
+
+class PublicOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not is_public_http_url(newurl):
+            raise ValueError("重定向目标不是公网 HTTP(S)，已阻止")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+def fetch_public_config(url):
+    if not is_public_http_url(url):
+        raise ValueError("仅允许读取公网 HTTP(S) 配置地址")
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/plain,application/json,*/*", "Cache-Control": "no-cache"})
+    opener = urllib.request.build_opener(PublicOnlyRedirect())
+    with opener.open(req, timeout=12) as response:
         body = response.read(MAX_CONFIG_BYTES + 1)
     if len(body) > MAX_CONFIG_BYTES:
         raise ValueError("配置文件超过 1MB，跳过")
     return body.decode("utf-8-sig", errors="replace")
+
+def fetch_raw_config(url):
+    parsed = urllib.parse.urlparse(url)
+    if parsed.hostname != "raw.githubusercontent.com" or parsed.scheme != "https":
+        raise ValueError("仓库文件只允许从 raw.githubusercontent.com 读取")
+    return fetch_public_config(url)
 
 def inspect_config_payload(raw):
     """Classify JSON TVBox structures or M3U playlists; never execute embedded code."""
@@ -79,31 +104,43 @@ def inspect_config_payload(raw):
         channels = sum(line.startswith("#EXTINF") for line in lines)
         return {
             "format": "m3u_or_text_playlist" if channels or streams else "unknown",
-            "structure_ok": bool(streams) and (bool(channels) or len(streams) > 0),
-            "channel_count": channels, "stream_url_count": len(streams),
-            "site_count": 0, "repo_count": 0, "site_api_candidates": []
+            "structure_ok": bool(streams), "channel_count": channels,
+            "stream_url_count": len(streams), "site_count": 0, "repo_count": 0,
+            "repo_url_candidates": [], "site_api_candidates": [], "script_refs": []
         }
 
     if isinstance(data, list):
         return {"format": "json_array", "structure_ok": False, "site_count": 0,
-                "repo_count": len(data), "site_api_candidates": []}
+                "repo_count": len(data), "repo_url_candidates": [], "site_api_candidates": [], "script_refs": []}
     if not isinstance(data, dict):
         return {"format": "json_unknown", "structure_ok": False, "site_count": 0,
-                "repo_count": 0, "site_api_candidates": []}
+                "repo_count": 0, "repo_url_candidates": [], "site_api_candidates": [], "script_refs": []}
 
     payload = data.get("data") if isinstance(data.get("data"), dict) else {}
     sites = data.get("sites") if isinstance(data.get("sites"), list) else payload.get("sites", [])
     repos = data.get("urls") if isinstance(data.get("urls"), list) else payload.get("urls", [])
-    apis = []
+    apis, scripts, child_configs = {}, {}, {}
     for site in sites if isinstance(sites, list) else []:
         if not isinstance(site, dict):
             continue
         api = site.get("api")
-        if isinstance(api, str) and api.startswith(("http://", "https://")):
-            apis.append({"name": str(site.get("name") or "未命名站点")[:100], "api": api[:1000]})
-    unique = {}
-    for item in apis:
-        unique[item["api"]] = item
+        if not isinstance(api, str) or not api.startswith(("http://", "https://")):
+            continue
+        parsed_api = urllib.parse.urlparse(api)
+        entry = {"name": str(site.get("name") or "未命名站点")[:100], "api": api[:1000]}
+        if parsed_api.path.lower().endswith((".js", ".mjs", ".jar", ".py", ".wasm")):
+            scripts[api] = entry
+        else:
+            apis[api] = entry
+    for item in repos if isinstance(repos, list) else []:
+        if isinstance(item, str):
+            child_url, child_name = item, "未命名子仓"
+        elif isinstance(item, dict):
+            child_url, child_name = item.get("url") or item.get("uri") or "", item.get("name") or "未命名子仓"
+        else:
+            continue
+        if isinstance(child_url, str) and child_url.startswith(("http://", "https://")):
+            child_configs[child_url] = {"name": str(child_name)[:100], "url": child_url[:1500]}
     shape = "tvbox_single_repo" if isinstance(sites, list) and sites else (
         "tvbox_multi_repo" if isinstance(repos, list) and repos else "json_unknown")
     return {
@@ -111,7 +148,9 @@ def inspect_config_payload(raw):
         "structure_ok": shape in ("tvbox_single_repo", "tvbox_multi_repo"),
         "site_count": len(sites) if isinstance(sites, list) else 0,
         "repo_count": len(repos) if isinstance(repos, list) else 0,
-        "site_api_candidates": list(unique.values())[:100]
+        "repo_url_candidates": list(child_configs.values())[:100],
+        "site_api_candidates": list(apis.values())[:100],
+        "script_refs": list(scripts.values())[:100]
     }
 
 def rank_repo(item, category):
@@ -142,7 +181,7 @@ def inspect_github_repo(candidate, get=request_json, raw_fetch=fetch_raw_config)
     """Check repository and inspect up to three static data files. Never call site APIs."""
     result = {
         "repo_available": False, "config_files_checked": 0, "valid_config_files": 0,
-        "config_checks": [], "site_api_candidates": [], "site_apis_tested": False,
+        "config_checks": [], "site_api_candidates": [], "script_refs": [], "child_config_checks": [], "site_apis_tested": False,
         "media_playback_tested": False, "inspection_status": "未检查"
     }
     parsed = urllib.parse.urlparse(candidate.get("url", ""))
@@ -166,7 +205,8 @@ def inspect_github_repo(candidate, get=request_json, raw_fetch=fetch_raw_config)
             "tvbox", "config", "official", "source", "iptv", "playlist", "live"
         ))]
         chosen = (preferred + [path for path in paths if path not in preferred])[:MAX_FILES_PER_REPO]
-        api_candidates = {}
+        api_candidates, script_refs = {}, {}
+        child_candidates = {}
         for path in chosen:
             raw_url = "https://raw.githubusercontent.com/" + owner + "/" + repo_name + "/" + urllib.parse.quote(branch, safe="") + "/" + urllib.parse.quote(path, safe="/")
             try:
@@ -176,6 +216,10 @@ def inspect_github_repo(candidate, get=request_json, raw_fetch=fetch_raw_config)
                     result["valid_config_files"] += 1
                 for api in parsed_result.get("site_api_candidates", []):
                     api_candidates[api["api"]] = api
+                for script in parsed_result.get("script_refs", []):
+                    script_refs[script["api"]] = script
+                for child in parsed_result.get("repo_url_candidates", []):
+                    child_candidates[child["url"]] = child
                 result["config_checks"].append({"path": path, **parsed_result, "fetch_ok": True})
             except Exception as exc:
                 result["config_files_checked"] += 1
@@ -183,7 +227,29 @@ def inspect_github_repo(candidate, get=request_json, raw_fetch=fetch_raw_config)
                     "path": path, "fetch_ok": False, "structure_ok": False,
                     "format": "unreadable", "error": type(exc).__name__ + ": " + str(exc)[:140]
                 })
+
+        child_checks = []
+        for child in list(child_candidates.values())[:MAX_CHILD_CONFIGS_PER_REPO]:
+            try:
+                parsed_child = inspect_config_payload(fetch_public_config(child["url"]))
+                result["config_files_checked"] += 1
+                if parsed_child.get("structure_ok"):
+                    result["valid_config_files"] += 1
+                for api in parsed_child.get("site_api_candidates", []):
+                    api_candidates[api["api"]] = api
+                for script in parsed_child.get("script_refs", []):
+                    script_refs[script["api"]] = script
+                child_checks.append({"name": child["name"], "url": child["url"], **parsed_child, "fetch_ok": True})
+            except Exception as exc:
+                result["config_files_checked"] += 1
+                child_checks.append({
+                    "name": child["name"], "url": child["url"], "fetch_ok": False,
+                    "structure_ok": False, "format": "unreadable",
+                    "error": type(exc).__name__ + ": " + str(exc)[:140]
+                })
+        result["child_config_checks"] = child_checks
         result["site_api_candidates"] = list(api_candidates.values())[:100]
+        result["script_refs"] = list(script_refs.values())[:100]
         result["inspection_status"] = "配置文件已检查" if result["config_files_checked"] else "仓库可访问，未找到可识别配置文件"
         result["note"] = "仅检查公开仓库元数据、静态 JSON/M3U 文件结构并提取站点 API 候选；未请求第三方站点 API、未播放媒体、未执行任何远程脚本。"
     except Exception as exc:
