@@ -6,7 +6,16 @@
 
 ## 自动发现
 
-每次自动任务都会通过 GitHub 官方 Search API 搜索 TVBox 配置生态、免费地面电视/公开直播目录、公有领域媒体 API 和 Creative Commons 媒体目录，并生成 `discovery-candidates.json`。候选包含仓库链接、声明的代码许可证、最近更新时间和审核状态。系统不运行候选仓库脚本、不主动探测未经授权的第三方影视站点 API，也不会自动把候选写入可用源；必须人工确认具体媒体/接口授权后才能加入 `sources.json`。这避免把“仓库公开”误当作“内容可播放/可再分发”。
+每次自动任务都会通过 GitHub 官方 Search API 搜索 TVBox 配置生态、免费地面电视/公开直播目录、公有领域媒体 API 和 Creative Commons 媒体目录，并生成 `discovery-candidates.json`。候选包含仓库链接、声明的代码许可证、最近更新时间和审核状态。自动任务会检查最多 12 个 GitHub 仓库的元数据与最多 3 个静态 JSON/M3U/TXT 文件，识别 TVBox 单仓 `sites`、多仓 `urls`、M3U 播放列表结构，并提取配置内声明的站点 API 地址作为待审候选。只从 `raw.githubusercontent.com` 读取有限大小的静态文件；不会执行仓库脚本、爬虫、JS Spider 或远程插件，也不会请求提取出的第三方站点 API。提取 API 不等于搜索/详情通过，更不等于授权或能播放。只有人工确认具体媒体/接口授权后，才可登记到 `sources.json` 进入深度检测。
+
+## 自动候选检查字段
+
+- `repo_available`：GitHub 仓库元数据是否可读取。
+- `config_files_checked` / `valid_config_files`：静态配置文件检查数量及结构有效数量。
+- `site_api_candidates`：从配置中提取的站点 API 地址，仅作待审核清单，不会发起请求。
+- `site_apis_tested=false`、`media_playback_tested=false`：明确标记尚未做第三方 API 或媒体播放验证。
+
+GitHub 搜索 API 有速率限制，自动发现任务会控制请求频率；若达到限制，保留部分结果并在 `errors` 中记录错误。参见 GitHub 官方[速率限制说明](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)。
 
 ## 检测层级
 
