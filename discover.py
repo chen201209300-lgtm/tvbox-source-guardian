@@ -11,9 +11,15 @@ ROOT = Path(__file__).resolve().parent
 UA = "TVBox-Source-Guardian-Discovery/1.0"
 QUERIES = [
     ("tvbox", "tvbox config in:name,description,readme"),
+    ("tvbox", "TVBox interface source config in:name,description,readme"),
+    ("tvbox", "影视仓 TVBox config repository"),
     ("free_iptv", "free-to-air IPTV playlist in:name,description,readme"),
+    ("free_iptv", "official free live TV M3U public channels"),
+    ("free_iptv", "open source IPTV playlist legal free channels"),
     ("open_media", "public domain video API in:name,description,readme"),
+    ("open_media", "public domain film archive streaming API"),
     ("creative_commons", "creative commons streaming video catalog in:name,description,readme"),
+    ("creative_commons", "openly licensed films CC BY CC0 video collection"),
 ]
 BLOCK_TERMS = ("paid iptv", "premium", "xtream login", "crack", "破解", "盗版", "付费会员", "绕过 drm")
 SEEDS = [
@@ -80,7 +86,7 @@ def discover(search=request_json):
                 if not relevant(item, category):
                     continue
                 full = item.get("full_name")
-                if not full:
+                if not full or full.lower() == "chen201209300-lgtm/tvbox-source-guardian":
                     continue
                 candidate = rank_repo(item, category)
                 previous = found.get(full)
