@@ -9,6 +9,8 @@ on:
       - "sources.json"
       - "monitor.py"
       - "discover.py"
+      - "legal_catalog.py"
+      - "legal-media.json"
       - "index.html"
       - "tests/**"
       - ".github/workflows/check.yml"
@@ -38,7 +40,7 @@ jobs:
           sudo apt-get install -y ffmpeg
       - name: Syntax and unit tests
         run: |
-          python -m py_compile monitor.py
+          python -m py_compile monitor.py legal_catalog.py
           python -m unittest discover -s tests -v
           python - <<'PY'
           from pathlib import Path
@@ -56,11 +58,13 @@ jobs:
         run: python discover.py
       - name: Run authorized-source diagnostics
         run: python monitor.py
+      - name: Build legal public-domain and Creative Commons video catalog
+        run: python legal_catalog.py
       - name: Persist report and filtered export
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results.json usable-sources.json discovery-candidates.json
+          git add results.json usable-sources.json discovery-candidates.json legal-media.json legal-media.m3u
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh source health report [skip ci]"
             git push
