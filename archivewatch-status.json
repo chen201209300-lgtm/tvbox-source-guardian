@@ -2,7 +2,7 @@
   "provider": "Archive Watch",
   "server": "https://archivewatch-pulse.benwilkoff.workers.dev",
   "username": "archivewatch",
-  "checked_at": "2026-12-10T03:13:12+00:00",
+  "checked_at": "2026-12-10T22:57:16+00:00",
   "login_ok": true,
   "vod_categories_ok": true,
   "vod_streams_ok": true,
@@ -10,7 +10,7 @@
   "media_probe_ok": true,
   "device_playback": "not_verified",
   "series_rights_audit": "not_verified",
-  "movie_count": 41631,
+  "movie_count": 41717,
   "category_count": 8,
   "samples": [
     {
