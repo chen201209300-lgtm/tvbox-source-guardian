@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T14:01:51+00:00",
+  "generated_at": "2026-12-16T08:40:15+00:00",
   "provider": "Internet Archive",
   "provider_url": "https://archive.org",
   "summary": {
@@ -11,24 +11,6 @@
   },
   "policy": "仅收录 Internet Archive 官方 Prelinger 策展馆藏、条目级明确 CC0 / Public Domain Mark / CC BY / CC BY-SA 许可及 MP4 云端媒体探测均通过的项目。Internet Archive 上传者可自行声明许可，因此未经可信馆藏来源验证的自声明许可一律不导出。每个项目仍应查看原始详情页和权利声明；云端探测不代表影视仓设备端播放成功。",
   "items": [
-    {
-      "id": "nightmare_for_the_bold2",
-      "title": "Nightmare For The Bold (Pt 2)",
-      "description": "",
-      "creator": "",
-      "year": "",
-      "license": "Prelinger Public Domain Dedication",
-      "license_url": "https://creativecommons.org/licenses/publicdomain/",
-      "rights_status": "explicit_allowlisted_license",
-      "media_url": "https://dn601208.us.archive.org/0/items/nightmare_for_the_bold2/nightmare_for_the_bold2_512kb.mp4",
-      "page_url": "https://archive.org/details/nightmare_for_the_bold2",
-      "file": "nightmare_for_the_bold2_512kb.mp4",
-      "format": "512Kb MPEG4",
-      "bytes": 113632921,
-      "stream_probe_ok": true,
-      "probe_method": "HTTP range + ffprobe",
-      "device_playback": "not_verified"
-    },
     {
       "id": "1965Para1965",
       "title": "1965 Parade of Homes, The (Part I)",
@@ -439,6 +421,24 @@
       "file": "Pa2104Artifi_512kb.mp4",
       "format": "512Kb MPEG4",
       "bytes": 46746388,
+      "stream_probe_ok": true,
+      "probe_method": "HTTP range + ffprobe",
+      "device_playback": "not_verified"
+    },
+    {
+      "id": "Pa2118London",
+      "title": "Stillman Fires Collection: London Fire Services",
+      "description": "from Stillman Fires Collection.",
+      "creator": "",
+      "year": "",
+      "license": "Prelinger Public Domain Dedication",
+      "license_url": "https://creativecommons.org/licenses/publicdomain/",
+      "rights_status": "explicit_allowlisted_license",
+      "media_url": "https://dn800300.us.archive.org/0/items/Pa2118London/Pa2118London_512kb.mp4",
+      "page_url": "https://archive.org/details/Pa2118London",
+      "file": "Pa2118London_512kb.mp4",
+      "format": "512Kb MPEG4",
+      "bytes": 50769883,
       "stream_probe_ok": true,
       "probe_method": "HTTP range + ffprobe",
       "device_playback": "not_verified"
