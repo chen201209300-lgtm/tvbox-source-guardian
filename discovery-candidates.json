@@ -1,28 +1,28 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T05:30:42+00:00",
+  "generated_at": "2026-12-18T12:53:56+00:00",
   "summary": {
     "queries": 10,
-    "candidates": 14,
+    "candidates": 16,
     "repositories_inspected": 12,
     "config_files_checked": 34,
-    "valid_config_files": 18,
-    "child_configs_fetched": 3,
-    "site_api_candidates_extracted": 30,
-    "remote_script_refs": 106,
-    "review_required": 14,
+    "valid_config_files": 13,
+    "child_configs_fetched": 6,
+    "site_api_candidates_extracted": 32,
+    "remote_script_refs": 1,
+    "review_required": 16,
     "auto_activated": 0
   },
   "policy": "候选仓库仅作静态配置检查。代码许可证不等于影视内容授权。提取出的站点 API 不会被请求、不会进入可用源列表；只有明确授权的 API 才进入深度检测。所有远程脚本/爬虫均不执行。",
   "candidates": [
     {
-      "name": "aivrar/Open-Media-Explorer",
-      "description": "Portable Windows media player for local music, videos, audiobooks, internet radio, IPTV, podcasts & public archives — plus an isolated built-in browser. Features a 139-scene audio visualizer with 3D model overlays, radio tuner, 10-band EQ, downloads & recording. No telemetry.",
-      "url": "https://github.com/aivrar/Open-Media-Explorer",
+      "name": "nexonic-technologies/nexonic-iptv",
+      "description": "Free IPTV M3U playlists of legal, officially free live TV channels, organised by country, language and category. Every stream is verified automatically; family-friendly. Works in VLC, Kodi and any IPTV app.",
+      "url": "https://github.com/nexonic-technologies/nexonic-iptv",
       "default_branch": "main",
       "license": "MIT",
-      "stars": 13,
-      "updated_at": "2026-12-18T02:15:26Z",
+      "stars": 29,
+      "updated_at": "2026-12-18T09:45:29Z",
       "category": "free_iptv",
       "discovery_score": 5,
       "status": "待审核",
@@ -34,9 +34,11 @@
         "valid_config_files": 0,
         "config_checks": [
           {
-            "path": "tests/fixtures/five-new-sources/contracts.json",
-            "format": "json_unknown",
+            "path": "data/moderation/iptv-org-nsfw-blocklist.txt",
+            "format": "unknown",
             "structure_ok": false,
+            "channel_count": 0,
+            "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -45,9 +47,11 @@
             "fetch_ok": true
           },
           {
-            "path": "tests/fixtures/five-new-sources/gpodder.json",
-            "format": "json_unknown",
+            "path": "data/moderation/iptv-org-nsfw-channels.txt",
+            "format": "unknown",
             "structure_ok": false,
+            "channel_count": 0,
+            "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -56,9 +60,11 @@
             "fetch_ok": true
           },
           {
-            "path": "tests/fixtures/five-new-sources/manifest.json",
-            "format": "json_unknown",
+            "path": "data/moderation/iptv-org-nsfw-names.txt",
+            "format": "unknown",
             "structure_ok": false,
+            "channel_count": 0,
+            "stream_url_count": 0,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -83,7 +89,7 @@
       "default_branch": "main",
       "license": "MIT",
       "stars": 0,
-      "updated_at": "2026-12-18T05:25:03Z",
+      "updated_at": "2026-12-18T12:45:38Z",
       "category": "tvbox",
       "discovery_score": 3,
       "status": "待审核",
@@ -116,13 +122,243 @@
       }
     },
     {
+      "name": "laoma528/awesome-zhuiju-free",
+      "description": "免费无广告的追剧资源指南，人工精选资源、每天检测资源有效性。收录在线影视、影视APP、网盘搜索、磁力BT、字幕、TVBox / 影视仓空壳软件/配置地址、IPTV直播源、会员拼团、影视相关开源项目。开源，社区共同维护。",
+      "url": "https://github.com/laoma528/awesome-zhuiju-free",
+      "default_branch": "main",
+      "license": "CC-BY-4.0",
+      "stars": 18782,
+      "updated_at": "2026-12-18T12:37:42Z",
+      "category": "tvbox",
+      "discovery_score": 3,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 3,
+        "valid_config_files": 0,
+        "config_checks": [
+          {
+            "path": "resources/android-yingshi-app-downloads.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "resources/resources.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "resources/schema.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
+      "name": "qfwc258/TVBox-Desktop",
+      "description": "TVBox Desktop - 跨平台影视聚合播放客户端（含批量下载功能）",
+      "url": "https://github.com/qfwc258/TVBox-Desktop",
+      "default_branch": "main",
+      "license": "MIT",
+      "stars": 0,
+      "updated_at": "2026-12-18T12:18:16Z",
+      "category": "tvbox",
+      "discovery_score": 3,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 3,
+        "valid_config_files": 3,
+        "config_checks": [
+          {
+            "path": "samples/demo-config.json",
+            "format": "tvbox_single_repo",
+            "structure_ok": true,
+            "site_count": 5,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [
+              {
+                "name": "示例苹果CMS A",
+                "api": "https://demo-a.example.com/api.php/provide/vod"
+              },
+              {
+                "name": "示例苹果CMS B（占位符写法）",
+                "api": "https://demo-b.example.com/api.php/provide/vod/from/dbm3u8/at/json?ac={ac}&t={t}&pg={pg}&wd={wd}&ids={ids}"
+              },
+              {
+                "name": "示例网页规则站",
+                "api": "https://demo-c.example.com/search?wd={wd}"
+              },
+              {
+                "name": "示例未知类型站",
+                "api": "https://demo-d.example.com/api"
+              }
+            ],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "samples/public-sources.json",
+            "format": "tvbox_single_repo",
+            "structure_ok": true,
+            "site_count": 5,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [
+              {
+                "name": "非凡资源",
+                "api": "https://api.ffzyapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "量子资源",
+                "api": "https://cj.lziapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "电影天堂资源",
+                "api": "https://caiji.dyttzyapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "光速资源",
+                "api": "https://api.guangsuapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "素博资源",
+                "api": "https://subocaiji.com/api.php/provide/vod"
+              }
+            ],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "samples/selftest-config.json",
+            "format": "tvbox_single_repo",
+            "structure_ok": true,
+            "site_count": 5,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [
+              {
+                "name": "自检·基地址式苹果CMS",
+                "api": "http://127.0.0.1:8899/api.php/provide/vod"
+              },
+              {
+                "name": "自检·占位符式苹果CMS",
+                "api": "http://127.0.0.1:8899/api.php/provide/vod?ac={ac}&t={t}&pg={pg}&wd={wd}"
+              },
+              {
+                "name": "自检·网页规则站（选择器失效）",
+                "api": "http://127.0.0.1:8899/search?wd={wd}"
+              },
+              {
+                "name": "自检·接口返回异常码",
+                "api": "http://127.0.0.1:8899/api-bad.php/provide/vod"
+              }
+            ],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [
+          {
+            "name": "示例苹果CMS A",
+            "api": "https://demo-a.example.com/api.php/provide/vod"
+          },
+          {
+            "name": "示例苹果CMS B（占位符写法）",
+            "api": "https://demo-b.example.com/api.php/provide/vod/from/dbm3u8/at/json?ac={ac}&t={t}&pg={pg}&wd={wd}&ids={ids}"
+          },
+          {
+            "name": "示例网页规则站",
+            "api": "https://demo-c.example.com/search?wd={wd}"
+          },
+          {
+            "name": "示例未知类型站",
+            "api": "https://demo-d.example.com/api"
+          },
+          {
+            "name": "非凡资源",
+            "api": "https://api.ffzyapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "量子资源",
+            "api": "https://cj.lziapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "电影天堂资源",
+            "api": "https://caiji.dyttzyapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "光速资源",
+            "api": "https://api.guangsuapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "素博资源",
+            "api": "https://subocaiji.com/api.php/provide/vod"
+          },
+          {
+            "name": "自检·基地址式苹果CMS",
+            "api": "http://127.0.0.1:8899/api.php/provide/vod"
+          },
+          {
+            "name": "自检·占位符式苹果CMS",
+            "api": "http://127.0.0.1:8899/api.php/provide/vod?ac={ac}&t={t}&pg={pg}&wd={wd}"
+          },
+          {
+            "name": "自检·网页规则站（选择器失效）",
+            "api": "http://127.0.0.1:8899/search?wd={wd}"
+          },
+          {
+            "name": "自检·接口返回异常码",
+            "api": "http://127.0.0.1:8899/api-bad.php/provide/vod"
+          }
+        ],
+        "script_refs": [],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
       "name": "nick-clement/uk-freeview-iptv",
       "description": "Free to air UK TV channels",
       "url": "https://github.com/nick-clement/uk-freeview-iptv",
       "default_branch": "main",
       "license": "未声明",
       "stars": 0,
-      "updated_at": "2026-12-18T04:54:08Z",
+      "updated_at": "2026-12-18T12:14:49Z",
       "category": "free_iptv",
       "discovery_score": 3,
       "status": "待审核",
@@ -163,7 +399,7 @@
       "default_branch": "main",
       "license": "未声明",
       "stars": 0,
-      "updated_at": "2026-12-18T03:43:14Z",
+      "updated_at": "2026-12-18T09:57:55Z",
       "category": "free_iptv",
       "discovery_score": 3,
       "status": "待审核",
@@ -205,85 +441,29 @@
       }
     },
     {
-      "name": "khw934/TV",
-      "description": "📺TVBox、影视仓、影迷配置文件，自动更新，可自定义配置，可用于IPTV电视，自定义频道菜单，定时自动更新模板直播源接口，过滤ipv4/ipv6接口，按响应时间、分辨率综合排序，保证时效性🚀 | Auto-updating TVBox configs, customizable for IPTV, custom channel menus, scheduled live source updates, filters ipv4/ipv6 interfaces, sorts by response time, resolution, ensures timeliness",
-      "url": "https://github.com/khw934/TV",
-      "default_branch": "master",
-      "license": "MIT",
-      "stars": 16,
-      "updated_at": "2026-12-18T01:35:56Z",
-      "category": "tvbox",
+      "name": "byrvr/azeri-iptv",
+      "description": "Free-to-air Azerbaijani TV channels as an HLS playlist (M3U + JSON)",
+      "url": "https://github.com/byrvr/azeri-iptv",
+      "default_branch": "main",
+      "license": "未声明",
+      "stars": 2,
+      "updated_at": "2026-12-18T09:53:36Z",
+      "category": "free_iptv",
       "discovery_score": 3,
       "status": "待审核",
       "review_required": true,
       "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
       "inspection": {
         "repo_available": true,
-        "config_files_checked": 6,
-        "valid_config_files": 3,
+        "config_files_checked": 3,
+        "valid_config_files": 2,
         "config_checks": [
           {
-            "path": "source.json",
-            "format": "tvbox_multi_repo",
-            "structure_ok": true,
-            "site_count": 0,
-            "repo_count": 11,
-            "repo_url_candidates": [
-              {
-                "name": "饭太硬",
-                "url": "http://www.饭太硬.com/tv"
-              },
-              {
-                "name": "饭太硬（备用）",
-                "url": "http://fan.xxooo.cf/tv"
-              },
-              {
-                "name": "小米",
-                "url": "http://xhww.fun/小米/DEMO.json"
-              },
-              {
-                "name": "肥猫",
-                "url": "http://肥猫.live"
-              },
-              {
-                "name": "菜妮丝",
-                "url": "https://tvbox.cainisi.cf"
-              },
-              {
-                "name": "南风",
-                "url": "https://agit.ai/Yoursmile7/TVBox/raw/branch/master/XC.json"
-              },
-              {
-                "name": "骚零",
-                "url": "https://100km.top/0"
-              },
-              {
-                "name": "天天开心",
-                "url": "http://tv.rihou.cc/天天开心"
-              },
-              {
-                "name": "荷城茶秀",
-                "url": "http://rihou.cc:88/荷城茶秀"
-              },
-              {
-                "name": "短剧频道",
-                "url": "https://agit.ai/hu/hcr/raw/branch/master/短剧.json"
-              },
-              {
-                "name": "少儿频道",
-                "url": "https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer"
-              }
-            ],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "output/ipv4/result.m3u",
+            "path": "playlist-all.m3u",
             "format": "m3u_or_text_playlist",
             "structure_ok": true,
-            "channel_count": 422,
-            "stream_url_count": 367,
+            "channel_count": 23,
+            "stream_url_count": 23,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -292,11 +472,22 @@
             "fetch_ok": true
           },
           {
-            "path": "output/ipv6/result.m3u",
+            "path": "playlist.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "playlist.m3u",
             "format": "m3u_or_text_playlist",
             "structure_ok": true,
-            "channel_count": 2283,
-            "stream_url_count": 2275,
+            "channel_count": 23,
+            "stream_url_count": 23,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -307,30 +498,473 @@
         ],
         "site_api_candidates": [],
         "script_refs": [],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
+      "name": "elevidallc/tv-guide-mirror",
+      "description": "Uncompressed mirror of the free-iptv XMLTV guide, refreshed twice daily",
+      "url": "https://github.com/elevidallc/tv-guide-mirror",
+      "default_branch": "main",
+      "license": "未声明",
+      "stars": 0,
+      "updated_at": "2026-12-18T09:41:07Z",
+      "category": "free_iptv",
+      "discovery_score": 3,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 3,
+        "valid_config_files": 0,
+        "config_checks": [
+          {
+            "path": "my-channels/meta/tv/mynews-abc-news-live.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "my-channels/meta/tv/mynews-livenow-fox.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "my-channels/stream/tv/mynews-abc-news-live.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
+      "name": "xingheyewang/tvbox-config",
+      "description": "自用影视仓/TVBox 配置聚合，Actions 定时更新（无公告站）",
+      "url": "https://github.com/xingheyewang/tvbox-config",
+      "default_branch": "main",
+      "license": "未声明",
+      "stars": 4,
+      "updated_at": "2026-12-18T12:39:52Z",
+      "category": "tvbox",
+      "discovery_score": 1,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 6,
+        "valid_config_files": 2,
+        "config_checks": [
+          {
+            "path": "config/sources.json",
+            "format": "json_array",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 10,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "output/cache.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "output/multi.json",
+            "format": "tvbox_multi_repo",
+            "structure_ok": true,
+            "site_count": 0,
+            "repo_count": 76,
+            "repo_url_candidates": [
+              {
+                "name": "4K小盒子",
+                "url": "http://xhztv.top/4k.json"
+              },
+              {
+                "name": "小盒子",
+                "url": "http://xhztv.top/xhz"
+              },
+              {
+                "name": "王二小",
+                "url": "https://d.kstore.dev/download/9280/wex.json"
+              },
+              {
+                "name": "老刘备",
+                "url": "https://raw.liucn.cc/box/m.json"
+              },
+              {
+                "name": "小马",
+                "url": "https://szyyds.cn/tv/x.json"
+              },
+              {
+                "name": "肥猫",
+                "url": "https://6296.kstore.vip/facat.json"
+              },
+              {
+                "name": "俊佬",
+                "url": "http://home.jundie.top:81/top98.json"
+              },
+              {
+                "name": "高天流云",
+                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
+              },
+              {
+                "name": "拾光多仓·SVIP📚在线",
+                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json"
+              },
+              {
+                "name": "拾光多仓·备用📚在线",
+                "url": "https://gh.jasonzeng.dev/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json"
+              },
+              {
+                "name": "拾光多仓·VIP📚在线",
+                "url": "https://jiekou.netlify.app/svip.json"
+              },
+              {
+                "name": "拾光多仓·小米📚在线",
+                "url": "http://miqk.cc/小米/DEMO.json"
+              },
+              {
+                "name": "拾光多仓·动漫城📚在线",
+                "url": "https://www.yingm.cc/dm/dm.json"
+              },
+              {
+                "name": "拾光多仓·喵影视📚在线",
+                "url": "https://bitbucket.org/xduo/duoapi/raw/master/xpg.json"
+              },
+              {
+                "name": "拾光多仓·小脑斧📚在线",
+                "url": "https://6492.kstore.space/xnf/xnf.json"
+              },
+              {
+                "name": "拾光多仓·小虎斑📚在线",
+                "url": "http://hb.小虎斑.site:25252/仅供测试"
+              },
+              {
+                "name": "拾光多仓·潇洒📚在线",
+                "url": "https://9877.kstore.space/AnotherD/api.json"
+              },
+              {
+                "name": "拾光多仓·肥猫📚在线",
+                "url": "http://肥猫.com"
+              },
+              {
+                "name": "拾光多仓·欧歌📚在线",
+                "url": "https://欧歌.v.nxog.top/m/"
+              },
+              {
+                "name": "拾光多仓·乐哥📚在线",
+                "url": "https://乐哥.xyz/TV/Zy.json"
+              },
+              {
+                "name": "拾光多仓·老虎📚在线",
+                "url": "http://tv.laohu.cool/tvbox.json"
+              },
+              {
+                "name": "拾光多仓·Clun📚在线",
+                "url": "https://clun.top/box.json"
+              },
+              {
+                "name": "拾光多仓·O K📚在线",
+                "url": "http://ok321.top/ok"
+              },
+              {
+                "name": "拾光多仓·短剧📚在线",
+                "url": "http://74.120.175.78/JK/XYQTVBox/dj.json"
+              },
+              {
+                "name": "拾光多仓·驸马📚在线",
+                "url": "http://fmys.top/fmys.json"
+              },
+              {
+                "name": "拾光多仓·南风📚在线",
+                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"
+              },
+              {
+                "name": "拾光多仓·二小📚在线",
+                "url": "http://tvbox.王二小放牛娃.top"
+              },
+              {
+                "name": "拾光多仓·毒盒📚在线",
+                "url": "https://xn--8owq8u.com/tv/"
+              },
+              {
+                "name": "拾光多仓·心魔📚在线",
+                "url": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json"
+              },
+              {
+                "name": "拾光多仓·D佬📚在线",
+                "url": "http://2883.kstore.space/nzk/nzk0722.json"
+              },
+              {
+                "name": "拾光多仓·小马📚在线",
+                "url": "http://szyyds.cn/tv/x.json"
+              },
+              {
+                "name": "拾光多仓·星辰📚在线",
+                "url": "https://fmbox.cc"
+              },
+              {
+                "name": "拾光多仓·龙伊📚在线",
+                "url": "https://龙伊.top"
+              },
+              {
+                "name": "拾光多仓·寳盒📚在线",
+                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json"
+              },
+              {
+                "name": "拾光多仓·挺好📚在线",
+                "url": "https://ztha.top/TVBox/thdjk.json"
+              },
+              {
+                "name": "拾光多仓·传说📚在线",
+                "url": "https://chuanshuo.77blog.cn/tv.json"
+              },
+              {
+                "name": "拾光多仓·多多📚在线",
+                "url": "https://gh-proxy.com/raw.githubusercontent.com/leevi0709/one/main/jsm.json"
+              },
+              {
+                "name": "拾光多仓·分享📚在线",
+                "url": "http://hucongrong.web3v.work/风水/fxz/fxz.json"
+              },
+              {
+                "name": "拾光多仓·蓝天📚在线",
+                "url": "https://gitee.com/lukei7/lib/raw/Luck/%E8%87%AA%E5%BB%BA.json"
+              },
+              {
+                "name": "拾光多仓·青龙📚在线",
+                "url": "https://gitee.com/yiwu369/6758/raw/master/%E9%9D%92%E9%BE%99/1.json"
+              },
+              {
+                "name": "拾光多仓·黄金📚在线",
+                "url": "https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json"
+              },
+              {
+                "name": "拾光多仓·道长📚在线",
+                "url": "https://gitlab.com/duomv/dzhipy/-/raw/main/index.json"
+              },
+              {
+                "name": "拾光多仓·PG📚在线",
+                "url": "https://cnb.cool/fish2018/pg/-/git/raw/master/jsm.json"
+              },
+              {
+                "name": "拾光多仓·真訫📚在线",
+                "url": "https://cnb.cool/fish2018/zx/-/git/raw/master/FongMi.json"
+              },
+              {
+                "name": "拾光多仓·琉芸📚在线",
+                "url": "https://git.acwing.com/999/tvbox/-/raw/main/%E5%BD%B1%E8%A7%86.json"
+              },
+              {
+                "name": "拾光多仓·月光📚在线",
+                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/guot55/yg/main/max.json"
+              },
+              {
+                "name": "拾光多仓·雷霆📚在线",
+                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lemj.json"
+              },
+              {
+                "name": "拾光多仓·小凯📚在线",
+                "url": "https://jihulab.com/jyqhkd/kd/-/raw/main/kai.json"
+              },
+              {
+                "name": "拾光多仓·公子📚在线",
+                "url": "http://xn--b9w.l5.ca/"
+              },
+              {
+                "name": "拾光多仓·短剧📚在线",
+                "url": "http://jiduo.3116598.xyz"
+              },
+              {
+                "name": "拾光多仓·特别📚在线",
+                "url": "https://gh-proxy.com/raw.githubusercontent.com/yuanwangokk-1/TV-BOX/refs/heads/main/drpys/jsm.json"
+              },
+              {
+                "name": "拾光多仓·蜂蜜📚在线",
+                "url": "https://qu.ax/uanw.json"
+              },
+              {
+                "name": "拾光多仓·传说📚在线",
+                "url": "http://tjf1100.serv00.net/"
+              },
+              {
+                "name": "拾光多仓·多多📚在线",
+                "url": "https://yydsys.top/duo"
+              },
+              {
+                "name": "拾光多仓·刺刺📚在线",
+                "url": "https://d.kstore.dev/download/8975/刺刺专用音乐接口.json"
+              },
+              {
+                "name": "拾光多仓·剧场📚在线",
+                "url": "https://乐哥.xyz/dj.json"
+              },
+              {
+                "name": "拾光多仓·听书📚在线",
+                "url": "https://乐哥.xyz/Ting/Tshu.json"
+              },
+              {
+                "name": "拾光多仓·CandyMu📚在线",
+                "url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json"
+              },
+              {
+                "name": "拾光多仓·欧歌备用📚在线",
+                "url": "https://xn--biib-rp5imh.v.nxog.top/apitv.php"
+              },
+              {
+                "name": "拾光多仓·各种网盘📚在线",
+                "url": "https://gh-proxy.com/https://raw.githubusercontent.com/PizazzGY/TVBox/main/api.json"
+              },
+              {
+                "name": "拾光多仓·请勿贩卖📚在线",
+                "url": "http://zhangqun1818.serv00.net/zq/api.json"
+              },
+              {
+                "name": "挺好多仓·🍳挺好丨讴歌线路",
+                "url": "http://tv.nxog.top/m"
+              },
+              {
+                "name": "挺好多仓·🚀One线路",
+                "url": "https://ghproxy.cn/https://raw.githubusercontent.com/leevi0709/one/main/jsm.json"
+              },
+              {
+                "name": "挺好多仓·🚀南风线路",
+                "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json"
+              },
+              {
+                "name": "挺好多仓·🚀刘伟线路",
+                "url": "https://git.acwing.com/lw0704/66/-/raw/master/jjzx.json"
+              },
+              {
+                "name": "挺好多仓·🚀剪影线路",
+                "url": "https://git.acwing.com/lkq0379/zjys/-/raw/main/zjys.json"
+              },
+              {
+                "name": "挺好多仓·🚀讴歌线路",
+                "url": "http://tv.nxog.top/m/111.php?ou=公众号欧歌"
+              },
+              {
+                "name": "挺好多仓·🚀小虎斑线",
+                "url": "https://hb.xyyh.online/tvbox"
+              },
+              {
+                "name": "挺好多仓·🚀小米线路",
+                "url": "http://www.mpanso.com/小米/DEMO.json"
+              },
+              {
+                "name": "挺好多仓·🚀摸鱼线路",
+                "url": "http://我不是.摸鱼儿.com"
+              },
+              {
+                "name": "挺好多仓·🚀拾光线路",
+                "url": "https://4708.kstore.space/svip/svip.json"
+              },
+              {
+                "name": "挺好多仓·🚀宝盒线路",
+                "url": "http://mzjk.top/禁止贩卖"
+              },
+              {
+                "name": "挺好多仓·🚀老刘线路",
+                "url": "https://github.moeyy.xyz/https://raw.githubusercontent.com/liu673cn/box/main/m.json"
+              },
+              {
+                "name": "挺好多仓·📛公众号丨挺好分享",
+                "url": "https://zthaa.top/th/api.json"
+              },
+              {
+                "name": "挺好多仓·🌠公众号丨挺好专享",
+                "url": "https://zthaa.top/thzx/th.json"
+              },
+              {
+                "name": "挺好多仓·🍨饭硬专线",
+                "url": "http://www.饭太硬.cc/tv"
+              }
+            ],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [],
+        "script_refs": [],
         "child_config_checks": [
           {
-            "name": "饭太硬",
-            "url": "http://www.饭太硬.com/tv",
-            "fetch_ok": false,
+            "name": "4K小盒子",
+            "url": "http://xhztv.top/4k.json",
+            "format": "unknown",
             "structure_ok": false,
-            "format": "unreadable",
-            "error": "UnicodeEncodeError: 'latin-1' codec can't encode characters in position 4-6: ordinal not in range(256)"
+            "channel_count": 0,
+            "stream_url_count": 0,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
           },
           {
-            "name": "饭太硬（备用）",
-            "url": "http://fan.xxooo.cf/tv",
-            "fetch_ok": false,
+            "name": "小盒子",
+            "url": "http://xhztv.top/xhz",
+            "format": "unknown",
             "structure_ok": false,
-            "format": "unreadable",
-            "error": "ValueError: 仅允许读取公网 HTTP(S) 配置地址"
+            "channel_count": 0,
+            "stream_url_count": 0,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
           },
           {
-            "name": "小米",
-            "url": "http://xhww.fun/小米/DEMO.json",
-            "fetch_ok": false,
-            "structure_ok": false,
-            "format": "unreadable",
-            "error": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-6: ordinal not in range(128)"
+            "name": "王二小",
+            "url": "https://d.kstore.dev/download/9280/wex.json",
+            "format": "tvbox_single_repo",
+            "structure_ok": true,
+            "site_count": 97,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
           }
         ],
         "site_apis_tested": false,
@@ -340,13 +974,13 @@
       }
     },
     {
-      "name": "58285474/tvbox",
-      "description": "",
-      "url": "https://github.com/58285474/tvbox",
+      "name": "twh808/iptv-live",
+      "description": "影视仓/TVBox 自动更新直播源：央视、卫视、江西、赣州本地台，每6小时自动构建",
+      "url": "https://github.com/twh808/iptv-live",
       "default_branch": "main",
       "license": "未声明",
-      "stars": 2,
-      "updated_at": "2026-12-18T05:17:19Z",
+      "stars": 0,
+      "updated_at": "2026-12-18T11:52:43Z",
       "category": "tvbox",
       "discovery_score": 1,
       "status": "待审核",
@@ -355,8 +989,30 @@
       "inspection": {
         "repo_available": true,
         "config_files_checked": 3,
-        "valid_config_files": 2,
+        "valid_config_files": 0,
         "config_checks": [
+          {
+            "path": "config/channels.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "config/pinned.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
           {
             "path": "config/sources.json",
             "format": "json_unknown",
@@ -367,1891 +1023,9 @@
             "site_api_candidates": [],
             "script_refs": [],
             "fetch_ok": true
-          },
-          {
-            "path": "output/4k.json",
-            "format": "tvbox_single_repo",
-            "structure_ok": true,
-            "site_count": 53,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [
-              {
-                "name": "🔥┃小胡┃4K",
-                "api": "http://xh1.xn--yetu07f.icu/api.php/provide/vod/"
-              },
-              {
-                "name": "🧡┃初恋┃官源",
-                "api": "https://video.adminqt.cn/api.php/provide/vod/"
-              },
-              {
-                "name": "🐻┃熊掌┃高清",
-                "api": "https://xzcjz.com/api.php/provide/vod"
-              },
-              {
-                "name": "🐓┃爱坤┃资源",
-                "api": "https://ikunzyapi.com/api.php/provide/vod "
-              },
-              {
-                "name": "🎥┃豪华┃资源",
-                "api": "https://hhzyapi.com/api.php/provide/vod/?ac=list"
-              },
-              {
-                "name": "🎥┃红牛┃资源",
-                "api": "https://www.hongniuzy2.com/api.php/provide/vod/"
-              },
-              {
-                "name": "🎥┃光速┃资源",
-                "api": "https://api.guangsuapi.com/api.php/provide/vod/"
-              },
-              {
-                "name": "🎥┃量子┃资源",
-                "api": "https://cj.lziapi.com/api.php/provide/vod/"
-              },
-              {
-                "name": "🎥┃索尼┃资源",
-                "api": "https://suoniapi.com/api.php/provide/vod/"
-              }
-            ],
-            "script_refs": [
-              {
-                "name": "🔥聚玩盒子4K",
-                "api": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/lib/drpy2.min.js"
-              },
-              {
-                "name": "📺┃网红┃直播",
-                "api": "http://alist.xn--z7x900a.live/ddrpy2.m.js"
-              },
-              {
-                "name": "🧡┃360┃官源",
-                "api": "https://jihulab.com/yw88075/tvbox/-/raw/main/dr/lib/drpy2.min.js"
-              },
-              {
-                "name": "🧲┃荐片┃磁力",
-                "api": "http://rihou.vip:55/lib/drpy2.min.js"
-              },
-              {
-                "name": "⚽310直播",
-                "api": "https://github.moeyy.xyz/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js"
-              }
-            ],
-            "fetch_ok": true
-          },
-          {
-            "path": "output/aowu.json",
-            "format": "tvbox_single_repo",
-            "structure_ok": true,
-            "site_count": 88,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [
-          {
-            "name": "🔥┃小胡┃4K",
-            "api": "http://xh1.xn--yetu07f.icu/api.php/provide/vod/"
-          },
-          {
-            "name": "🧡┃初恋┃官源",
-            "api": "https://video.adminqt.cn/api.php/provide/vod/"
-          },
-          {
-            "name": "🐻┃熊掌┃高清",
-            "api": "https://xzcjz.com/api.php/provide/vod"
-          },
-          {
-            "name": "🐓┃爱坤┃资源",
-            "api": "https://ikunzyapi.com/api.php/provide/vod "
-          },
-          {
-            "name": "🎥┃豪华┃资源",
-            "api": "https://hhzyapi.com/api.php/provide/vod/?ac=list"
-          },
-          {
-            "name": "🎥┃红牛┃资源",
-            "api": "https://www.hongniuzy2.com/api.php/provide/vod/"
-          },
-          {
-            "name": "🎥┃光速┃资源",
-            "api": "https://api.guangsuapi.com/api.php/provide/vod/"
-          },
-          {
-            "name": "🎥┃量子┃资源",
-            "api": "https://cj.lziapi.com/api.php/provide/vod/"
-          },
-          {
-            "name": "🎥┃索尼┃资源",
-            "api": "https://suoniapi.com/api.php/provide/vod/"
-          }
-        ],
-        "script_refs": [
-          {
-            "name": "🔥聚玩盒子4K",
-            "api": "https://jihulab.com/yydfys/yydf/-/raw/main/yydf/lib/drpy2.min.js"
-          },
-          {
-            "name": "📺┃网红┃直播",
-            "api": "http://alist.xn--z7x900a.live/ddrpy2.m.js"
-          },
-          {
-            "name": "🧡┃360┃官源",
-            "api": "https://jihulab.com/yw88075/tvbox/-/raw/main/dr/lib/drpy2.min.js"
-          },
-          {
-            "name": "🧲┃荐片┃磁力",
-            "api": "http://rihou.vip:55/lib/drpy2.min.js"
-          },
-          {
-            "name": "⚽310直播",
-            "api": "https://github.moeyy.xyz/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js"
-          }
-        ],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "zc1230/tvbox-py",
-      "description": "TVBox / 影视仓 / FongMi Python 在线源（py spider），分类托管，可导入基于 TVBox 的软件｜最近更新 2026-12-18：新增[影视]爱追剧 共1个源，订阅共 181 源",
-      "url": "https://github.com/zc1230/tvbox-py",
-      "default_branch": "main",
-      "license": "未声明",
-      "stars": 8,
-      "updated_at": "2026-12-18T04:31:09Z",
-      "category": "tvbox",
-      "discovery_score": 1,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 3,
-        "config_checks": [
-          {
-            "path": "config/tvbox.json",
-            "format": "tvbox_single_repo",
-            "structure_ok": true,
-            "site_count": 181,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [
-              {
-                "name": "[影视]52影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/52%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]37电影网",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D37%E7%94%B5%E5%BD%B1%E7%BD%91.py"
-              },
-              {
-                "name": "[影视]4k影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D4k%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]555影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D555%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]55影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D55%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]6v磁力电影",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D6v%E7%A3%81%E5%8A%9B%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]vip影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5Dvip%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]X影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5DX%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]YYJC影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5DYYJC%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]一起影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%80%E8%B5%B7%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]三五电影",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%89%E4%BA%94%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]两个BT影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%A4%E4%B8%AABT%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]云朵视频",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%BA%91%E6%9C%B5%E8%A7%86%E9%A2%91.py"
-              },
-              {
-                "name": "[影视]兔岛影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%94%E5%B2%9B%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]八戒影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AB%E6%88%92%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]六九影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AD%E4%B9%9D%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]六六大片网",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AD%E5%85%AD%E5%A4%A7%E7%89%87%E7%BD%91.py"
-              },
-              {
-                "name": "[影视]初见影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%88%9D%E8%A7%81%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]剧圈影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%89%A7%E5%9C%88%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]努努影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8A%AA%E5%8A%AA%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]午夜影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8D%88%E5%A4%9C%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]华数影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8D%8E%E6%95%B0%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]厂长影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8E%82%E9%95%BF%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]咕噜影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%92%95%E5%99%9C%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]哔哩聚合",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%93%94%E5%93%A9%E8%81%9A%E5%90%88.py"
-              },
-              {
-                "name": "[影视]四虎影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%9B%9B%E8%99%8E%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]多多影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%9A%E5%A4%9A%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]天龙影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%A9%E9%BE%99%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]央视节目",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%AE%E8%A7%86%E8%8A%82%E7%9B%AE.py"
-              },
-              {
-                "name": "[影视]好剧屋影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A5%BD%E5%89%A7%E5%B1%8B%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]小蜜蜂影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%B0%8F%E8%9C%9C%E8%9C%82%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]峰仔影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%B3%B0%E4%BB%94%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]开端影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BC%80%E7%AB%AF%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]影视大全",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A7%E5%85%A8.py"
-              },
-              {
-                "name": "[影视]影视大集合",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A7%E9%9B%86%E5%90%88.py"
-              },
-              {
-                "name": "[影视]影视天下",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A9%E4%B8%8B.py"
-              },
-              {
-                "name": "[影视]懂片帝AI",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%87%82%E7%89%87%E5%B8%9DAI.py"
-              },
-              {
-                "name": "[影视]找剧AI",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%89%BE%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]拾光影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%8B%BE%E5%85%89%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]搜剧AI",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%90%9C%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]无水印资源",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%97%A0%E6%B0%B4%E5%8D%B0%E8%B5%84%E6%BA%90.py"
-              },
-              {
-                "name": "[影视]极速追剧",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]欣欣影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%AC%A3%E6%AC%A3%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]爱影视大全",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%88%B1%E5%BD%B1%E8%A7%86%E5%A4%A7%E5%85%A8.py"
-              },
-              {
-                "name": "[影视]爱看机器人",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%88%B1%E7%9C%8B%E6%9C%BA%E5%99%A8%E4%BA%BA.py"
-              },
-              {
-                "name": "[影视]独播库",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%8B%AC%E6%92%AD%E5%BA%93.py"
-              },
-              {
-                "name": "[影视]百度影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%99%BE%E5%BA%A6%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看剧19AI",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A719AI.py"
-              },
-              {
-                "name": "[影视]看剧AI",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]看剧影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A7%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看客影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%AE%A2%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看戏影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E6%88%8F%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看看剧",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E7%9C%8B%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]看看记",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E7%9C%8B%E8%AE%B0.py"
-              },
-              {
-                "name": "[影视]移动4k网盘",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%A7%BB%E5%8A%A84k%E7%BD%91%E7%9B%98.py"
-              },
-              {
-                "name": "[影视]耐看点播",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%80%90%E7%9C%8B%E7%82%B9%E6%92%AD.py"
-              },
-              {
-                "name": "[影视]蓝光影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%93%9D%E5%85%89%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]蝶卡影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%9D%B6%E5%8D%A1%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]视觉影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%A7%86%E8%A7%89%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]采集之王",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%87%87%E9%9B%86%E4%B9%8B%E7%8E%8B.py"
-              },
-              {
-                "name": "[影视]采集之王自用",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%87%87%E9%9B%86%E4%B9%8B%E7%8E%8B%E8%87%AA%E7%94%A8.py"
-              },
-              {
-                "name": "[影视]青蛙影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%9D%92%E8%9B%99%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]非凡资源",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%9D%9E%E5%87%A1%E8%B5%84%E6%BA%90.py"
-              },
-              {
-                "name": "[影视]飞快影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%A3%9E%E5%BF%AB%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]高清点播",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%AB%98%E6%B8%85%E7%82%B9%E6%92%AD.py"
-              },
-              {
-                "name": "[影视]iKanPP 爱看片片",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/iKanPP%20%E7%88%B1%E7%9C%8B%E7%89%87%E7%89%87.py"
-              },
-              {
-                "name": "[影视]ptt个人镜像站",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/ptt%E4%B8%AA%E4%BA%BA%E9%95%9C%E5%83%8F%E7%AB%99.py"
-              },
-              {
-                "name": "[影视]52vod",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B452vod.py"
-              },
-              {
-                "name": "[影视]VS影院@ZN版",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4VS%E5%BD%B1%E9%99%A2%40ZN%E7%89%88.py"
-              },
-              {
-                "name": "[影视]剧踪",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%89%A7%E8%B8%AA.py"
-              },
-              {
-                "name": "[影视]厂长影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%8E%82%E9%95%BF%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]咖啡4K",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%92%96%E5%95%A14K.py"
-              },
-              {
-                "name": "[影视]咸鱼影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%92%B8%E9%B1%BC%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]山水影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%B1%B1%E6%B0%B4%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]巨量资源",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%B7%A8%E9%87%8F%E8%B5%84%E6%BA%90.py"
-              },
-              {
-                "name": "[影视]搜剧AI",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%90%9C%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]新云帧享",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%96%B0%E4%BA%91%E5%B8%A7%E4%BA%AB.py"
-              },
-              {
-                "name": "[影视]新视觉影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%96%B0%E8%A7%86%E8%A7%89%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]星辰影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%98%9F%E8%BE%B0%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]极速追剧",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]爱电影",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E7%88%B1%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]金牌影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E9%87%91%E7%89%8C%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]一起看",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E4%B8%80%E8%B5%B7%E7%9C%8B.py"
-              },
-              {
-                "name": "[影视]动漫共和国",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%8A%A8%E6%BC%AB%E5%85%B1%E5%92%8C%E5%9B%BD.py"
-              },
-              {
-                "name": "[影视]壳儿",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%A3%B3%E5%84%BF.py"
-              },
-              {
-                "name": "[影视]多聚",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%A4%9A%E8%81%9A.py"
-              },
-              {
-                "name": "[影视]大黄鸭影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%A4%A7%E9%BB%84%E9%B8%AD%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]橘汁",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E6%A9%98%E6%B1%81.py"
-              },
-              {
-                "name": "[影视]毒舌电影",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E6%AF%92%E8%88%8C%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]爱追剧",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E7%88%B1%E8%BF%BD%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]看剧么",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E7%9C%8B%E5%89%A7%E4%B9%88.py"
-              },
-              {
-                "name": "[影视]西瓜",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E8%A5%BF%E7%93%9C.py"
-              },
-              {
-                "name": "[影视]金牌影院",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E9%87%91%E7%89%8C%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[18+]18AV",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/18AV.py"
-              },
-              {
-                "name": "[18+]51吃瓜",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/51%E5%90%83%E7%93%9C.py"
-              },
-              {
-                "name": "[18+][瑟影]591av视频",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5D591av%E8%A7%86%E9%A2%91.py"
-              },
-              {
-                "name": "[18+][瑟影]618大扫荡",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5D618%E5%A4%A7%E6%89%AB%E8%8D%A1.py"
-              },
-              {
-                "name": "[18+][瑟影]AdultPorna视频",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DAdultPorna%E8%A7%86%E9%A2%91.py"
-              },
-              {
-                "name": "[18+][瑟影]ASMRHoney声优",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DASMRHoney%E5%A3%B0%E4%BC%98.py"
-              },
-              {
-                "name": "[18+][瑟影]BRA影视",
-                "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DBRA%E5%BD%B1%E8%A7%86.py"
-              }
-            ],
-            "fetch_ok": true
-          },
-          {
-            "path": "config/tvbox_cdn.json",
-            "format": "tvbox_single_repo",
-            "structure_ok": true,
-            "site_count": 181,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [
-              {
-                "name": "[影视]52影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/52%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]37电影网",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D37%E7%94%B5%E5%BD%B1%E7%BD%91.py"
-              },
-              {
-                "name": "[影视]4k影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D4k%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]555影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D555%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]55影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D55%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]6v磁力电影",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D6v%E7%A3%81%E5%8A%9B%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]vip影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5Dvip%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]X影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5DX%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]YYJC影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5DYYJC%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]一起影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%80%E8%B5%B7%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]三五电影",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%89%E4%BA%94%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]两个BT影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%A4%E4%B8%AABT%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]云朵视频",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%BA%91%E6%9C%B5%E8%A7%86%E9%A2%91.py"
-              },
-              {
-                "name": "[影视]兔岛影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%94%E5%B2%9B%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]八戒影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AB%E6%88%92%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]六九影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AD%E4%B9%9D%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]六六大片网",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AD%E5%85%AD%E5%A4%A7%E7%89%87%E7%BD%91.py"
-              },
-              {
-                "name": "[影视]初见影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%88%9D%E8%A7%81%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]剧圈影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%89%A7%E5%9C%88%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]努努影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8A%AA%E5%8A%AA%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]午夜影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8D%88%E5%A4%9C%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]华数影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8D%8E%E6%95%B0%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]厂长影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8E%82%E9%95%BF%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]咕噜影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%92%95%E5%99%9C%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]哔哩聚合",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%93%94%E5%93%A9%E8%81%9A%E5%90%88.py"
-              },
-              {
-                "name": "[影视]四虎影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%9B%9B%E8%99%8E%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]多多影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%9A%E5%A4%9A%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]天龙影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%A9%E9%BE%99%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]央视节目",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%AE%E8%A7%86%E8%8A%82%E7%9B%AE.py"
-              },
-              {
-                "name": "[影视]好剧屋影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A5%BD%E5%89%A7%E5%B1%8B%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]小蜜蜂影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%B0%8F%E8%9C%9C%E8%9C%82%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]峰仔影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%B3%B0%E4%BB%94%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]开端影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BC%80%E7%AB%AF%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]影视大全",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A7%E5%85%A8.py"
-              },
-              {
-                "name": "[影视]影视大集合",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A7%E9%9B%86%E5%90%88.py"
-              },
-              {
-                "name": "[影视]影视天下",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A9%E4%B8%8B.py"
-              },
-              {
-                "name": "[影视]懂片帝AI",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%87%82%E7%89%87%E5%B8%9DAI.py"
-              },
-              {
-                "name": "[影视]找剧AI",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%89%BE%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]拾光影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%8B%BE%E5%85%89%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]搜剧AI",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%90%9C%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]无水印资源",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%97%A0%E6%B0%B4%E5%8D%B0%E8%B5%84%E6%BA%90.py"
-              },
-              {
-                "name": "[影视]极速追剧",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]欣欣影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%AC%A3%E6%AC%A3%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]爱影视大全",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%88%B1%E5%BD%B1%E8%A7%86%E5%A4%A7%E5%85%A8.py"
-              },
-              {
-                "name": "[影视]爱看机器人",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%88%B1%E7%9C%8B%E6%9C%BA%E5%99%A8%E4%BA%BA.py"
-              },
-              {
-                "name": "[影视]独播库",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%8B%AC%E6%92%AD%E5%BA%93.py"
-              },
-              {
-                "name": "[影视]百度影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%99%BE%E5%BA%A6%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看剧19AI",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A719AI.py"
-              },
-              {
-                "name": "[影视]看剧AI",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]看剧影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A7%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看客影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%AE%A2%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看戏影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E6%88%8F%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看看剧",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E7%9C%8B%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]看看记",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E7%9C%8B%E8%AE%B0.py"
-              },
-              {
-                "name": "[影视]移动4k网盘",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%A7%BB%E5%8A%A84k%E7%BD%91%E7%9B%98.py"
-              },
-              {
-                "name": "[影视]耐看点播",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%80%90%E7%9C%8B%E7%82%B9%E6%92%AD.py"
-              },
-              {
-                "name": "[影视]蓝光影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%93%9D%E5%85%89%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]蝶卡影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%9D%B6%E5%8D%A1%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]视觉影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%A7%86%E8%A7%89%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]采集之王",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%87%87%E9%9B%86%E4%B9%8B%E7%8E%8B.py"
-              },
-              {
-                "name": "[影视]采集之王自用",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%87%87%E9%9B%86%E4%B9%8B%E7%8E%8B%E8%87%AA%E7%94%A8.py"
-              },
-              {
-                "name": "[影视]青蛙影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%9D%92%E8%9B%99%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]非凡资源",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%9D%9E%E5%87%A1%E8%B5%84%E6%BA%90.py"
-              },
-              {
-                "name": "[影视]飞快影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%A3%9E%E5%BF%AB%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]高清点播",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%AB%98%E6%B8%85%E7%82%B9%E6%92%AD.py"
-              },
-              {
-                "name": "[影视]iKanPP 爱看片片",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/iKanPP%20%E7%88%B1%E7%9C%8B%E7%89%87%E7%89%87.py"
-              },
-              {
-                "name": "[影视]ptt个人镜像站",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/ptt%E4%B8%AA%E4%BA%BA%E9%95%9C%E5%83%8F%E7%AB%99.py"
-              },
-              {
-                "name": "[影视]52vod",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B452vod.py"
-              },
-              {
-                "name": "[影视]VS影院@ZN版",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4VS%E5%BD%B1%E9%99%A2%40ZN%E7%89%88.py"
-              },
-              {
-                "name": "[影视]剧踪",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%89%A7%E8%B8%AA.py"
-              },
-              {
-                "name": "[影视]厂长影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%8E%82%E9%95%BF%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]咖啡4K",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%92%96%E5%95%A14K.py"
-              },
-              {
-                "name": "[影视]咸鱼影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%92%B8%E9%B1%BC%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]山水影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%B1%B1%E6%B0%B4%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]巨量资源",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%B7%A8%E9%87%8F%E8%B5%84%E6%BA%90.py"
-              },
-              {
-                "name": "[影视]搜剧AI",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%90%9C%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]新云帧享",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%96%B0%E4%BA%91%E5%B8%A7%E4%BA%AB.py"
-              },
-              {
-                "name": "[影视]新视觉影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%96%B0%E8%A7%86%E8%A7%89%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]星辰影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%98%9F%E8%BE%B0%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]极速追剧",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]爱电影",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E7%88%B1%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]金牌影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E9%87%91%E7%89%8C%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]一起看",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E4%B8%80%E8%B5%B7%E7%9C%8B.py"
-              },
-              {
-                "name": "[影视]动漫共和国",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E5%8A%A8%E6%BC%AB%E5%85%B1%E5%92%8C%E5%9B%BD.py"
-              },
-              {
-                "name": "[影视]壳儿",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E5%A3%B3%E5%84%BF.py"
-              },
-              {
-                "name": "[影视]多聚",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E5%A4%9A%E8%81%9A.py"
-              },
-              {
-                "name": "[影视]大黄鸭影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E5%A4%A7%E9%BB%84%E9%B8%AD%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]橘汁",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E6%A9%98%E6%B1%81.py"
-              },
-              {
-                "name": "[影视]毒舌电影",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E6%AF%92%E8%88%8C%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]爱追剧",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E7%88%B1%E8%BF%BD%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]看剧么",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E7%9C%8B%E5%89%A7%E4%B9%88.py"
-              },
-              {
-                "name": "[影视]西瓜",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E8%A5%BF%E7%93%9C.py"
-              },
-              {
-                "name": "[影视]金牌影院",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/%E5%BD%B1%E8%A7%86/%E9%87%91%E7%89%8C%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[18+]18AV",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/18%2B/18AV.py"
-              },
-              {
-                "name": "[18+]51吃瓜",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/18%2B/51%E5%90%83%E7%93%9C.py"
-              },
-              {
-                "name": "[18+][瑟影]591av视频",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5D591av%E8%A7%86%E9%A2%91.py"
-              },
-              {
-                "name": "[18+][瑟影]618大扫荡",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5D618%E5%A4%A7%E6%89%AB%E8%8D%A1.py"
-              },
-              {
-                "name": "[18+][瑟影]AdultPorna视频",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DAdultPorna%E8%A7%86%E9%A2%91.py"
-              },
-              {
-                "name": "[18+][瑟影]ASMRHoney声优",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DASMRHoney%E5%A3%B0%E4%BC%98.py"
-              },
-              {
-                "name": "[18+][瑟影]BRA影视",
-                "api": "https://cdn.jsdelivr.net/gh/zc1230/tvbox-py@main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DBRA%E5%BD%B1%E8%A7%86.py"
-              }
-            ],
-            "fetch_ok": true
-          },
-          {
-            "path": "config/tvbox_proxy.json",
-            "format": "tvbox_single_repo",
-            "structure_ok": true,
-            "site_count": 181,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [
-              {
-                "name": "[影视]52影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/52%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]37电影网",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D37%E7%94%B5%E5%BD%B1%E7%BD%91.py"
-              },
-              {
-                "name": "[影视]4k影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D4k%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]555影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D555%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]55影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D55%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]6v磁力电影",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D6v%E7%A3%81%E5%8A%9B%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]vip影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5Dvip%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]X影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5DX%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]YYJC影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5DYYJC%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]一起影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%80%E8%B5%B7%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]三五电影",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%89%E4%BA%94%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]两个BT影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%A4%E4%B8%AABT%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]云朵视频",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%BA%91%E6%9C%B5%E8%A7%86%E9%A2%91.py"
-              },
-              {
-                "name": "[影视]兔岛影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%94%E5%B2%9B%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]八戒影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AB%E6%88%92%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]六九影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AD%E4%B9%9D%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]六六大片网",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AD%E5%85%AD%E5%A4%A7%E7%89%87%E7%BD%91.py"
-              },
-              {
-                "name": "[影视]初见影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%88%9D%E8%A7%81%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]剧圈影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%89%A7%E5%9C%88%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]努努影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8A%AA%E5%8A%AA%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]午夜影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8D%88%E5%A4%9C%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]华数影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8D%8E%E6%95%B0%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]厂长影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8E%82%E9%95%BF%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]咕噜影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%92%95%E5%99%9C%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]哔哩聚合",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%93%94%E5%93%A9%E8%81%9A%E5%90%88.py"
-              },
-              {
-                "name": "[影视]四虎影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%9B%9B%E8%99%8E%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]多多影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%9A%E5%A4%9A%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]天龙影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%A9%E9%BE%99%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]央视节目",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%AE%E8%A7%86%E8%8A%82%E7%9B%AE.py"
-              },
-              {
-                "name": "[影视]好剧屋影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A5%BD%E5%89%A7%E5%B1%8B%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]小蜜蜂影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%B0%8F%E8%9C%9C%E8%9C%82%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]峰仔影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%B3%B0%E4%BB%94%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]开端影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BC%80%E7%AB%AF%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]影视大全",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A7%E5%85%A8.py"
-              },
-              {
-                "name": "[影视]影视大集合",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A7%E9%9B%86%E5%90%88.py"
-              },
-              {
-                "name": "[影视]影视天下",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A9%E4%B8%8B.py"
-              },
-              {
-                "name": "[影视]懂片帝AI",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%87%82%E7%89%87%E5%B8%9DAI.py"
-              },
-              {
-                "name": "[影视]找剧AI",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%89%BE%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]拾光影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%8B%BE%E5%85%89%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]搜剧AI",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%90%9C%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]无水印资源",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%97%A0%E6%B0%B4%E5%8D%B0%E8%B5%84%E6%BA%90.py"
-              },
-              {
-                "name": "[影视]极速追剧",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]欣欣影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%AC%A3%E6%AC%A3%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]爱影视大全",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%88%B1%E5%BD%B1%E8%A7%86%E5%A4%A7%E5%85%A8.py"
-              },
-              {
-                "name": "[影视]爱看机器人",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%88%B1%E7%9C%8B%E6%9C%BA%E5%99%A8%E4%BA%BA.py"
-              },
-              {
-                "name": "[影视]独播库",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%8B%AC%E6%92%AD%E5%BA%93.py"
-              },
-              {
-                "name": "[影视]百度影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%99%BE%E5%BA%A6%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看剧19AI",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A719AI.py"
-              },
-              {
-                "name": "[影视]看剧AI",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]看剧影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A7%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看客影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%AE%A2%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看戏影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E6%88%8F%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]看看剧",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E7%9C%8B%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]看看记",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E7%9C%8B%E8%AE%B0.py"
-              },
-              {
-                "name": "[影视]移动4k网盘",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%A7%BB%E5%8A%A84k%E7%BD%91%E7%9B%98.py"
-              },
-              {
-                "name": "[影视]耐看点播",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%80%90%E7%9C%8B%E7%82%B9%E6%92%AD.py"
-              },
-              {
-                "name": "[影视]蓝光影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%93%9D%E5%85%89%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]蝶卡影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%9D%B6%E5%8D%A1%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]视觉影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%A7%86%E8%A7%89%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]采集之王",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%87%87%E9%9B%86%E4%B9%8B%E7%8E%8B.py"
-              },
-              {
-                "name": "[影视]采集之王自用",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%87%87%E9%9B%86%E4%B9%8B%E7%8E%8B%E8%87%AA%E7%94%A8.py"
-              },
-              {
-                "name": "[影视]青蛙影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%9D%92%E8%9B%99%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]非凡资源",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%9D%9E%E5%87%A1%E8%B5%84%E6%BA%90.py"
-              },
-              {
-                "name": "[影视]飞快影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%A3%9E%E5%BF%AB%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]高清点播",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%AB%98%E6%B8%85%E7%82%B9%E6%92%AD.py"
-              },
-              {
-                "name": "[影视]iKanPP 爱看片片",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/iKanPP%20%E7%88%B1%E7%9C%8B%E7%89%87%E7%89%87.py"
-              },
-              {
-                "name": "[影视]ptt个人镜像站",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/ptt%E4%B8%AA%E4%BA%BA%E9%95%9C%E5%83%8F%E7%AB%99.py"
-              },
-              {
-                "name": "[影视]52vod",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B452vod.py"
-              },
-              {
-                "name": "[影视]VS影院@ZN版",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4VS%E5%BD%B1%E9%99%A2%40ZN%E7%89%88.py"
-              },
-              {
-                "name": "[影视]剧踪",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%89%A7%E8%B8%AA.py"
-              },
-              {
-                "name": "[影视]厂长影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%8E%82%E9%95%BF%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]咖啡4K",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%92%96%E5%95%A14K.py"
-              },
-              {
-                "name": "[影视]咸鱼影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%92%B8%E9%B1%BC%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]山水影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%B1%B1%E6%B0%B4%E5%BD%B1%E8%A7%86.py"
-              },
-              {
-                "name": "[影视]巨量资源",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%B7%A8%E9%87%8F%E8%B5%84%E6%BA%90.py"
-              },
-              {
-                "name": "[影视]搜剧AI",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%90%9C%E5%89%A7AI.py"
-              },
-              {
-                "name": "[影视]新云帧享",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%96%B0%E4%BA%91%E5%B8%A7%E4%BA%AB.py"
-              },
-              {
-                "name": "[影视]新视觉影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%96%B0%E8%A7%86%E8%A7%89%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]星辰影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%98%9F%E8%BE%B0%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]极速追剧",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]爱电影",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E7%88%B1%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]金牌影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E9%87%91%E7%89%8C%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]一起看",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E4%B8%80%E8%B5%B7%E7%9C%8B.py"
-              },
-              {
-                "name": "[影视]动漫共和国",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%8A%A8%E6%BC%AB%E5%85%B1%E5%92%8C%E5%9B%BD.py"
-              },
-              {
-                "name": "[影视]壳儿",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%A3%B3%E5%84%BF.py"
-              },
-              {
-                "name": "[影视]多聚",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%A4%9A%E8%81%9A.py"
-              },
-              {
-                "name": "[影视]大黄鸭影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%A4%A7%E9%BB%84%E9%B8%AD%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[影视]橘汁",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E6%A9%98%E6%B1%81.py"
-              },
-              {
-                "name": "[影视]毒舌电影",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E6%AF%92%E8%88%8C%E7%94%B5%E5%BD%B1.py"
-              },
-              {
-                "name": "[影视]爱追剧",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E7%88%B1%E8%BF%BD%E5%89%A7.py"
-              },
-              {
-                "name": "[影视]看剧么",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E7%9C%8B%E5%89%A7%E4%B9%88.py"
-              },
-              {
-                "name": "[影视]西瓜",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E8%A5%BF%E7%93%9C.py"
-              },
-              {
-                "name": "[影视]金牌影院",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E9%87%91%E7%89%8C%E5%BD%B1%E9%99%A2.py"
-              },
-              {
-                "name": "[18+]18AV",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/18AV.py"
-              },
-              {
-                "name": "[18+]51吃瓜",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/51%E5%90%83%E7%93%9C.py"
-              },
-              {
-                "name": "[18+][瑟影]591av视频",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5D591av%E8%A7%86%E9%A2%91.py"
-              },
-              {
-                "name": "[18+][瑟影]618大扫荡",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5D618%E5%A4%A7%E6%89%AB%E8%8D%A1.py"
-              },
-              {
-                "name": "[18+][瑟影]AdultPorna视频",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DAdultPorna%E8%A7%86%E9%A2%91.py"
-              },
-              {
-                "name": "[18+][瑟影]ASMRHoney声优",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DASMRHoney%E5%A3%B0%E4%BC%98.py"
-              },
-              {
-                "name": "[18+][瑟影]BRA影视",
-                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DBRA%E5%BD%B1%E8%A7%86.py"
-              }
-            ],
-            "fetch_ok": true
           }
         ],
         "site_api_candidates": [],
-        "script_refs": [
-          {
-            "name": "[影视]52影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/52%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]37电影网",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D37%E7%94%B5%E5%BD%B1%E7%BD%91.py"
-          },
-          {
-            "name": "[影视]4k影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D4k%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]555影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D555%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]55影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D55%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]6v磁力电影",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D6v%E7%A3%81%E5%8A%9B%E7%94%B5%E5%BD%B1.py"
-          },
-          {
-            "name": "[影视]vip影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5Dvip%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]X影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5DX%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]YYJC影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5DYYJC%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]一起影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%80%E8%B5%B7%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]三五电影",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%89%E4%BA%94%E7%94%B5%E5%BD%B1.py"
-          },
-          {
-            "name": "[影视]两个BT影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%B8%A4%E4%B8%AABT%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]云朵视频",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E4%BA%91%E6%9C%B5%E8%A7%86%E9%A2%91.py"
-          },
-          {
-            "name": "[影视]兔岛影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%94%E5%B2%9B%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]八戒影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AB%E6%88%92%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]六九影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AD%E4%B9%9D%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]六六大片网",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%85%AD%E5%85%AD%E5%A4%A7%E7%89%87%E7%BD%91.py"
-          },
-          {
-            "name": "[影视]初见影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%88%9D%E8%A7%81%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]剧圈影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%89%A7%E5%9C%88%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]努努影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8A%AA%E5%8A%AA%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]午夜影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8D%88%E5%A4%9C%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]华数影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8D%8E%E6%95%B0%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]厂长影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%8E%82%E9%95%BF%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]咕噜影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%92%95%E5%99%9C%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]哔哩聚合",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%93%94%E5%93%A9%E8%81%9A%E5%90%88.py"
-          },
-          {
-            "name": "[影视]四虎影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%9B%9B%E8%99%8E%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]多多影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%9A%E5%A4%9A%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]天龙影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%A9%E9%BE%99%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]央视节目",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A4%AE%E8%A7%86%E8%8A%82%E7%9B%AE.py"
-          },
-          {
-            "name": "[影视]好剧屋影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%A5%BD%E5%89%A7%E5%B1%8B%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]小蜜蜂影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%B0%8F%E8%9C%9C%E8%9C%82%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]峰仔影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%B3%B0%E4%BB%94%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]开端影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BC%80%E7%AB%AF%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]影视大全",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A7%E5%85%A8.py"
-          },
-          {
-            "name": "[影视]影视大集合",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A7%E9%9B%86%E5%90%88.py"
-          },
-          {
-            "name": "[影视]影视天下",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E5%BD%B1%E8%A7%86%E5%A4%A9%E4%B8%8B.py"
-          },
-          {
-            "name": "[影视]懂片帝AI",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%87%82%E7%89%87%E5%B8%9DAI.py"
-          },
-          {
-            "name": "[影视]找剧AI",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%89%BE%E5%89%A7AI.py"
-          },
-          {
-            "name": "[影视]拾光影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%8B%BE%E5%85%89%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]搜剧AI",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%90%9C%E5%89%A7AI.py"
-          },
-          {
-            "name": "[影视]无水印资源",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%97%A0%E6%B0%B4%E5%8D%B0%E8%B5%84%E6%BA%90.py"
-          },
-          {
-            "name": "[影视]极速追剧",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py"
-          },
-          {
-            "name": "[影视]欣欣影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E6%AC%A3%E6%AC%A3%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]爱影视大全",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%88%B1%E5%BD%B1%E8%A7%86%E5%A4%A7%E5%85%A8.py"
-          },
-          {
-            "name": "[影视]爱看机器人",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%88%B1%E7%9C%8B%E6%9C%BA%E5%99%A8%E4%BA%BA.py"
-          },
-          {
-            "name": "[影视]独播库",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%8B%AC%E6%92%AD%E5%BA%93.py"
-          },
-          {
-            "name": "[影视]百度影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%99%BE%E5%BA%A6%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]看剧19AI",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A719AI.py"
-          },
-          {
-            "name": "[影视]看剧AI",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A7AI.py"
-          },
-          {
-            "name": "[影视]看剧影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%89%A7%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]看客影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E5%AE%A2%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]看戏影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E6%88%8F%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]看看剧",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E7%9C%8B%E5%89%A7.py"
-          },
-          {
-            "name": "[影视]看看记",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%9C%8B%E7%9C%8B%E8%AE%B0.py"
-          },
-          {
-            "name": "[影视]移动4k网盘",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E7%A7%BB%E5%8A%A84k%E7%BD%91%E7%9B%98.py"
-          },
-          {
-            "name": "[影视]耐看点播",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%80%90%E7%9C%8B%E7%82%B9%E6%92%AD.py"
-          },
-          {
-            "name": "[影视]蓝光影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%93%9D%E5%85%89%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]蝶卡影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%9D%B6%E5%8D%A1%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]视觉影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E8%A7%86%E8%A7%89%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]采集之王",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%87%87%E9%9B%86%E4%B9%8B%E7%8E%8B.py"
-          },
-          {
-            "name": "[影视]采集之王自用",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%87%87%E9%9B%86%E4%B9%8B%E7%8E%8B%E8%87%AA%E7%94%A8.py"
-          },
-          {
-            "name": "[影视]青蛙影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%9D%92%E8%9B%99%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]非凡资源",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%9D%9E%E5%87%A1%E8%B5%84%E6%BA%90.py"
-          },
-          {
-            "name": "[影视]飞快影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%A3%9E%E5%BF%AB%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]高清点播",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%5B%E5%BD%B1%E8%A7%86%5D%E9%AB%98%E6%B8%85%E7%82%B9%E6%92%AD.py"
-          },
-          {
-            "name": "[影视]iKanPP 爱看片片",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/iKanPP%20%E7%88%B1%E7%9C%8B%E7%89%87%E7%89%87.py"
-          },
-          {
-            "name": "[影视]ptt个人镜像站",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/ptt%E4%B8%AA%E4%BA%BA%E9%95%9C%E5%83%8F%E7%AB%99.py"
-          },
-          {
-            "name": "[影视]52vod",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B452vod.py"
-          },
-          {
-            "name": "[影视]VS影院@ZN版",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4VS%E5%BD%B1%E9%99%A2%40ZN%E7%89%88.py"
-          },
-          {
-            "name": "[影视]剧踪",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%89%A7%E8%B8%AA.py"
-          },
-          {
-            "name": "[影视]厂长影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%8E%82%E9%95%BF%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]咖啡4K",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%92%96%E5%95%A14K.py"
-          },
-          {
-            "name": "[影视]咸鱼影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%92%B8%E9%B1%BC%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]山水影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%B1%B1%E6%B0%B4%E5%BD%B1%E8%A7%86.py"
-          },
-          {
-            "name": "[影视]巨量资源",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E5%B7%A8%E9%87%8F%E8%B5%84%E6%BA%90.py"
-          },
-          {
-            "name": "[影视]搜剧AI",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%90%9C%E5%89%A7AI.py"
-          },
-          {
-            "name": "[影视]新云帧享",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%96%B0%E4%BA%91%E5%B8%A7%E4%BA%AB.py"
-          },
-          {
-            "name": "[影视]新视觉影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%96%B0%E8%A7%86%E8%A7%89%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]星辰影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%98%9F%E8%BE%B0%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]极速追剧",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E6%9E%81%E9%80%9F%E8%BF%BD%E5%89%A7.py"
-          },
-          {
-            "name": "[影视]爱电影",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E7%88%B1%E7%94%B5%E5%BD%B1.py"
-          },
-          {
-            "name": "[影视]金牌影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E1%B5%80%E2%81%B4%E9%87%91%E7%89%8C%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]一起看",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E4%B8%80%E8%B5%B7%E7%9C%8B.py"
-          },
-          {
-            "name": "[影视]动漫共和国",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%8A%A8%E6%BC%AB%E5%85%B1%E5%92%8C%E5%9B%BD.py"
-          },
-          {
-            "name": "[影视]壳儿",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%A3%B3%E5%84%BF.py"
-          },
-          {
-            "name": "[影视]多聚",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%A4%9A%E8%81%9A.py"
-          },
-          {
-            "name": "[影视]大黄鸭影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E5%A4%A7%E9%BB%84%E9%B8%AD%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[影视]橘汁",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E6%A9%98%E6%B1%81.py"
-          },
-          {
-            "name": "[影视]毒舌电影",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E6%AF%92%E8%88%8C%E7%94%B5%E5%BD%B1.py"
-          },
-          {
-            "name": "[影视]爱追剧",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E7%88%B1%E8%BF%BD%E5%89%A7.py"
-          },
-          {
-            "name": "[影视]看剧么",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E7%9C%8B%E5%89%A7%E4%B9%88.py"
-          },
-          {
-            "name": "[影视]西瓜",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E8%A5%BF%E7%93%9C.py"
-          },
-          {
-            "name": "[影视]金牌影院",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/%E5%BD%B1%E8%A7%86/%E9%87%91%E7%89%8C%E5%BD%B1%E9%99%A2.py"
-          },
-          {
-            "name": "[18+]18AV",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/18AV.py"
-          },
-          {
-            "name": "[18+]51吃瓜",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/51%E5%90%83%E7%93%9C.py"
-          },
-          {
-            "name": "[18+][瑟影]591av视频",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5D591av%E8%A7%86%E9%A2%91.py"
-          },
-          {
-            "name": "[18+][瑟影]618大扫荡",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5D618%E5%A4%A7%E6%89%AB%E8%8D%A1.py"
-          },
-          {
-            "name": "[18+][瑟影]AdultPorna视频",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DAdultPorna%E8%A7%86%E9%A2%91.py"
-          },
-          {
-            "name": "[18+][瑟影]ASMRHoney声优",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DASMRHoney%E5%A3%B0%E4%BC%98.py"
-          },
-          {
-            "name": "[18+][瑟影]BRA影视",
-            "api": "https://raw.githubusercontent.com/zc1230/tvbox-py/main/sources/18%2B/%5B%E7%91%9F%E5%BD%B1%5DBRA%E5%BD%B1%E8%A7%86.py"
-          }
-        ],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "tvbox342078879/520pro",
-      "description": "520pro：融合版生态骨架（用户级可路由技能 + 规则双轨 + TVBox配置同步，云端可执行）",
-      "url": "https://github.com/tvbox342078879/520pro",
-      "default_branch": "main",
-      "license": "未声明",
-      "stars": 0,
-      "updated_at": "2026-12-18T01:39:00Z",
-      "category": "tvbox",
-      "discovery_score": 1,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 1,
-        "config_checks": [
-          {
-            "path": "verify/content_sources.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "verify/delivery_debt.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "能力层/tvbox/master_config.example.json",
-            "format": "tvbox_single_repo",
-            "structure_ok": true,
-            "site_count": 2,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [
-              {
-                "name": "哔哩哔哩",
-                "api": "https://api.bilibili.com/x/web-interface/"
-              },
-              {
-                "name": "抖音",
-                "api": "https://www.douyin.com/"
-              }
-            ],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [
-          {
-            "name": "哔哩哔哩",
-            "api": "https://api.bilibili.com/x/web-interface/"
-          },
-          {
-            "name": "抖音",
-            "api": "https://www.douyin.com/"
-          }
-        ],
         "script_refs": [],
         "child_config_checks": [],
         "site_apis_tested": false,
@@ -2371,7 +1145,7 @@
             "format": "tvbox_multi_repo",
             "structure_ok": true,
             "site_count": 0,
-            "repo_count": 21,
+            "repo_count": 20,
             "repo_url_candidates": [
               {
                 "name": "王二小",
@@ -2452,10 +1226,6 @@
               {
                 "name": "潇洒Github备用",
                 "url": "https://g.33445500.xyz/https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/api.json"
-              },
-              {
-                "name": "金鹰",
-                "url": "http://550.3vcn.work/wdjyys.json"
               }
             ],
             "site_api_candidates": [],
@@ -2648,60 +1418,7 @@
       "discovery_score": 0,
       "status": "待审核",
       "review_required": true,
-      "note": "人工维护的高相关候选；内容授权未认定。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 3,
-        "config_checks": [
-          {
-            "path": "streams/cn_yeslivetv.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 1,
-            "stream_url_count": 1,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "streams/ir_wnslive.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 54,
-            "stream_url_count": 54,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "tests/__data__/input/playlist_edit/playlist.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 2,
-            "stream_url_count": 2,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
+      "note": "人工维护的高相关候选；内容授权未认定。"
     },
     {
       "name": "Guovin/iptv-api",
@@ -2715,54 +1432,7 @@
       "discovery_score": 0,
       "status": "待审核",
       "review_required": true,
-      "note": "人工维护的高相关候选；内容授权未认定。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 0,
-        "config_checks": [
-          {
-            "path": "locales/en.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "locales/zh_CN.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "version.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
+      "note": "人工维护的高相关候选；内容授权未认定。"
     },
     {
       "name": "NASA Image and Video Library API",
