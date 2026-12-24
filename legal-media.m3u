@@ -1,9 +1,4 @@
 #EXTM3U
-# Source: https://archive.org/details/penneys_toys
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="JC Penneys Toy Commercial",JC Penneys Toy Commercial
-https://dn600203.us.archive.org/0/items/penneys_toys/penneys_toys_512kb.mp4
 # Source: https://archive.org/details/TillItHe1959
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Premier Film & Recording Studio
@@ -24,11 +19,6 @@ https://dn601205.us.archive.org/0/items/TestTube1941/TestTube1941_512kb.mp4
 # Attribution: Davis (Sid) Productions
 #EXTINF:-1 group-title="开放授权影片" tvg-name="Terrible Truth  The",Terrible Truth  The
 https://dn600307.us.archive.org/0/items/Terrible1951/Terrible1951_512kb.mp4
-# Source: https://archive.org/details/insects
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Insects",Insects
-https://dn800302.us.archive.org/0/items/insects/insects_512kb.mp4
 # Source: https://archive.org/details/TraderTh1956
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Wilding Picture Productions
@@ -39,21 +29,16 @@ https://dn800301.us.archive.org/0/items/TraderTh1956/TraderTh1956_512kb.mp4
 # Attribution: Encyclopaedia Britannica Films
 #EXTINF:-1 group-title="开放授权影片" tvg-name="Tuberculosis (Third Edition)",Tuberculosis (Third Edition)
 https://dn601206.us.archive.org/0/items/Tubercul1955/Tubercul1955_512kb.mp4
-# Source: https://archive.org/details/Troubles1925
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Essanay Film Manufacturing Company
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Troubles of a Merchant and How to Stop Them  The (Part I)",Troubles of a Merchant and How to Stop Them  The (Part I)
-https://ia800709.us.archive.org/11/items/Troubles1925/Troubles1925_512kb.mp4
-# Source: https://archive.org/details/Houseint1954
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: National Paint, Varnish and Lacquer Association
-#EXTINF:-1 group-title="开放授权影片" tvg-name="House in the Middle  The",House in the Middle  The
-https://ia601606.us.archive.org/4/items/Houseint1954/Houseint1954_512kb.mp4
 # Source: https://archive.org/details/StuntCom1918
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: N/A
 #EXTINF:-1 group-title="开放授权影片" tvg-name="[Stunt Compilation]",[Stunt Compilation]
 https://dn601207.us.archive.org/0/items/StuntCom1918/StuntCom1918_512kb.mp4
+# Source: https://archive.org/details/1965Para1965
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: WBRC-TV (Birmingham, Ala)
+#EXTINF:-1 group-title="开放授权影片" tvg-name="1965 Parade of Homes  The (Part I)",1965 Parade of Homes  The (Part I)
+https://dn601205.us.archive.org/0/items/1965Para1965/1965Para1965_512kb.mp4
 # Source: https://archive.org/details/Anatomyo1959
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Unknown
@@ -64,41 +49,46 @@ https://dn800206.us.archive.org/0/items/Anatomyo1959/Anatomyo1959_512kb.mp4
 # Attribution: Prelinger Archives
 #EXTINF:-1 group-title="开放授权影片" tvg-name="American Pioneer",American Pioneer
 https://dn801209.us.archive.org/0/items/american_pioneer/american_pioneer_512kb.mp4
-# Source: https://archive.org/details/NewsMaga1952
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Warner Pathe News
-#EXTINF:-1 group-title="开放授权影片" tvg-name="News Magazine of the Screen (1952)",News Magazine of the Screen (1952)
-https://dn800309.us.archive.org/0/items/NewsMaga1952/NewsMaga1952_512kb.mp4
 # Source: https://archive.org/details/all_the_way_home_2
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Prelinger Archives
 #EXTINF:-1 group-title="开放授权影片" tvg-name="All the Way Home  (Part II)",All the Way Home  (Part II)
 https://dn601204.us.archive.org/0/items/all_the_way_home_2/all_the_way_home_2_512kb.mp4
-# Source: https://archive.org/details/junior_high_schools_in_nyc
+# Source: https://archive.org/details/BrinkofD1972
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Junior High Schools in New York City",Junior High Schools in New York City
-https://dn800204.us.archive.org/0/items/junior_high_schools_in_nyc/junior_high_schools_in_nyc_512kb.mp4
-# Source: https://archive.org/details/all_the_way_home_1
+# Attribution: Fairbanks (Jerry) Productions
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Brink of Disaster (Part I)",Brink of Disaster (Part I)
+https://dn800302.us.archive.org/0/items/BrinkofD1972/BrinkofD1972_512kb.mp4
+# Source: https://archive.org/details/BuildersOfTh
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="All the Way Home",All the Way Home
-https://dn600305.us.archive.org/0/items/all_the_way_home_1/all_the_way_home_1_512kb.mp4
-# Source: https://archive.org/details/Wordtoth1955
+# Attribution: Frith Films
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Builders Of The Broad Highway 1",Builders Of The Broad Highway 1
+https://dn800307.us.archive.org/0/items/BuildersOfTh/BuildersOfTh_512kb.mp4
+# Source: https://archive.org/details/Boats1938
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Telamerica, Inc.
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Word to the Wives  A",Word to the Wives  A
-https://dn600304.us.archive.org/0/items/Wordtoth1955/Wordtoth1955_512kb.mp4
-# Source: https://archive.org/details/american_fashion_dept_1
+# Attribution: ERPI Classroom Films, Inc.
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Boats",Boats
+https://dn790000.ca.archive.org/0/items/Boats1938/Boats1938_edit.mp4
+# Source: https://archive.org/details/Bookkeep1945
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="American Fashion and Department Stores: The Pro-Mass Production View (Part I)",American Fashion and Department Stores: The Pro-Mass Production View (Part I)
-https://dn601207.us.archive.org/0/items/american_fashion_dept_1/american_fashion_dept_1_512kb.mp4
+# Attribution: Holmes (Burton) Films, Inc.
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Bookkeeping and Accounting",Bookkeeping and Accounting
+https://dn600302.us.archive.org/0/items/Bookkeep1945/Bookkeep1945_512kb.mp4
 # Source: https://archive.org/details/YourTown1940
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Audio Productions Inc.
 #EXTINF:-1 group-title="开放授权影片" tvg-name="Your Town: A Story of America",Your Town: A Story of America
 https://dn800302.us.archive.org/0/items/YourTown1940/YourTown1940_512kb.mp4
+# Source: https://archive.org/details/unconscious_motivation
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Prelinger Archives
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Unconscious Motivation",Unconscious Motivation
+https://dn801207.us.archive.org/0/items/unconscious_motivation/unconscious_motivation_512kb.mp4
+# Source: https://archive.org/details/AllAmeri1934
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Handy (Jam) Organization
+#EXTINF:-1 group-title="开放授权影片" tvg-name="All-American Soap Box Derby (1936)",All-American Soap Box Derby (1936)
+https://dn601208.us.archive.org/0/items/AllAmeri1934/AllAmeri1934_512kb.mp4
 # Source: https://archive.org/details/Arteries1941
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Encyclopaedia Britannica Films
@@ -119,3 +109,13 @@ https://dn800207.us.archive.org/0/items/JohnnyLe1946/JohnnyLe1946_512kb.mp4
 # Attribution: Screenscope
 #EXTINF:-1 group-title="开放授权影片" tvg-name="Your Chance to Live: Earthwatch",Your Chance to Live: Earthwatch
 https://dn800202.us.archive.org/0/items/YourChan1972/YourChan1972_512kb.mp4
+# Source: https://archive.org/details/match_your_mood
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Prelinger Archives
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Match Your Mood",Match Your Mood
+https://dn800200.us.archive.org/0/items/match_your_mood/match_your_mood_512kb.mp4
+# Source: https://archive.org/details/HowtheEa1940
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Bosse (Karl Kurt)
+#EXTINF:-1 group-title="开放授权影片" tvg-name="How the Ear Functions",How the Ear Functions
+https://dn801207.us.archive.org/0/items/HowtheEa1940/HowtheEa1940_512kb.mp4
