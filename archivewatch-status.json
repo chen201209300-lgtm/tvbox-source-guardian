@@ -2,7 +2,7 @@
   "provider": "Archive Watch",
   "server": "https://archivewatch-pulse.benwilkoff.workers.dev",
   "username": "archivewatch",
-  "checked_at": "2026-12-25T13:56:51+00:00",
+  "checked_at": "2026-12-25T23:01:23+00:00",
   "login_ok": true,
   "vod_categories_ok": true,
   "vod_streams_ok": true,
@@ -10,18 +10,9 @@
   "media_probe_ok": true,
   "device_playback": "not_verified",
   "series_rights_audit": "not_verified",
-  "movie_count": 41835,
+  "movie_count": 41653,
   "category_count": 8,
   "samples": [
-    {
-      "title": "Betty Boop: Minnie The Moocher (1932)",
-      "stream_id": "1631940501",
-      "detail_ok": true,
-      "media_probe_ok": true,
-      "duration": "466.499833",
-      "media_url": "https://archivewatch-pulse.benwilkoff.workers.dev/movie/archivewatch/archivewatch/1631940501.mp4",
-      "note": ""
-    },
     {
       "title": "Bed Time (1923)",
       "stream_id": "226851003",
@@ -38,6 +29,15 @@
       "media_probe_ok": true,
       "duration": "202.336009",
       "media_url": "https://archivewatch-pulse.benwilkoff.workers.dev/movie/archivewatch/archivewatch/1002393322.mp4",
+      "note": ""
+    },
+    {
+      "title": "Rhythmus 23 (1923)",
+      "stream_id": "1819882240",
+      "detail_ok": true,
+      "media_probe_ok": true,
+      "duration": "202.223060",
+      "media_url": "https://archivewatch-pulse.benwilkoff.workers.dev/movie/archivewatch/archivewatch/1819882240.mp4",
       "note": ""
     }
   ],
