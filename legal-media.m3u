@@ -1,39 +1,94 @@
 #EXTM3U
+# Source: https://archive.org/details/BanksAndCred
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Coronet Instructional Films
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Banks And Credits",Banks And Credits
+https://dn601206.us.archive.org/0/items/BanksAndCred/BanksAndCred_512kb.mp4
+# Source: https://archive.org/details/Chevrole1954
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Handy (Jam) Organization
+#EXTINF:-1 group-title="开放授权影片" tvg-name="[Chevrolet Sales Convention Musical]",[Chevrolet Sales Convention Musical]
+https://dn600302.us.archive.org/0/items/Chevrole1954/Chevrole1954_512kb.mp4
+# Source: https://archive.org/details/Berkeley1923
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Unknown
+#EXTINF:-1 group-title="开放授权影片" tvg-name="[Berkeley  California Fire]",[Berkeley  California Fire]
+https://dn800308.us.archive.org/0/items/Berkeley1923/Berkeley1923_512kb.mp4
+# Source: https://archive.org/details/AboutFac1941
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Sound Masters
+#EXTINF:-1 group-title="开放授权影片" tvg-name="About Faces",About Faces
+https://dn600305.us.archive.org/0/items/AboutFac1941/AboutFac1941_512kb.mp4
+# Source: https://archive.org/details/ArmBehin1942
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: U.S. Army, Signal Corps
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Arm Behind the Army  The",Arm Behind the Army  The
+https://dn600303.us.archive.org/0/items/ArmBehin1942/ArmBehin1942_512kb.mp4
+# Source: https://archive.org/details/AvengeDe1942
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Unknown
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Avenge December 7 (Pearl Harbor)",Avenge December 7 (Pearl Harbor)
+https://dn600308.us.archive.org/0/items/AvengeDe1942/AvengeDe1942_512kb.mp4
+# Source: https://archive.org/details/Beginnin1953
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Encyclopaedia Britannica Films, Inc.
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Beginning to Date",Beginning to Date
+https://dn800207.us.archive.org/0/items/Beginnin1953/Beginnin1953_512kb.mp4
+# Source: https://archive.org/details/BrokenAp1955
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Affiliated Film Producers
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Broken Appointment (Part I)",Broken Appointment (Part I)
+https://dn800309.us.archive.org/0/items/BrokenAp1955/BrokenAp1955_512kb.mp4
+# Source: https://archive.org/details/Brooklyn1947
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Universal Pictures
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Brooklyn Goes to San Francisco",Brooklyn Goes to San Francisco
+https://dn800302.us.archive.org/0/items/Brooklyn1947/Brooklyn1947_512kb.mp4
+# Source: https://archive.org/details/AlaskaAM1948
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Coronet Instructional Films
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Alaska: A Modern Frontier (Revised edition)",Alaska: A Modern Frontier (Revised edition)
+https://dn600201.us.archive.org/0/items/AlaskaAM1948/AlaskaAM1948_512kb.mp4
+# Source: https://archive.org/details/Animalsi1937
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: ERPI Classroom Films, Inc.
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Animals in Modern Life",Animals in Modern Life
+https://dn600204.us.archive.org/0/items/Animalsi1937/Animalsi1937_512kb.mp4
+# Source: https://archive.org/details/AmericaG1918_5
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: U.S. Army, Signal Corps
+#EXTINF:-1 group-title="开放授权影片" tvg-name="America Goes Over (Part V)",America Goes Over (Part V)
+https://dn801202.us.archive.org/0/items/AmericaG1918_5/AmericaG1918_5_512kb.mp4
+# Source: https://archive.org/details/Achievem1955
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Sound Masters
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Achievement USA",Achievement USA
+https://dn801206.us.archive.org/0/items/Achievem1955/Achievem1955_512kb.mp4
+# Source: https://archive.org/details/AmericaG1918_4
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: U.S. Army, Signal Corps
+#EXTINF:-1 group-title="开放授权影片" tvg-name="America Goes Over (Part IV)",America Goes Over (Part IV)
+https://dn600305.us.archive.org/0/items/AmericaG1918_4/AmericaG1918_4_512kb.mp4
+# Source: https://archive.org/details/dollar_store
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Prelinger Archives
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Dollar Store",Dollar Store
+https://dn600309.us.archive.org/0/items/dollar_store/dollar_store_512kb.mp4
+# Source: https://archive.org/details/Backofth1938
+# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
+# Attribution: Handy (Jam) Organization
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Back of the Mike",Back of the Mike
+https://dn800305.us.archive.org/0/items/Backofth1938/Backofth1938_512kb.mp4
 # Source: https://archive.org/details/babies_and_breadwinners_1
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: U.S. Department of Health
 #EXTINF:-1 group-title="开放授权影片" tvg-name="Babies and Breadwinners  (Part I)",Babies and Breadwinners  (Part I)
 https://dn800202.us.archive.org/0/items/babies_and_breadwinners_1/babies_and_breadwinners_1_512kb.mp4
-# Source: https://archive.org/details/AmericanCowb_2
+# Source: https://archive.org/details/AfroMood
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="American Cowboy (Part II)",American Cowboy (Part II)
-https://dn600306.us.archive.org/0/items/AmericanCowb_2/AmericanCowb_2_512kb.mp4
-# Source: https://archive.org/details/AmericaOnWhe
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="America on Wheels",America on Wheels
-https://dn800304.us.archive.org/0/items/AmericaOnWhe/AmericaOnWhe_512kb.mp4
-# Source: https://archive.org/details/AirportT1948
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Encyclopaedia Britannica Films
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Airport  The",Airport  The
-https://dn600300.us.archive.org/0/items/AirportT1948/AirportT1948_512kb.mp4
-# Source: https://archive.org/details/Bookbind1961
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Norwood Studios
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Bookbinders",Bookbinders
-https://dn790000.ca.archive.org/0/items/Bookbind1961/Bookbind1961_edit.mp4
-# Source: https://archive.org/details/BrokenAp1955_2
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Affiliated Film Producers
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Broken Appointment (Part II)",Broken Appointment (Part II)
-https://dn801205.us.archive.org/0/items/BrokenAp1955_2/BrokenAp1955_2_512kb.mp4
-# Source: https://archive.org/details/BusDrive1946
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Encyclopaedia Britannica Films
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Bus Driver  The",Bus Driver  The
-https://dn801208.us.archive.org/0/items/BusDrive1946/BusDrive1946_512kb.mp4
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Afro Mood Burlesque",Afro Mood Burlesque
+https://dn800307.us.archive.org/0/items/AfroMood/AfroMood_512kb.mp4
 # Source: https://archive.org/details/TheyCall1950
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Stapp, Thomas & Wade (Denver)
@@ -44,78 +99,23 @@ https://dn800209.us.archive.org/0/items/TheyCall1950/TheyCall1950_512kb.mp4
 # Attribution: Universal-International Newsreel
 #EXTINF:-1 group-title="开放授权影片" tvg-name="[Union Square  San Francisco Fashion Show]",[Union Square  San Francisco Fashion Show]
 https://dn601205.us.archive.org/0/items/UnionSqu1950/UnionSqu1950_512kb.mp4
-# Source: https://archive.org/details/Adelante1959_2
+# Source: https://archive.org/details/insect_zoo
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Professional Films
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Adelante Cubanos (Part II)",Adelante Cubanos (Part II)
-https://dn600303.us.archive.org/0/items/Adelante1959_2/Adelante1959_2_512kb.mp4
+# Attribution: Prelinger Archives
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Insect Zoo",Insect Zoo
+https://dn800303.us.archive.org/0/items/insect_zoo/insect_zoo_512kb.mp4
 # Source: https://archive.org/details/folgers_1
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Prelinger Archives
 #EXTINF:-1 group-title="开放授权影片" tvg-name="Folgers Coffee Commercial #1",Folgers Coffee Commercial #1
 https://dn600307.us.archive.org/0/items/folgers_1/folgers_1_512kb.mp4
-# Source: https://archive.org/details/Activity1950_2
+# Source: https://archive.org/details/WhyPlayL1949
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Campus Film Distributors Corporation
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Activity Group Therapy (Part II)",Activity Group Therapy (Part II)
-https://dn800200.us.archive.org/0/items/Activity1950_2/Activity1950_2_512kb.mp4
-# Source: https://archive.org/details/Polaroid1964
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Bay State Film Productions, Inc.
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Polaroid Dealer Announcement (1964)",Polaroid Dealer Announcement (1964)
-https://ia800706.us.archive.org/25/items/Polaroid1964/Polaroid1964_512kb.mp4
-# Source: https://archive.org/details/soundie_11
+# Attribution: Sutherland (John) Productions, Inc.
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Why Play Leap Frog?",Why Play Leap Frog?
+https://dn801205.us.archive.org/0/items/WhyPlayL1949/WhyPlayL1949_512kb.mp4
+# Source: https://archive.org/details/lucky_strike_means_fine_tobacco
 # License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
 # Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Soundie - Jiveroo",Soundie - Jiveroo
-https://dn601204.us.archive.org/0/items/soundie_11/soundie_11_512kb.mp4
-# Source: https://archive.org/details/soundie_9
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Soundie - Same Old Story",Soundie - Same Old Story
-https://dn800207.us.archive.org/0/items/soundie_9/soundie_9_512kb.mp4
-# Source: https://archive.org/details/salvaged_skills
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Industry on Parade: Serving Those Who Served  Salvaged Skills",Industry on Parade: Serving Those Who Served  Salvaged Skills
-https://dn800305.us.archive.org/0/items/salvaged_skills/salvaged_skills_512kb.mp4
-# Source: https://archive.org/details/roads_to_romance_1
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Handy (Jam) Organization
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Roads to Romance (Part I)",Roads to Romance (Part I)
-https://dn600306.us.archive.org/0/items/roads_to_romance_1/roads_to_romance_1_512kb.mp4
-# Source: https://archive.org/details/Communis1952
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Coronet Instructional Films
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Communism",Communism
-https://dn600307.us.archive.org/0/items/Communis1952/Communis1952_512kb.mp4
-# Source: https://archive.org/details/Communic1927
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Unknown
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Communication: A Film Lesson in General Science / Development of Communication",Communication: A Film Lesson in General Science / Development of Communication
-https://dn600201.us.archive.org/0/items/Communic1927/Communic1927_512kb.mp4
-# Source: https://archive.org/details/schmidts_commercial_7
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Scmidts Commercial",Scmidts Commercial
-https://dn600305.us.archive.org/0/items/schmidts_commercial_7/schmidts_commercial_7_512kb.mp4
-# Source: https://archive.org/details/letter_from_an_airline_pilot_1
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Letter From an Airline Pilot  (Part I)",Letter From an Airline Pilot  (Part I)
-https://dn800200.us.archive.org/0/items/letter_from_an_airline_pilot_1/letter_from_an_airline_pilot_1_512kb.mp4
-# Source: https://archive.org/details/Sniffles1955
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Audio Productions, Inc.
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Sniffles and Sneezes",Sniffles and Sneezes
-https://dn801200.us.archive.org/0/items/Sniffles1955/Sniffles1955_512kb.mp4
-# Source: https://archive.org/details/american_fashion_dept
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="American Fashion and Department Stores: The Pro-Mass Production View",American Fashion and Department Stores: The Pro-Mass Production View
-https://dn800202.us.archive.org/0/items/american_fashion_dept/american_fashion_dept_512kb.mp4
-# Source: https://archive.org/details/chevrolet_advertising_rings_the_bell
-# License: Prelinger Public Domain Dedication (https://creativecommons.org/licenses/publicdomain/)
-# Attribution: Prelinger Archives
-#EXTINF:-1 group-title="开放授权影片" tvg-name="Chevrolet Advertising Rings the Bell",Chevrolet Advertising Rings the Bell
-https://dn600308.us.archive.org/0/items/chevrolet_advertising_rings_the_bell/chevrolet_advertising_rings_the_bell_512kb.mp4
+#EXTINF:-1 group-title="开放授权影片" tvg-name="Lucky Strike Means Fine Tobacco",Lucky Strike Means Fine Tobacco
+https://dn801200.us.archive.org/0/items/lucky_strike_means_fine_tobacco/lucky_strike_means_fine_tobacco_512kb.mp4
