@@ -1,28 +1,28 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-31T06:33:42+00:00",
+  "generated_at": "2026-12-31T19:55:30+00:00",
   "summary": {
     "queries": 10,
-    "candidates": 15,
+    "candidates": 17,
     "repositories_inspected": 12,
-    "config_files_checked": 31,
-    "valid_config_files": 13,
+    "config_files_checked": 40,
+    "valid_config_files": 24,
     "child_configs_fetched": 3,
-    "site_api_candidates_extracted": 12,
-    "remote_script_refs": 7,
-    "review_required": 15,
+    "site_api_candidates_extracted": 98,
+    "remote_script_refs": 51,
+    "review_required": 17,
     "auto_activated": 0
   },
   "policy": "候选仓库仅作静态配置检查。代码许可证不等于影视内容授权。提取出的站点 API 不会被请求、不会进入可用源列表；只有明确授权的 API 才进入深度检测。所有远程脚本/爬虫均不执行。",
   "candidates": [
     {
       "name": "nexonic-technologies/nexonic-iptv",
-      "description": "Free IPTV M3U playlists of legal, officially free live TV channels, organised by country, language and category. Every stream is verified automatically; family-friendly. Works in VLC, Kodi and any IPTV app.",
+      "description": "Free IPTV M3U playlists of live TV channels, organised by country, language and category. Every stream is checked automatically; family-friendly. Works in VLC, Kodi and any IPTV app.",
       "url": "https://github.com/nexonic-technologies/nexonic-iptv",
       "default_branch": "main",
       "license": "MIT",
-      "stars": 35,
-      "updated_at": "2026-12-31T05:42:13Z",
+      "stars": 36,
+      "updated_at": "2026-12-31T19:18:07Z",
       "category": "free_iptv",
       "discovery_score": 5,
       "status": "待审核",
@@ -83,13 +83,13 @@
       }
     },
     {
-      "name": "nexonic-technologies/nexonic-tv-server",
-      "description": "Self-hosted IPTV player & Xtream Codes server for free, legal live TV. Verifies streams, includes an EPG TV guide and works with Smart TVs (IPTV Smarters, TiviMate). FastAPI + React.",
-      "url": "https://github.com/nexonic-technologies/nexonic-tv-server",
+      "name": "aivrar/Open-Media-Explorer",
+      "description": "Portable Windows media player for local music, videos, audiobooks, internet radio, IPTV, podcasts & public archives — plus an isolated built-in browser. Features a 139-scene audio visualizer with 3D model overlays, radio tuner, 10-band EQ, downloads & recording. No telemetry.",
+      "url": "https://github.com/aivrar/Open-Media-Explorer",
       "default_branch": "main",
       "license": "MIT",
-      "stars": 4,
-      "updated_at": "2026-12-31T05:30:17Z",
+      "stars": 16,
+      "updated_at": "2026-12-31T18:47:28Z",
       "category": "free_iptv",
       "discovery_score": 5,
       "status": "待审核",
@@ -98,10 +98,90 @@
       "inspection": {
         "repo_available": true,
         "config_files_checked": 3,
-        "valid_config_files": 0,
+        "valid_config_files": 3,
         "config_checks": [
           {
-            "path": "frontend/tsconfig.json",
+            "path": "packs/english-media-starter-pack/playlists/AFTERMATH.m3u8",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 7,
+            "stream_url_count": 7,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "packs/english-media-starter-pack/playlists/AMAZON FIRE.m3u8",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 122,
+            "stream_url_count": 122,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "packs/english-media-starter-pack/playlists/LG.m3u8",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 196,
+            "stream_url_count": 196,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
+      "name": "DuckKota/iptv",
+      "description": "Self-updating IPTV index: 39,000+ free TV channels with live stream health checks, M3U playlists, merged XMLTV EPG, a free static JSON API and a web player. Built on iptv-org, runs entirely on GitHub Actions + Pages.",
+      "url": "https://github.com/DuckKota/iptv",
+      "default_branch": "main",
+      "license": "MIT",
+      "stars": 2,
+      "updated_at": "2026-12-31T18:18:26Z",
+      "category": "free_iptv",
+      "discovery_score": 5,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 3,
+        "valid_config_files": 1,
+        "config_checks": [
+          {
+            "path": "config/discovered.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 249,
+            "stream_url_count": 249,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "tsconfig.json",
             "format": "json_unknown",
             "structure_ok": false,
             "site_count": 0,
@@ -112,7 +192,7 @@
             "fetch_ok": true
           },
           {
-            "path": "frontend/package.json",
+            "path": "package.json",
             "format": "json_unknown",
             "structure_ok": false,
             "site_count": 0,
@@ -121,11 +201,108 @@
             "site_api_candidates": [],
             "script_refs": [],
             "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
+      "name": "shahriyarsojibhasan/SHAHRIYAR-LIVE-TV",
+      "description": "New Bangladeshi IPTV Open Source Provider - SHAHRIAYR LIVE TV",
+      "url": "https://github.com/shahriyarsojibhasan/SHAHRIYAR-LIVE-TV",
+      "default_branch": "main",
+      "license": "AGPL-3.0",
+      "stars": 6,
+      "updated_at": "2026-12-31T17:37:21Z",
+      "category": "free_iptv",
+      "discovery_score": 5,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 3,
+        "valid_config_files": 3,
+        "config_checks": [
+          {
+            "path": "SHAHRIYAR-LIVE-TV-APP.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 506,
+            "stream_url_count": 506,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
           },
           {
-            "path": "frontend/src/locales/ar.json",
-            "format": "json_unknown",
-            "structure_ok": false,
+            "path": "SHAHRIYAR-LIVE-TV.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 429,
+            "stream_url_count": 429,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "WINDOWS APPS/NativeApp/SHAHRIYAR-LIVE-TV.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 438,
+            "stream_url_count": 438,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [],
+        "script_refs": [],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
+      "name": "nick-clement/uk-freeview-iptv",
+      "description": "Free to air UK TV channels",
+      "url": "https://github.com/nick-clement/uk-freeview-iptv",
+      "default_branch": "main",
+      "license": "未声明",
+      "stars": 0,
+      "updated_at": "2026-12-31T19:51:34Z",
+      "category": "free_iptv",
+      "discovery_score": 3,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 1,
+        "valid_config_files": 1,
+        "config_checks": [
+          {
+            "path": "uk-freeview.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 28,
+            "stream_url_count": 28,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -149,8 +326,8 @@
       "url": "https://github.com/yujian0815/fnmedia-ext",
       "default_branch": "main",
       "license": "MIT",
-      "stars": 778,
-      "updated_at": "2026-12-31T06:06:01Z",
+      "stars": 781,
+      "updated_at": "2026-12-31T18:46:23Z",
       "category": "tvbox",
       "discovery_score": 3,
       "status": "待审核",
@@ -295,54 +472,13 @@
       }
     },
     {
-      "name": "nick-clement/uk-freeview-iptv",
-      "description": "Free to air UK TV channels",
-      "url": "https://github.com/nick-clement/uk-freeview-iptv",
-      "default_branch": "main",
-      "license": "未声明",
-      "stars": 0,
-      "updated_at": "2026-12-31T06:04:40Z",
-      "category": "free_iptv",
-      "discovery_score": 3,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 1,
-        "valid_config_files": 1,
-        "config_checks": [
-          {
-            "path": "uk-freeview.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 28,
-            "stream_url_count": 28,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "khw934/TV",
-      "description": "📺TVBox、影视仓、影迷配置文件，自动更新，可自定义配置，可用于IPTV电视，自定义频道菜单，定时自动更新模板直播源接口，过滤ipv4/ipv6接口，按响应时间、分辨率综合排序，保证时效性🚀 | Auto-updating TVBox configs, customizable for IPTV, custom channel menus, scheduled live source updates, filters ipv4/ipv6 interfaces, sorts by response time, resolution, ensures timeliness",
-      "url": "https://github.com/khw934/TV",
+      "name": "zoharrpg/iptv-api",
+      "description": "📺IPTV电视直播源更新项目『✨秒播级体验🚀』：支持自定义频道与EPG；支持多种源获取方式；支持RTMP推流；支持IPv4/IPv6；支持获取归属地与运营商；每天自动更新两次，结果可用于TVBox等播放软件；支持工作流、Docker(amd64/arm64/arm v7)、命令行、GUI运行方式 | IPTV live TV source update project",
+      "url": "https://github.com/zoharrpg/iptv-api",
       "default_branch": "master",
       "license": "MIT",
-      "stars": 17,
-      "updated_at": "2026-12-31T02:29:20Z",
+      "stars": 1,
+      "updated_at": "2026-12-31T18:43:31Z",
       "category": "tvbox",
       "discovery_score": 3,
       "status": "待审核",
@@ -413,8 +549,8 @@
             "path": "output/ipv4/result.m3u",
             "format": "m3u_or_text_playlist",
             "structure_ok": true,
-            "channel_count": 368,
-            "stream_url_count": 313,
+            "channel_count": 570,
+            "stream_url_count": 475,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -426,8 +562,8 @@
             "path": "output/ipv6/result.m3u",
             "format": "m3u_or_text_playlist",
             "structure_ok": true,
-            "channel_count": 2312,
-            "stream_url_count": 2304,
+            "channel_count": 142,
+            "stream_url_count": 136,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -471,104 +607,15 @@
       }
     },
     {
-      "name": "SimonLiu2016/V8TVBox",
-      "description": "",
-      "url": "https://github.com/SimonLiu2016/V8TVBox",
+      "name": "mjyoke1111/EasyPlay-Tizen",
+      "description": "Free, ad-free BYO media, Stremio/Nuvio addon, AIOMetadata & IPTV player for Samsung Tizen 5.0–10.0 Smart TVs (pre-built .wgt releases for Apps2Samsung).",
+      "url": "https://github.com/mjyoke1111/EasyPlay-Tizen",
       "default_branch": "main",
-      "license": "未声明",
-      "stars": 0,
-      "updated_at": "2026-12-31T06:18:32Z",
-      "category": "tvbox",
-      "discovery_score": 1,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 2,
-        "valid_config_files": 0,
-        "config_checks": [
-          {
-            "path": "sources.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "darkingfall/tvbox-config",
-      "description": "Static config file served via GitHub Pages",
-      "url": "https://github.com/darkingfall/tvbox-config",
-      "default_branch": "main",
-      "license": "未声明",
-      "stars": 0,
-      "updated_at": "2026-12-31T06:04:21Z",
-      "category": "tvbox",
-      "discovery_score": 1,
-      "status": "待审核",
-      "review_required": true,
-      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 1,
-        "valid_config_files": 0,
-        "config_checks": [
-          {
-            "path": "tvbox.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
-    },
-    {
-      "name": "guoqingxu427-dotcom/tvbox-config",
-      "description": "",
-      "url": "https://github.com/guoqingxu427-dotcom/tvbox-config",
-      "default_branch": "main",
-      "license": "未声明",
-      "stars": 0,
-      "updated_at": "2026-12-31T06:02:09Z",
-      "category": "tvbox",
-      "discovery_score": 1,
+      "license": "NOASSERTION",
+      "stars": 2,
+      "updated_at": "2026-12-31T18:13:02Z",
+      "category": "free_iptv",
+      "discovery_score": 3,
       "status": "待审核",
       "review_required": true,
       "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
@@ -582,32 +629,90 @@
         "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
-        "inspection_status": "仓库检查失败",
-        "note": "HTTPError: HTTP Error 409: Conflict"
+        "inspection_status": "仓库可访问，未找到可识别配置文件",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
       }
     },
     {
-      "name": "MIX77Q/tvbox-ios",
-      "description": "TVBox iOS client (SwiftUI): CMS / drpy JS / embedded CPython / XBPQ engines",
-      "url": "https://github.com/MIX77Q/tvbox-ios",
-      "default_branch": "main",
-      "license": "未声明",
-      "stars": 0,
-      "updated_at": "2026-12-31T05:53:59Z",
+      "name": "khw934/TV",
+      "description": "📺TVBox、影视仓、影迷配置文件，自动更新，可自定义配置，可用于IPTV电视，自定义频道菜单，定时自动更新模板直播源接口，过滤ipv4/ipv6接口，按响应时间、分辨率综合排序，保证时效性🚀 | Auto-updating TVBox configs, customizable for IPTV, custom channel menus, scheduled live source updates, filters ipv4/ipv6 interfaces, sorts by response time, resolution, ensures timeliness",
+      "url": "https://github.com/khw934/TV",
+      "default_branch": "master",
+      "license": "MIT",
+      "stars": 17,
+      "updated_at": "2026-12-31T18:07:38Z",
       "category": "tvbox",
-      "discovery_score": 1,
+      "discovery_score": 3,
       "status": "待审核",
       "review_required": true,
       "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
       "inspection": {
         "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 0,
+        "config_files_checked": 6,
+        "valid_config_files": 3,
         "config_checks": [
           {
-            "path": "ios/TVBox/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json",
-            "format": "json_unknown",
-            "structure_ok": false,
+            "path": "source.json",
+            "format": "tvbox_multi_repo",
+            "structure_ok": true,
+            "site_count": 0,
+            "repo_count": 11,
+            "repo_url_candidates": [
+              {
+                "name": "饭太硬",
+                "url": "http://www.饭太硬.com/tv"
+              },
+              {
+                "name": "饭太硬（备用）",
+                "url": "http://fan.xxooo.cf/tv"
+              },
+              {
+                "name": "小米",
+                "url": "http://xhww.fun/小米/DEMO.json"
+              },
+              {
+                "name": "肥猫",
+                "url": "http://肥猫.live"
+              },
+              {
+                "name": "菜妮丝",
+                "url": "https://tvbox.cainisi.cf"
+              },
+              {
+                "name": "南风",
+                "url": "https://agit.ai/Yoursmile7/TVBox/raw/branch/master/XC.json"
+              },
+              {
+                "name": "骚零",
+                "url": "https://100km.top/0"
+              },
+              {
+                "name": "天天开心",
+                "url": "http://tv.rihou.cc/天天开心"
+              },
+              {
+                "name": "荷城茶秀",
+                "url": "http://rihou.cc:88/荷城茶秀"
+              },
+              {
+                "name": "短剧频道",
+                "url": "https://agit.ai/hu/hcr/raw/branch/master/短剧.json"
+              },
+              {
+                "name": "少儿频道",
+                "url": "https://jihulab.com/ymz1231/xymz/-/raw/main/ymshaoer"
+              }
+            ],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "output/ipv4/result.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 423,
+            "stream_url_count": 369,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -616,20 +721,11 @@
             "fetch_ok": true
           },
           {
-            "path": "ios/TVBox/Resources/Assets.xcassets/AppLogo.imageset/Contents.json",
-            "format": "json_unknown",
-            "structure_ok": false,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "ios/TVBox/Resources/Assets.xcassets/Contents.json",
-            "format": "json_unknown",
-            "structure_ok": false,
+            "path": "output/ipv6/result.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 2299,
+            "stream_url_count": 2291,
             "site_count": 0,
             "repo_count": 0,
             "repo_url_candidates": [],
@@ -640,6 +736,1203 @@
         ],
         "site_api_candidates": [],
         "script_refs": [],
+        "child_config_checks": [
+          {
+            "name": "饭太硬",
+            "url": "http://www.饭太硬.com/tv",
+            "fetch_ok": false,
+            "structure_ok": false,
+            "format": "unreadable",
+            "error": "UnicodeEncodeError: 'latin-1' codec can't encode characters in position 4-6: ordinal not in range(256)"
+          },
+          {
+            "name": "饭太硬（备用）",
+            "url": "http://fan.xxooo.cf/tv",
+            "fetch_ok": false,
+            "structure_ok": false,
+            "format": "unreadable",
+            "error": "ValueError: 仅允许读取公网 HTTP(S) 配置地址"
+          },
+          {
+            "name": "小米",
+            "url": "http://xhww.fun/小米/DEMO.json",
+            "fetch_ok": false,
+            "structure_ok": false,
+            "format": "unreadable",
+            "error": "UnicodeEncodeError: 'ascii' codec can't encode characters in position 5-6: ordinal not in range(128)"
+          }
+        ],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
+      "name": "goolegoo414-png/tvbox-config",
+      "description": "TVBox config, verified playable sources",
+      "url": "https://github.com/goolegoo414-png/tvbox-config",
+      "default_branch": "main",
+      "license": "未声明",
+      "stars": 0,
+      "updated_at": "2026-12-31T19:03:43Z",
+      "category": "tvbox",
+      "discovery_score": 1,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 3,
+        "valid_config_files": 3,
+        "config_checks": [
+          {
+            "path": "config.json",
+            "format": "tvbox_single_repo",
+            "structure_ok": true,
+            "site_count": 3,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [
+              {
+                "name": "红牛资源（实测可播）",
+                "api": "https://www.hongniuzy2.com/api.php/provide/vod"
+              },
+              {
+                "name": "茅台资源（实测可播）",
+                "api": "https://caiji.maotaizy.cc/api.php/provide/vod"
+              },
+              {
+                "name": "金鹰资源（实测可播）",
+                "api": "https://jinyingzy.com/api.php/provide/vod"
+              }
+            ],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "live-hd1080.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 162,
+            "stream_url_count": 162,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "live-merged.m3u",
+            "format": "m3u_or_text_playlist",
+            "structure_ok": true,
+            "channel_count": 452,
+            "stream_url_count": 452,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [
+          {
+            "name": "红牛资源（实测可播）",
+            "api": "https://www.hongniuzy2.com/api.php/provide/vod"
+          },
+          {
+            "name": "茅台资源（实测可播）",
+            "api": "https://caiji.maotaizy.cc/api.php/provide/vod"
+          },
+          {
+            "name": "金鹰资源（实测可播）",
+            "api": "https://jinyingzy.com/api.php/provide/vod"
+          }
+        ],
+        "script_refs": [],
+        "child_config_checks": [],
+        "site_apis_tested": false,
+        "media_playback_tested": false,
+        "inspection_status": "配置文件已检查",
+        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
+      }
+    },
+    {
+      "name": "islikai/tvbox-aggregator",
+      "description": "TVBox 聚合源本地服务（零依赖 Node.js）：多上游合并去重 + 资产代理加速",
+      "url": "https://github.com/islikai/tvbox-aggregator",
+      "default_branch": "main",
+      "license": "未声明",
+      "stars": 0,
+      "updated_at": "2026-12-31T18:41:18Z",
+      "category": "tvbox",
+      "discovery_score": 1,
+      "status": "待审核",
+      "review_required": true,
+      "note": "仓库元数据已发现；内容授权和实际播放尚未验证。",
+      "inspection": {
+        "repo_available": true,
+        "config_files_checked": 3,
+        "valid_config_files": 1,
+        "config_checks": [
+          {
+            "path": "config.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          },
+          {
+            "path": "dist/config.json",
+            "format": "tvbox_single_repo",
+            "structure_ok": true,
+            "site_count": 811,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [
+              {
+                "name": "[194ms|我的] 索尼资源 「tvyuan」 [0.1s]",
+                "api": "https://suoniapi.com/api.php/provide/vod/?ac=list"
+              },
+              {
+                "name": "[406ms|直播] 🐝索尼资源 [0.1s]",
+                "api": "https://suoniapi.com/api.php/provide/vod/from/snm3u8/"
+              },
+              {
+                "name": "[1042ms|xn|6orr3pi6g9uu] 360┃资源 「tvyuan」 [1.0s]",
+                "api": "https://360zy.com/api.php/provide/vod/"
+              },
+              {
+                "name": "[226ms|荐片] 🦚360┃采集 「tvyuan」 [1.3s]",
+                "api": "https://360zy.com/api.php/provide/vod?"
+              },
+              {
+                "name": "[865ms|金鹰] 🍚玛丽┃秒播 「tvyuan」 [1.3s]",
+                "api": "https://360zy.com/api.php/provide/vod"
+              },
+              {
+                "name": "[223ms|5] 金鹰影视 「tvyuan」 [0.9s]",
+                "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml/"
+              },
+              {
+                "name": "[865ms|金鹰] 🔰金鹰┃影视 「tvyuan」 [0.8s]",
+                "api": "https://jyzyapi.com/provide/vod/"
+              },
+              {
+                "name": "[223ms|5] iKun资源 「tvyuan」 [1.1s]",
+                "api": "https://ikunzyapi.com/api.php/provide/vod/at/xml"
+              },
+              {
+                "name": "[865ms|金鹰] 🥣爱坤┃影视 「tvyuan」 [1.0s]",
+                "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json"
+              },
+              {
+                "name": "[129ms|apple] 💥丨爱看2k丨微广 「tvyuan」 [1.1s]",
+                "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/"
+              },
+              {
+                "name": "[129ms|apple] 采集视频3 「tvyuan」 [1.1s]",
+                "api": "https://ikunzyapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "[1042ms|xn|6orr3pi6g9uu] 旺旺┃二号 [1.1s]",
+                "api": "https://api.wsyzy.net/api.php/provide/vod/"
+              },
+              {
+                "name": "[1042ms|xn|6orr3pi6g9uu] 第一┃资源 [1.1s]",
+                "api": "https://caiji.diyizy.net/api.php/provide/vod/"
+              },
+              {
+                "name": "[129ms|apple] 魔都资源采集网 「tvyuan」 [1.4s]",
+                "api": "https://www.mdzyapi.com/api.php/provide/vod/at/xml/"
+              },
+              {
+                "name": "[406ms|直播] 🧞旺旺 「tvyuan」 [1.2s]",
+                "api": "https://api.wsyzy.net/api.php/provide/vod"
+              },
+              {
+                "name": "[129ms|apple] 如意资源网 「tvyuan」 [2.5s]",
+                "api": "https://cj.rycjapi.com/api.php/provide/vod/at/xml/"
+              },
+              {
+                "name": "[129ms|apple] 黑料 「tvyuan」 [2.4s]",
+                "api": "https://www.heiliaozyapi.com/api.php/provide/vod/"
+              },
+              {
+                "name": "[406ms|直播] 🌼如意┃影视🌼 「tvyuan」 [1.5s]",
+                "api": "http://cj.rycjapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "[194ms|我的] 爱奇艺资源 「tvyuan」 [2.2s]",
+                "api": "https://iqiyizyapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "[134ms|111] 香奶儿 「tvyuan」 [1.9s]",
+                "api": "https://www.gdlsp.com/api/xml.php"
+              },
+              {
+                "name": "[80ms|vv] 影视 • 非凡[直连] 「tvyuan」 [1.1s]",
+                "api": "http://ffzy.tv/api.php/provide/vod/"
+              },
+              {
+                "name": "[129ms|apple] aqy 「tvyuan」 [1.4s]",
+                "api": "https://www.iqiyizyapi.com/api.php/provide/vod/at/xml/"
+              },
+              {
+                "name": "[80ms|vv] 影视 • 星光4K[直连] 「tvyuan」 [0.1s]",
+                "api": "https://xkykmovie.com/api/maccms"
+              },
+              {
+                "name": "[134ms|111] 黄AV 「tvyuan」 [0.4s]",
+                "api": "https://www.pgxdy.com/api/xml.php"
+              },
+              {
+                "name": "[134ms|111] 白嫖 「tvyuan」 [0.9s]",
+                "api": "https://www.kxgav.com/api/xml.php"
+              },
+              {
+                "name": "[406ms|直播] 🐝量子资源 「tvyuan」 [1.0s]",
+                "api": "http://cj.lziapi.com/api.php/provide/vod/?ac=list"
+              },
+              {
+                "name": "[406ms|直播] 🌼影视┃工厂🌼 「tvyuan」 [1.2s]",
+                "api": "https://cj.lziapi.com/api.php/provide/vod/"
+              },
+              {
+                "name": "[80ms|vv] 影视 • 电影天堂 「tvyuan」 [1.0s]",
+                "api": "https://api.dyttcj.com/api.php/provide/vod"
+              },
+              {
+                "name": "[129ms|apple] 💥┃火狐2K┃有广 「tvyuan」 [1.2s]",
+                "api": "https://hhzyapi.com/api.php/provide/vod/"
+              },
+              {
+                "name": "[194ms|我的] 闪电API 「tvyuan」 [1.2s]",
+                "api": "https://sdzyapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "[194ms|我的] 无尽CC 「tvyuan」 [1.3s]",
+                "api": "https://api.wujinapi.cc/api.php/provide/vod"
+              },
+              {
+                "name": "[406ms|直播] 🐝非凡资源 「tvyuan」 [2.1s]",
+                "api": "http://cj.ffzyapi.com/api.php/provide/vod/?ac=list"
+              },
+              {
+                "name": "[406ms|直播] 🐝暴风资源 [1.9s]",
+                "api": "https://bfzyapi.com/api.php/provide/vod/?ac=list"
+              },
+              {
+                "name": "[406ms|直播] 烂大街 「tvyuan」 [1.6s]",
+                "api": "https://www.huyaapi.com/api.php/provide/vod/"
+              },
+              {
+                "name": "[406ms|直播] 🧞暴风┃短剧 [1.8s]",
+                "api": "https://bfzyapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "[406ms|直播] 🌼虎牙┃采集🌼 「tvyuan」 [1.4s]",
+                "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8"
+              },
+              {
+                "name": "[406ms|直播] 🌼百度┃采集🌼 「tvyuan」 [0.2s]",
+                "api": "https://api.apibdzy.com/api.php/provide/vod/"
+              },
+              {
+                "name": "[406ms|直播] 🍊柚子资源 「tvyuan」 [1.8s]",
+                "api": "https://api.yzzy-api.com/inc/api.php"
+              },
+              {
+                "name": "[865ms|金鹰] 🔥️火狐┃秒播 「tvyuan」 [0.2s]",
+                "api": "https://hhzyapi.com/api.php/provide/vod/?ac=list"
+              },
+              {
+                "name": "[865ms|金鹰] 🍎高清┃2K 「tvyuan」 [1.6s]",
+                "api": "https://api.1080zyku.com/inc/apijson.php"
+              },
+              {
+                "name": "[865ms|金鹰] 🎀极速┃采集 「tvyuan」 [0.1s]",
+                "api": "https://jszyapi.com/api.php/provide/vod/"
+              },
+              {
+                "name": "[865ms|金鹰] 🆕非凡┃资源 「tvyuan」 [1.5s]",
+                "api": "http://cj.ffzyapi.com/api.php/provide/vod/"
+              },
+              {
+                "name": "[1042ms|xn|6orr3pi6g9uu] 极速┃零一 [1.9s]",
+                "api": "https://ww96.taiee.xyz/api.php/provide/vod/"
+              },
+              {
+                "name": "[1042ms|xn|6orr3pi6g9uu] 天涯┃影视 [0.2s]",
+                "api": "https://tyyszyapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "[1042ms|xn|6orr3pi6g9uu] 暴风┃镜像 「tvyuan」 [1.7s]",
+                "api": "https://bfzy2.tv/api.php/provide/vod/"
+              },
+              {
+                "name": "[1042ms|xn|6orr3pi6g9uu] 优质┃采集 「tvyuan」 [1.9s]",
+                "api": "https://api.yyzy-tv.vip/inc/apijson.php"
+              },
+              {
+                "name": "[1042ms|xn|6orr3pi6g9uu] 天堂┃弹幕 「tvyuan」 [2.5s]",
+                "api": "http://dyttzy5.tv/api.php/provide/vod/"
+              },
+              {
+                "name": "[1123ms|二月红接口] 🍀┃非凡┃资源 「tvyuan」 [0.1s]",
+                "api": "http://ffzy5.tv/api.php/provide/vod"
+              },
+              {
+                "name": "[194ms|我的] AcFuns 「tvyuan」",
+                "api": "https://www.acfuns.net/api.php/provide/vod"
+              },
+              {
+                "name": "[194ms|我的] 索尼-闪电 「tvyuan」",
+                "api": "https://xsd.sdzyapi.com/api.php/provide/vod"
+              },
+              {
+                "name": "[406ms|直播] 采集集合+ 「tvyuan」",
+                "api": "http://zhangqun1818.serv00.net/cj/cjjh.php"
+              },
+              {
+                "name": "[406ms|直播] 老张影视 「tvyuan」",
+                "api": "http://zhangqun1818.serv00.net/zh/2242.php"
+              },
+              {
+                "name": "[865ms|金鹰] 🐻黑狐┃影视 「tvyuan」",
+                "api": "https://catbox.n13.club/t4/heihu.php"
+              },
+              {
+                "name": "[865ms|金鹰] 🇨🇳央视┃节目 「tvyuan」",
+                "api": "https://catbox.n13.club/t4/cntv.php"
+              },
+              {
+                "name": "[865ms|金鹰] 🏧MTV┃大全 「tvyuan」",
+                "api": "https://catbox.n13.club/t4/bili.php?id=bMTV"
+              },
+              {
+                "name": "[865ms|金鹰] 🍬糖豆┃广场舞 「tvyuan」",
+                "api": "https://catbox.n13.club/t4/tangdou.php"
+              },
+              {
+                "name": "[865ms|金鹰] 🐝蜻蜓┃广播 「tvyuan」",
+                "api": "https://catbox.n13.club/t4/qingting.php"
+              },
+              {
+                "name": "[954ms|00000] 人人影视 「tvyuan」",
+                "api": "https://catbox.n13.club/18/人人影视.php"
+              },
+              {
+                "name": "[954ms|00000] 影视-鬼片之家(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/ai/guipian360.php"
+              },
+              {
+                "name": "[954ms|00000] 央视影视 「tvyuan」",
+                "api": "https://catbox.n13.club/18/央视影视.php"
+              },
+              {
+                "name": "[954ms|00000] 影探影视 「tvyuan」",
+                "api": "https://catbox.n13.club/18/影探影视.php"
+              },
+              {
+                "name": "[954ms|00000] 喜福短剧 「tvyuan」",
+                "api": "https://catbox.n13.club/ai/喜福短剧.php"
+              },
+              {
+                "name": "[954ms|00000] 甜圈短剧 「tvyuan」",
+                "api": "https://catbox.n13.club/ai/甜圈短剧.php"
+              },
+              {
+                "name": "[954ms|00000] 枫叶音乐 「tvyuan」",
+                "api": "https://catbox.n13.club/ai/枫叶音乐.php"
+              },
+              {
+                "name": "[954ms|00000] 影视-七壹APP(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/ai/七壹APP.php"
+              },
+              {
+                "name": "[954ms|00000] 音乐-MV(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/mvzb.php"
+              },
+              {
+                "name": "[954ms|00000] 直播-飞流(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/ai/飞流影视.php"
+              },
+              {
+                "name": "[954ms|00000] 音乐-啊哈(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/aha.php"
+              },
+              {
+                "name": "[954ms|00000] 影视-荐片2(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/jianpian2.php"
+              },
+              {
+                "name": "[954ms|00000] 影视-花小猪(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/huaxiaozhu.php"
+              },
+              {
+                "name": "[954ms|00000] 影视-虎牙经典(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/huya.php"
+              },
+              {
+                "name": "[954ms|00000] 影视-YY轮播(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/yylb.php"
+              },
+              {
+                "name": "[954ms|00000] 其他-随身听(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/suishenting.php"
+              },
+              {
+                "name": "[954ms|00000] 其他-急救(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/jijiu.php"
+              },
+              {
+                "name": "[954ms|00000] 儿童-贝乐虎(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/beilehu.php"
+              },
+              {
+                "name": "[954ms|00000] B站-相声(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/bili.php?id=Blixs"
+              },
+              {
+                "name": "[954ms|00000] B站-mybili(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/bili.php?id=我的哔哩"
+              },
+              {
+                "name": "[954ms|00000] B站-小灯塔科学(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/bili.php?id=小灯塔科学"
+              },
+              {
+                "name": "[954ms|00000] B站-儿童拼音(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/bili.php?id=儿童拼音"
+              },
+              {
+                "name": "[954ms|00000] B站-软件教程(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/bili.php?id=软件教程"
+              },
+              {
+                "name": "[954ms|00000] 线路|学习(T4) 「tvyuan」",
+                "api": "https://catbox.n13.club/t9/xuexi.php"
+              },
+              {
+                "name": "[3094ms|2] 夸克┃网盘搜索 「tvyuan」",
+                "api": "https://so.yinpai.xyz/api.php?type=quark"
+              },
+              {
+                "name": "[3094ms|2] 天翼┃网盘推送 「tvyuan」",
+                "api": "https://so.yinpai.xyz/api.php?type=tianyi"
+              }
+            ],
+            "script_refs": [
+              {
+                "name": "[123ms|noimank] 💥子子影视 [0.0s]",
+                "api": "https://www.agit.ai/fantaiying/dr_py/raw/branch/main/libs/drpy2.min.js"
+              },
+              {
+                "name": "[123ms|noimank] 💥抓饭体育(体育) [0.5s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js"
+              },
+              {
+                "name": "[223ms|5] 钛金影视 [0.2s]",
+                "api": "https://gh-proxy.org/https://raw.github.com/tly824/tvbox/master/lib/drpy2.min.js"
+              },
+              {
+                "name": "[223ms|5] 奇优影视 [0.3s]",
+                "api": "https://gh-proxy.org/https://raw.github.com/tly824/TvBoxx/master/js/drpy2.min.js"
+              },
+              {
+                "name": "[223ms|5] 百忙无果[官](drpy_t3) [0.1s]",
+                "api": "https://gh-proxy.org/https://raw.github.com/tly824/hipy-server/master/app/t4/files/drpy_libs/drpy2.min.js"
+              },
+              {
+                "name": "[406ms|直播] 星牙┃短剧 [0.6s]",
+                "api": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/XYDJ.py"
+              },
+              {
+                "name": "[406ms|直播] 路漫漫 [0.1s]",
+                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js"
+              },
+              {
+                "name": "[406ms|直播] 哔哩｜X [2.5s]",
+                "api": "http://nn.4688888.xyz/js/drpy2.min.js"
+              },
+              {
+                "name": "[406ms|直播] 剧王｜短剧 [0.1s]",
+                "api": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/JWDJ.py"
+              },
+              {
+                "name": "[406ms|直播] 七猫｜短剧 [2.2s]",
+                "api": "https://mpimg.cn/down.php/fd932d46caef0995cb0b6936f0413946.py"
+              },
+              {
+                "name": "[406ms|直播] 金牌影视[js] [0.0s]",
+                "api": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/dr_py/libs/drpy2.min.js"
+              },
+              {
+                "name": "[3094ms|2] 极致 | 免扫 [0.1s]",
+                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/极影.js"
+              },
+              {
+                "name": "[3094ms|2] 简易 | 免扫 [0.1s]",
+                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/Emby-Easy.js"
+              },
+              {
+                "name": "[3094ms|2] 果果丨短剧合集 [0.1s]",
+                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/James/refs/heads/main/py/hgtv.py"
+              },
+              {
+                "name": "[3094ms|2] 短剧丨聚合短剧 [0.1s]",
+                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/refs/heads/master/py/短剧聚合2.py"
+              },
+              {
+                "name": "📚儿童┃启蒙(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/FTY/drpy2.min.js"
+              },
+              {
+                "name": "搜索 • 豆瓣(2) [0.2s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E8%B1%86%E7%93%A3.js"
+              },
+              {
+                "name": "新闪雷 • MP4(2) [0.4s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E6%96%B0%E9%97%AA%E9%9B%B7.js"
+              },
+              {
+                "name": "茶杯狐 • cupfox.in(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E8%8C%B6%E6%9D%AF%E7%8B%90.js"
+              },
+              {
+                "name": "ITalkBB • 外(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/ITalkBBTV.py"
+              },
+              {
+                "name": "欧乐影院 • 外(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/OleLive.py"
+              },
+              {
+                "name": "华数 • 影视(2) [0.2s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E5%8D%8E%E6%95%B0.py"
+              },
+              {
+                "name": "华谊 • 影视(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E5%8D%8E%E8%B0%8A%E5%BD%B1%E8%A7%86.py"
+              },
+              {
+                "name": "嘀嗒影视(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/Didahd.py"
+              },
+              {
+                "name": "红果 • 短剧(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py"
+              },
+              {
+                "name": "金陵 • 影视(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/jsdb.py"
+              },
+              {
+                "name": "懂片帝 • AI(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E6%87%82%E7%89%87%E5%B8%9D.py"
+              },
+              {
+                "name": "厂长 • 影视(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E5%8E%82%E9%95%BF%E8%B5%84%E6%BA%90.js"
+              },
+              {
+                "name": "iKanPP • 外(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/ikanpp.py"
+              },
+              {
+                "name": "咕噜 • APP(3) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E5%92%95%E5%99%9C.py"
+              },
+              {
+                "name": "世界 • 听书(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py"
+              },
+              {
+                "name": "官源 • 腾讯(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E8%85%BE%E4%BA%91%E9%A9%BE%E9%9B%BE.js"
+              },
+              {
+                "name": "官源 • 爱奇艺(2) [0.2s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js"
+              },
+              {
+                "name": "官源 • 优酷(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E4%BC%98%E9%85%B7.js"
+              },
+              {
+                "name": "动漫 • 去看吧(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E5%8E%BB%E7%9C%8B%E5%90%A7.js"
+              },
+              {
+                "name": "音频 • A8音乐(2) [0.2s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/A8%E9%9F%B3%E4%B9%90.js"
+              },
+              {
+                "name": "音频 • DJ音乐(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/DJ%E9%9F%B3%E4%B9%90.js"
+              },
+              {
+                "name": "广播 • 蜻蜓FM(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E8%9C%BB%E8%9C%93FM.js"
+              },
+              {
+                "name": "听书 • 博看听书(2) [0.2s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js"
+              },
+              {
+                "name": "聚合 • 酷6网(2) [0.1s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E9%85%B76%E7%BD%91.js"
+              },
+              {
+                "name": "聚合 • 网易公版(2) [3.0s]",
+                "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E7%BD%91%E6%98%93%E5%85%AC%E7%89%88%E5%BD%B1%E5%83%8F.js"
+              },
+              {
+                "name": "🐷┃猪猪┃影视",
+                "api": "https://13826.kstore.vip/AppV2.py"
+              },
+              {
+                "name": "🐯虎牙┃直播",
+                "api": "https://gh-proxy.com/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js"
+              },
+              {
+                "name": "📚儿童┃启蒙",
+                "api": "https://git.yylx.win/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js"
+              }
+            ],
+            "fetch_ok": true
+          },
+          {
+            "path": "dist/status.json",
+            "format": "json_unknown",
+            "structure_ok": false,
+            "site_count": 0,
+            "repo_count": 0,
+            "repo_url_candidates": [],
+            "site_api_candidates": [],
+            "script_refs": [],
+            "fetch_ok": true
+          }
+        ],
+        "site_api_candidates": [
+          {
+            "name": "[194ms|我的] 索尼资源 「tvyuan」 [0.1s]",
+            "api": "https://suoniapi.com/api.php/provide/vod/?ac=list"
+          },
+          {
+            "name": "[406ms|直播] 🐝索尼资源 [0.1s]",
+            "api": "https://suoniapi.com/api.php/provide/vod/from/snm3u8/"
+          },
+          {
+            "name": "[1042ms|xn|6orr3pi6g9uu] 360┃资源 「tvyuan」 [1.0s]",
+            "api": "https://360zy.com/api.php/provide/vod/"
+          },
+          {
+            "name": "[226ms|荐片] 🦚360┃采集 「tvyuan」 [1.3s]",
+            "api": "https://360zy.com/api.php/provide/vod?"
+          },
+          {
+            "name": "[865ms|金鹰] 🍚玛丽┃秒播 「tvyuan」 [1.3s]",
+            "api": "https://360zy.com/api.php/provide/vod"
+          },
+          {
+            "name": "[223ms|5] 金鹰影视 「tvyuan」 [0.9s]",
+            "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml/"
+          },
+          {
+            "name": "[865ms|金鹰] 🔰金鹰┃影视 「tvyuan」 [0.8s]",
+            "api": "https://jyzyapi.com/provide/vod/"
+          },
+          {
+            "name": "[223ms|5] iKun资源 「tvyuan」 [1.1s]",
+            "api": "https://ikunzyapi.com/api.php/provide/vod/at/xml"
+          },
+          {
+            "name": "[865ms|金鹰] 🥣爱坤┃影视 「tvyuan」 [1.0s]",
+            "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json"
+          },
+          {
+            "name": "[129ms|apple] 💥丨爱看2k丨微广 「tvyuan」 [1.1s]",
+            "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/"
+          },
+          {
+            "name": "[129ms|apple] 采集视频3 「tvyuan」 [1.1s]",
+            "api": "https://ikunzyapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "[1042ms|xn|6orr3pi6g9uu] 旺旺┃二号 [1.1s]",
+            "api": "https://api.wsyzy.net/api.php/provide/vod/"
+          },
+          {
+            "name": "[1042ms|xn|6orr3pi6g9uu] 第一┃资源 [1.1s]",
+            "api": "https://caiji.diyizy.net/api.php/provide/vod/"
+          },
+          {
+            "name": "[129ms|apple] 魔都资源采集网 「tvyuan」 [1.4s]",
+            "api": "https://www.mdzyapi.com/api.php/provide/vod/at/xml/"
+          },
+          {
+            "name": "[406ms|直播] 🧞旺旺 「tvyuan」 [1.2s]",
+            "api": "https://api.wsyzy.net/api.php/provide/vod"
+          },
+          {
+            "name": "[129ms|apple] 如意资源网 「tvyuan」 [2.5s]",
+            "api": "https://cj.rycjapi.com/api.php/provide/vod/at/xml/"
+          },
+          {
+            "name": "[129ms|apple] 黑料 「tvyuan」 [2.4s]",
+            "api": "https://www.heiliaozyapi.com/api.php/provide/vod/"
+          },
+          {
+            "name": "[406ms|直播] 🌼如意┃影视🌼 「tvyuan」 [1.5s]",
+            "api": "http://cj.rycjapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "[194ms|我的] 爱奇艺资源 「tvyuan」 [2.2s]",
+            "api": "https://iqiyizyapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "[134ms|111] 香奶儿 「tvyuan」 [1.9s]",
+            "api": "https://www.gdlsp.com/api/xml.php"
+          },
+          {
+            "name": "[80ms|vv] 影视 • 非凡[直连] 「tvyuan」 [1.1s]",
+            "api": "http://ffzy.tv/api.php/provide/vod/"
+          },
+          {
+            "name": "[129ms|apple] aqy 「tvyuan」 [1.4s]",
+            "api": "https://www.iqiyizyapi.com/api.php/provide/vod/at/xml/"
+          },
+          {
+            "name": "[80ms|vv] 影视 • 星光4K[直连] 「tvyuan」 [0.1s]",
+            "api": "https://xkykmovie.com/api/maccms"
+          },
+          {
+            "name": "[134ms|111] 黄AV 「tvyuan」 [0.4s]",
+            "api": "https://www.pgxdy.com/api/xml.php"
+          },
+          {
+            "name": "[134ms|111] 白嫖 「tvyuan」 [0.9s]",
+            "api": "https://www.kxgav.com/api/xml.php"
+          },
+          {
+            "name": "[406ms|直播] 🐝量子资源 「tvyuan」 [1.0s]",
+            "api": "http://cj.lziapi.com/api.php/provide/vod/?ac=list"
+          },
+          {
+            "name": "[406ms|直播] 🌼影视┃工厂🌼 「tvyuan」 [1.2s]",
+            "api": "https://cj.lziapi.com/api.php/provide/vod/"
+          },
+          {
+            "name": "[80ms|vv] 影视 • 电影天堂 「tvyuan」 [1.0s]",
+            "api": "https://api.dyttcj.com/api.php/provide/vod"
+          },
+          {
+            "name": "[129ms|apple] 💥┃火狐2K┃有广 「tvyuan」 [1.2s]",
+            "api": "https://hhzyapi.com/api.php/provide/vod/"
+          },
+          {
+            "name": "[194ms|我的] 闪电API 「tvyuan」 [1.2s]",
+            "api": "https://sdzyapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "[194ms|我的] 无尽CC 「tvyuan」 [1.3s]",
+            "api": "https://api.wujinapi.cc/api.php/provide/vod"
+          },
+          {
+            "name": "[406ms|直播] 🐝非凡资源 「tvyuan」 [2.1s]",
+            "api": "http://cj.ffzyapi.com/api.php/provide/vod/?ac=list"
+          },
+          {
+            "name": "[406ms|直播] 🐝暴风资源 [1.9s]",
+            "api": "https://bfzyapi.com/api.php/provide/vod/?ac=list"
+          },
+          {
+            "name": "[406ms|直播] 烂大街 「tvyuan」 [1.6s]",
+            "api": "https://www.huyaapi.com/api.php/provide/vod/"
+          },
+          {
+            "name": "[406ms|直播] 🧞暴风┃短剧 [1.8s]",
+            "api": "https://bfzyapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "[406ms|直播] 🌼虎牙┃采集🌼 「tvyuan」 [1.4s]",
+            "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8"
+          },
+          {
+            "name": "[406ms|直播] 🌼百度┃采集🌼 「tvyuan」 [0.2s]",
+            "api": "https://api.apibdzy.com/api.php/provide/vod/"
+          },
+          {
+            "name": "[406ms|直播] 🍊柚子资源 「tvyuan」 [1.8s]",
+            "api": "https://api.yzzy-api.com/inc/api.php"
+          },
+          {
+            "name": "[865ms|金鹰] 🔥️火狐┃秒播 「tvyuan」 [0.2s]",
+            "api": "https://hhzyapi.com/api.php/provide/vod/?ac=list"
+          },
+          {
+            "name": "[865ms|金鹰] 🍎高清┃2K 「tvyuan」 [1.6s]",
+            "api": "https://api.1080zyku.com/inc/apijson.php"
+          },
+          {
+            "name": "[865ms|金鹰] 🎀极速┃采集 「tvyuan」 [0.1s]",
+            "api": "https://jszyapi.com/api.php/provide/vod/"
+          },
+          {
+            "name": "[865ms|金鹰] 🆕非凡┃资源 「tvyuan」 [1.5s]",
+            "api": "http://cj.ffzyapi.com/api.php/provide/vod/"
+          },
+          {
+            "name": "[1042ms|xn|6orr3pi6g9uu] 极速┃零一 [1.9s]",
+            "api": "https://ww96.taiee.xyz/api.php/provide/vod/"
+          },
+          {
+            "name": "[1042ms|xn|6orr3pi6g9uu] 天涯┃影视 [0.2s]",
+            "api": "https://tyyszyapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "[1042ms|xn|6orr3pi6g9uu] 暴风┃镜像 「tvyuan」 [1.7s]",
+            "api": "https://bfzy2.tv/api.php/provide/vod/"
+          },
+          {
+            "name": "[1042ms|xn|6orr3pi6g9uu] 优质┃采集 「tvyuan」 [1.9s]",
+            "api": "https://api.yyzy-tv.vip/inc/apijson.php"
+          },
+          {
+            "name": "[1042ms|xn|6orr3pi6g9uu] 天堂┃弹幕 「tvyuan」 [2.5s]",
+            "api": "http://dyttzy5.tv/api.php/provide/vod/"
+          },
+          {
+            "name": "[1123ms|二月红接口] 🍀┃非凡┃资源 「tvyuan」 [0.1s]",
+            "api": "http://ffzy5.tv/api.php/provide/vod"
+          },
+          {
+            "name": "[194ms|我的] AcFuns 「tvyuan」",
+            "api": "https://www.acfuns.net/api.php/provide/vod"
+          },
+          {
+            "name": "[194ms|我的] 索尼-闪电 「tvyuan」",
+            "api": "https://xsd.sdzyapi.com/api.php/provide/vod"
+          },
+          {
+            "name": "[406ms|直播] 采集集合+ 「tvyuan」",
+            "api": "http://zhangqun1818.serv00.net/cj/cjjh.php"
+          },
+          {
+            "name": "[406ms|直播] 老张影视 「tvyuan」",
+            "api": "http://zhangqun1818.serv00.net/zh/2242.php"
+          },
+          {
+            "name": "[865ms|金鹰] 🐻黑狐┃影视 「tvyuan」",
+            "api": "https://catbox.n13.club/t4/heihu.php"
+          },
+          {
+            "name": "[865ms|金鹰] 🇨🇳央视┃节目 「tvyuan」",
+            "api": "https://catbox.n13.club/t4/cntv.php"
+          },
+          {
+            "name": "[865ms|金鹰] 🏧MTV┃大全 「tvyuan」",
+            "api": "https://catbox.n13.club/t4/bili.php?id=bMTV"
+          },
+          {
+            "name": "[865ms|金鹰] 🍬糖豆┃广场舞 「tvyuan」",
+            "api": "https://catbox.n13.club/t4/tangdou.php"
+          },
+          {
+            "name": "[865ms|金鹰] 🐝蜻蜓┃广播 「tvyuan」",
+            "api": "https://catbox.n13.club/t4/qingting.php"
+          },
+          {
+            "name": "[954ms|00000] 人人影视 「tvyuan」",
+            "api": "https://catbox.n13.club/18/人人影视.php"
+          },
+          {
+            "name": "[954ms|00000] 影视-鬼片之家(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/ai/guipian360.php"
+          },
+          {
+            "name": "[954ms|00000] 央视影视 「tvyuan」",
+            "api": "https://catbox.n13.club/18/央视影视.php"
+          },
+          {
+            "name": "[954ms|00000] 影探影视 「tvyuan」",
+            "api": "https://catbox.n13.club/18/影探影视.php"
+          },
+          {
+            "name": "[954ms|00000] 喜福短剧 「tvyuan」",
+            "api": "https://catbox.n13.club/ai/喜福短剧.php"
+          },
+          {
+            "name": "[954ms|00000] 甜圈短剧 「tvyuan」",
+            "api": "https://catbox.n13.club/ai/甜圈短剧.php"
+          },
+          {
+            "name": "[954ms|00000] 枫叶音乐 「tvyuan」",
+            "api": "https://catbox.n13.club/ai/枫叶音乐.php"
+          },
+          {
+            "name": "[954ms|00000] 影视-七壹APP(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/ai/七壹APP.php"
+          },
+          {
+            "name": "[954ms|00000] 音乐-MV(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/mvzb.php"
+          },
+          {
+            "name": "[954ms|00000] 直播-飞流(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/ai/飞流影视.php"
+          },
+          {
+            "name": "[954ms|00000] 音乐-啊哈(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/aha.php"
+          },
+          {
+            "name": "[954ms|00000] 影视-荐片2(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/jianpian2.php"
+          },
+          {
+            "name": "[954ms|00000] 影视-花小猪(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/huaxiaozhu.php"
+          },
+          {
+            "name": "[954ms|00000] 影视-虎牙经典(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/huya.php"
+          },
+          {
+            "name": "[954ms|00000] 影视-YY轮播(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/yylb.php"
+          },
+          {
+            "name": "[954ms|00000] 其他-随身听(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/suishenting.php"
+          },
+          {
+            "name": "[954ms|00000] 其他-急救(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/jijiu.php"
+          },
+          {
+            "name": "[954ms|00000] 儿童-贝乐虎(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/beilehu.php"
+          },
+          {
+            "name": "[954ms|00000] B站-相声(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/bili.php?id=Blixs"
+          },
+          {
+            "name": "[954ms|00000] B站-mybili(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/bili.php?id=我的哔哩"
+          },
+          {
+            "name": "[954ms|00000] B站-小灯塔科学(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/bili.php?id=小灯塔科学"
+          },
+          {
+            "name": "[954ms|00000] B站-儿童拼音(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/bili.php?id=儿童拼音"
+          },
+          {
+            "name": "[954ms|00000] B站-软件教程(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/bili.php?id=软件教程"
+          },
+          {
+            "name": "[954ms|00000] 线路|学习(T4) 「tvyuan」",
+            "api": "https://catbox.n13.club/t9/xuexi.php"
+          },
+          {
+            "name": "[3094ms|2] 夸克┃网盘搜索 「tvyuan」",
+            "api": "https://so.yinpai.xyz/api.php?type=quark"
+          },
+          {
+            "name": "[3094ms|2] 天翼┃网盘推送 「tvyuan」",
+            "api": "https://so.yinpai.xyz/api.php?type=tianyi"
+          }
+        ],
+        "script_refs": [
+          {
+            "name": "[123ms|noimank] 💥子子影视 [0.0s]",
+            "api": "https://www.agit.ai/fantaiying/dr_py/raw/branch/main/libs/drpy2.min.js"
+          },
+          {
+            "name": "[123ms|noimank] 💥抓饭体育(体育) [0.5s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/lib/drpy2.min.js"
+          },
+          {
+            "name": "[223ms|5] 钛金影视 [0.2s]",
+            "api": "https://gh-proxy.org/https://raw.github.com/tly824/tvbox/master/lib/drpy2.min.js"
+          },
+          {
+            "name": "[223ms|5] 奇优影视 [0.3s]",
+            "api": "https://gh-proxy.org/https://raw.github.com/tly824/TvBoxx/master/js/drpy2.min.js"
+          },
+          {
+            "name": "[223ms|5] 百忙无果[官](drpy_t3) [0.1s]",
+            "api": "https://gh-proxy.org/https://raw.github.com/tly824/hipy-server/master/app/t4/files/drpy_libs/drpy2.min.js"
+          },
+          {
+            "name": "[406ms|直播] 星牙┃短剧 [0.6s]",
+            "api": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/XYDJ.py"
+          },
+          {
+            "name": "[406ms|直播] 路漫漫 [0.1s]",
+            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/IY-CPU/IY/main/lib/drpy2.min.js"
+          },
+          {
+            "name": "[406ms|直播] 哔哩｜X [2.5s]",
+            "api": "http://nn.4688888.xyz/js/drpy2.min.js"
+          },
+          {
+            "name": "[406ms|直播] 剧王｜短剧 [0.1s]",
+            "api": "https://git.yylx.win/raw.githubusercontent.com/PizazzGY/NewTVBox/main/movie/py/JWDJ.py"
+          },
+          {
+            "name": "[406ms|直播] 七猫｜短剧 [2.2s]",
+            "api": "https://mpimg.cn/down.php/fd932d46caef0995cb0b6936f0413946.py"
+          },
+          {
+            "name": "[406ms|直播] 金牌影视[js] [0.0s]",
+            "api": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/dr_py/libs/drpy2.min.js"
+          },
+          {
+            "name": "[3094ms|2] 极致 | 免扫 [0.1s]",
+            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/极影.js"
+          },
+          {
+            "name": "[3094ms|2] 简易 | 免扫 [0.1s]",
+            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/EasyXC/EasyTVbox/main/js/Emby-Easy.js"
+          },
+          {
+            "name": "[3094ms|2] 果果丨短剧合集 [0.1s]",
+            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/James/refs/heads/main/py/hgtv.py"
+          },
+          {
+            "name": "[3094ms|2] 短剧丨聚合短剧 [0.1s]",
+            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/refs/heads/master/py/短剧聚合2.py"
+          },
+          {
+            "name": "📚儿童┃启蒙(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/FTY/drpy2.min.js"
+          },
+          {
+            "name": "搜索 • 豆瓣(2) [0.2s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E8%B1%86%E7%93%A3.js"
+          },
+          {
+            "name": "新闪雷 • MP4(2) [0.4s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E6%96%B0%E9%97%AA%E9%9B%B7.js"
+          },
+          {
+            "name": "茶杯狐 • cupfox.in(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E8%8C%B6%E6%9D%AF%E7%8B%90.js"
+          },
+          {
+            "name": "ITalkBB • 外(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/ITalkBBTV.py"
+          },
+          {
+            "name": "欧乐影院 • 外(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/OleLive.py"
+          },
+          {
+            "name": "华数 • 影视(2) [0.2s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E5%8D%8E%E6%95%B0.py"
+          },
+          {
+            "name": "华谊 • 影视(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E5%8D%8E%E8%B0%8A%E5%BD%B1%E8%A7%86.py"
+          },
+          {
+            "name": "嘀嗒影视(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/Didahd.py"
+          },
+          {
+            "name": "红果 • 短剧(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py"
+          },
+          {
+            "name": "金陵 • 影视(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/jsdb.py"
+          },
+          {
+            "name": "懂片帝 • AI(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E6%87%82%E7%89%87%E5%B8%9D.py"
+          },
+          {
+            "name": "厂长 • 影视(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E5%8E%82%E9%95%BF%E8%B5%84%E6%BA%90.js"
+          },
+          {
+            "name": "iKanPP • 外(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/ikanpp.py"
+          },
+          {
+            "name": "咕噜 • APP(3) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E5%92%95%E5%99%9C.py"
+          },
+          {
+            "name": "世界 • 听书(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py"
+          },
+          {
+            "name": "官源 • 腾讯(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E8%85%BE%E4%BA%91%E9%A9%BE%E9%9B%BE.js"
+          },
+          {
+            "name": "官源 • 爱奇艺(2) [0.2s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js"
+          },
+          {
+            "name": "官源 • 优酷(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E4%BC%98%E9%85%B7.js"
+          },
+          {
+            "name": "动漫 • 去看吧(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E5%8E%BB%E7%9C%8B%E5%90%A7.js"
+          },
+          {
+            "name": "音频 • A8音乐(2) [0.2s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/A8%E9%9F%B3%E4%B9%90.js"
+          },
+          {
+            "name": "音频 • DJ音乐(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/DJ%E9%9F%B3%E4%B9%90.js"
+          },
+          {
+            "name": "广播 • 蜻蜓FM(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E8%9C%BB%E8%9C%93FM.js"
+          },
+          {
+            "name": "听书 • 博看听书(2) [0.2s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js"
+          },
+          {
+            "name": "聚合 • 酷6网(2) [0.1s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E9%85%B76%E7%BD%91.js"
+          },
+          {
+            "name": "聚合 • 网易公版(2) [3.0s]",
+            "api": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/master/js/%E7%BD%91%E6%98%93%E5%85%AC%E7%89%88%E5%BD%B1%E5%83%8F.js"
+          },
+          {
+            "name": "🐷┃猪猪┃影视",
+            "api": "https://13826.kstore.vip/AppV2.py"
+          },
+          {
+            "name": "🐯虎牙┃直播",
+            "api": "https://gh-proxy.com/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js"
+          },
+          {
+            "name": "📚儿童┃启蒙",
+            "api": "https://git.yylx.win/https://raw.githubusercontent.com/fantaiying7/EXT/refs/heads/main/drpy2.min.js"
+          }
+        ],
         "child_config_checks": [],
         "site_apis_tested": false,
         "media_playback_tested": false,
@@ -711,7 +2004,7 @@
             "format": "tvbox_multi_repo",
             "structure_ok": true,
             "site_count": 0,
-            "repo_count": 21,
+            "repo_count": 20,
             "repo_url_candidates": [
               {
                 "name": "王二小",
@@ -792,10 +2085,6 @@
               {
                 "name": "潇洒Github备用",
                 "url": "https://g.33445500.xyz/https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/api.json"
-              },
-              {
-                "name": "金鹰",
-                "url": "http://550.3vcn.work/wdjyys.json"
               }
             ],
             "site_api_candidates": [],
@@ -936,20 +2225,7 @@
       "discovery_score": 0,
       "status": "待审核",
       "review_required": true,
-      "note": "人工维护的高相关候选；内容授权未认定。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 0,
-        "valid_config_files": 0,
-        "config_checks": [],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "仓库可访问，未找到可识别配置文件",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
+      "note": "人工维护的高相关候选；内容授权未认定。"
     },
     {
       "name": "iptv-org/iptv",
@@ -963,60 +2239,7 @@
       "discovery_score": 0,
       "status": "待审核",
       "review_required": true,
-      "note": "人工维护的高相关候选；内容授权未认定。",
-      "inspection": {
-        "repo_available": true,
-        "config_files_checked": 3,
-        "valid_config_files": 3,
-        "config_checks": [
-          {
-            "path": "streams/cn_yeslivetv.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 1,
-            "stream_url_count": 1,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "streams/ir_wnslive.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 54,
-            "stream_url_count": 54,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          },
-          {
-            "path": "tests/__data__/input/playlist_edit/playlist.m3u",
-            "format": "m3u_or_text_playlist",
-            "structure_ok": true,
-            "channel_count": 2,
-            "stream_url_count": 2,
-            "site_count": 0,
-            "repo_count": 0,
-            "repo_url_candidates": [],
-            "site_api_candidates": [],
-            "script_refs": [],
-            "fetch_ok": true
-          }
-        ],
-        "site_api_candidates": [],
-        "script_refs": [],
-        "child_config_checks": [],
-        "site_apis_tested": false,
-        "media_playback_tested": false,
-        "inspection_status": "配置文件已检查",
-        "note": "检查公开仓库和少量明确引用的子配置 HTTP/结构；仅提取站点 API 候选，不请求 API、不播放媒体、不执行远程脚本。"
-      }
+      "note": "人工维护的高相关候选；内容授权未认定。"
     },
     {
       "name": "Guovin/iptv-api",
